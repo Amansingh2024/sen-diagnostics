@@ -4052,3 +4052,187 @@ iframe {
     transform: translateY(-16px) scale(1.025);
   }
 }
+
+/* Enhanced 9-Department Showcase Visual Effects (Running Background + Hover) */
+#clinical-departments-showcase > div > div {
+  position: relative;
+  background: linear-gradient(125deg, #07142b, #0e2c5c, #157cbf, #0b1f42, #07142b) !important;
+  background-size: 320% 320% !important;
+  animation: deptBgRun 8s ease infinite !important;
+  border: 1.5px solid rgba(56, 189, 248, 0.5) !important;
+  box-shadow: 0 24px 60px -15px rgba(8, 22, 48, 0.72), 0 0 28px rgba(56, 189, 248, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+#clinical-departments-showcase > div > div:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 32px 72px -14px rgba(14, 165, 233, 0.45), 0 0 38px rgba(56, 189, 248, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+}
+
+@keyframes deptBgRun {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+#clinical-departments-showcase > div > div > a.group {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.75rem;
+}
+
+#clinical-departments-showcase > div > div > a.group::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.16) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  pointer-events: none;
+  z-index: 2;
+  animation: deptShimmerRun 5.5s ease-in-out infinite;
+}
+
+@keyframes deptShimmerRun {
+  0% { left: -130%; }
+  55% { left: 145%; }
+  100% { left: 145%; }
+}
+
+#clinical-departments-showcase > div > div > a.group img {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+
+#clinical-departments-showcase > div > div > a.group:hover img {
+  transform: scale(1.028);
+  filter: brightness(1.06) contrast(1.03);
+}
+
+/* Individual 9 Department Interactive Glass Cards */
+.dept-glass-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem;
+  border-radius: 1rem;
+  background: rgba(11, 29, 60, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  box-shadow: 0 10px 26px -10px rgba(3, 10, 24, 0.65);
+  overflow: hidden;
+  text-decoration: none;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.32s ease, background-color 0.28s ease;
+}
+
+.dept-glass-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.14) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  pointer-events: none;
+  transition: left 0.6s ease;
+}
+
+.dept-glass-card:hover,
+.dept-glass-card:active {
+  transform: translateY(-6px) scale(1.02);
+  border-color: rgba(56, 189, 248, 0.9);
+  background: rgba(16, 44, 88, 0.95);
+  box-shadow: 0 20px 38px -10px rgba(14, 165, 233, 0.45), 0 0 18px rgba(56, 189, 248, 0.25);
+}
+
+.dept-glass-card:hover::after {
+  left: 145%;
+}
+
+.dept-img-box {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 0.65rem;
+  overflow: hidden;
+  background: #061126;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.dept-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+
+.dept-glass-card:hover .dept-img-box img {
+  transform: scale(1.08);
+  filter: brightness(1.08) contrast(1.04);
+}
+
+#clinical-departments-showcase > div > div::before {
+  content: "";
+  position: absolute;
+  top: -120px;
+  right: -120px;
+  width: 320px;
+  height: 320px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  animation: deptOrbGlow 10s ease-in-out infinite alternate;
+}
+
+#clinical-departments-showcase > div > div::after {
+  content: "";
+  position: absolute;
+  bottom: -140px;
+  left: -120px;
+  width: 340px;
+  height: 340px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(229, 193, 88, 0.14) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  animation: deptOrbGlow 12s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes deptOrbGlow {
+  0% { transform: translate(0, 0) scale(1); opacity: 0.7; }
+  100% { transform: translate(-25px, 20px) scale(1.18); opacity: 1; }
+}
+
+#clinical-departments-showcase .grid > a.group {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.32s ease, background-color 0.28s ease;
+}
+
+#clinical-departments-showcase .grid > a.group::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 75%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.12) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  pointer-events: none;
+  transition: left 0.65s ease;
+}
+
+#clinical-departments-showcase .grid > a.group:hover {
+  transform: translateY(-4px) scale(1.015);
+  border-color: rgba(56, 189, 248, 0.85) !important;
+  box-shadow: 0 14px 28px -8px rgba(21, 124, 191, 0.55), 0 0 16px rgba(56, 189, 248, 0.22);
+  background-color: rgba(20, 50, 98, 0.96);
+}
+
+#clinical-departments-showcase .grid > a.group:hover::after {
+  left: 140%;
+}
