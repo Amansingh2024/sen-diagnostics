@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/jpeg" href="images/sen-logo.jpg">
+  <link rel="apple-touch-icon" href="images/sen-logo.jpg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0C2340">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Sen Diagnostics">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Central Laboratory & Diagnostic Facility | Sen Diagnostics Patna</title>
+  <meta name="description"
+    content="Explore Sen Diagnostics Central Laboratory at Budh Marg, Patna. 8 accredited pathology disciplines, automated robotics, LIMS barcoding, and AIIMS EQAP quality assurance.">
+  <meta name="keywords"
+    content="sen diagnostics facility, pathology laboratory patna, automated lab patna, biochemistry lab patna, hematology aiims eqap, histopathology patna, budh marg lab">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            hospital: {
+              blue: '#0284C7',
+              bluedark: '#0369A1',
+              bluelight: '#E0F2FE',
+              charcoal: '#111827',
+              charcoallight: '#1F2937',
+              charcoaldark: '#0B0F19',
+              orange: '#157CBF',
+              green: '#059669'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts: Inter & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Custom Hospital 3D CSS -->
+  <link rel="stylesheet" href="css/style.css?v=20261243">
+</head>
+
+<body class="bg-gray-50 text-slate-800 antialiased font-sans flex flex-col min-h-screen">
+
+  <!-- 1. Clinical Top Announcement Bar -->
+  <div class="clinical-topbar text-xs py-2 px-4 border-b border-[#1E4785]">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-4 flex-wrap">
+        <span class="flex items-center gap-1.5 text-gray-300">
+          <i class="fas fa-certificate text-emerald-400"></i>
+          <strong class="text-white">NABL Accredited</strong> (MC-6584) | ISO 9001:2015
+        </span>
+        <span class="hidden md:inline-block text-gray-500">|</span>
+        <span class="hidden md:flex items-center gap-1.5 text-gray-300">
+          <i class="fas fa-microscope text-sky-400"></i>
+          ISHTM-AIIMS EQAP Registered Hematology
+        </span>
+      </div>
+      <div class="flex items-center gap-4 text-gray-300 flex-wrap">
+        <a href="tel:+917481953528" class="hover:text-white transition flex items-center gap-1">
+          <i class="fas fa-phone-alt text-sky-300"></i> +91 74819 53528
+        </a>
+        <span class="hidden sm:inline text-gray-600">•</span>
+        <a href="tel:06122225152" class="hidden sm:flex hover:text-white transition items-center gap-1">
+          <i class="fas fa-phone text-sky-400"></i> 0612 222 5152 / 6868
+        </a>
+        <span class="hidden md:inline text-gray-600">•</span>
+        <a href="https://wa.me/917481955502?text=Hello%20Sen%20Diagnostics%2C%20I%20would%20like%20assistance%20with%20diagnostic%20tests%20or%20home%20collection." target="_blank" rel="noopener noreferrer"
+          class="hidden md:flex hover:text-white transition items-center gap-1 text-emerald-400">
+          <i class="fab fa-whatsapp"></i> +91 74819 55502
+        </a>
+        <span class="text-gray-600">•</span>
+        <button class="open-holiday-modal px-3 py-1 rounded-full bg-[#157CBF] hover:bg-[#106399] text-white font-semibold transition flex items-center gap-1">
+          <i class="far fa-calendar-alt"></i> 2027 Holiday Schedule
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Sticky Glass Header Navigation -->
+  <header class="navbar-sticky-glass sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="index.html" class="hospital-brand" aria-label="Sen Diagnostics - Established 1965">
+        <img src="images/sen-logo.jpg" alt="Sen Diagnostics - The Pioneer of Laboratory Medicine in Bihar - Since 1965"
+          class="hospital-brand-logo">
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="hidden lg:flex items-center gap-3.5 xl:gap-5 text-[13px] xl:text-sm font-medium whitespace-nowrap">
+        <a href="index.html" class="text-gray-600 hover:text-sky-600 transition">Home</a>
+        <a href="about.html" class="text-gray-600 hover:text-sky-600 transition">About Us</a>
+        <a href="our-team.html" class="text-gray-600 hover:text-sky-600 transition">Our Team</a>
+        <a href="center-facility.html" class="text-sky-600 font-bold border-b-2 border-sky-600 pb-1">Lab Services</a>
+        <a href="test-list.html" class="text-gray-600 hover:text-sky-600 transition">Test Directory</a>
+        <a href="packages.html" class="text-gray-600 hover:text-sky-600 transition">Health Profiles</a>
+        <a href="service-centres.html" class="text-gray-600 hover:text-sky-600 transition">Service Points</a>
+        <a href="our-activities.html" class="text-gray-600 hover:text-sky-600 transition">Our Activities</a>
+        <a href="contact-us.html" class="text-gray-600 hover:text-sky-600 transition">Contact Us</a>
+      </nav>
+
+      <!-- CTA Action Button -->
+      <div class="hidden sm:flex items-center gap-3">
+        <button onclick="openBookingModal('Facility Visit Booking', 0)"
+          class="btn-hospital-primary text-sm shadow-lg shadow-sky-600/20">
+          <i class="fas fa-calendar-check mr-2"></i> Book Lab Appointment
+        </button>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-menu-btn" class="lg:hidden text-gray-700 hover:text-[#102C58] p-2">
+        <i class="fas fa-bars text-xl"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-gray-200 bg-white px-4 pt-3 pb-6 space-y-2">
+      <a href="index.html" class="block py-1.5 text-base font-medium text-gray-700 hover:text-sky-600">Home</a>
+      <a href="about.html" class="block py-1.5 text-base font-medium text-gray-700 hover:text-sky-600">About Us</a>
+      <a href="our-team.html" class="block py-1.5 text-base font-medium text-gray-700 hover:text-sky-600">Our Team</a>
+      <a href="center-facility.html" class="block py-1.5 text-base font-bold text-sky-600">Laboratory Services</a>
+      <a href="test-list.html" class="block py-1.5 text-base font-medium text-gray-700 hover:text-sky-600">Test Directory</a>
+      <a href="packages.html" class="block py-1.5 text-base font-medium text-gray-700 hover:text-sky-600">Health Check-up Profiles</a>
+      <a href="service-centres.html" class="block py-1.5 text-base font-medium text-gray-700 hover:text-sky-600">Service Points</a>
+      <a href="our-activities.html" class="block py-1.5 text-base font-medium text-gray-700 hover:text-sky-600">Our Activities</a>
+      <a href="contact-us.html" class="block py-1.5 text-base font-medium text-gray-700 hover:text-sky-600">Contact Us</a>
+      <div class="pt-2">
+        <button onclick="openBookingModal('Facility Visit Booking', 0)"
+          class="w-full btn-hospital-primary justify-center text-sm">
+          <i class="fas fa-calendar-check mr-2"></i> Book Lab Appointment
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. Inner Page Hero Banner -->
+  <section class="inner-page-hero text-center">
+    <div class="max-w-5xl mx-auto px-4">
+      <div class="breadcrumbs">
+        <a href="index.html"><i class="fas fa-home mr-1"></i> Home</a>
+        <i class="fas fa-chevron-right text-xs text-gray-500"></i>
+        <span class="text-white font-medium">Laboratory Services &amp; Facility</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mb-4 text-white">
+        Central Laboratory &amp; Diagnostic Facility
+      </h1>
+      <p class="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+        Located on Budh Marg, Patna, our central laboratory provides routine and specialised investigations across multiple disciplines. A cloud-based laboratory information system, sample barcoding and automated testing platforms support specimen identification, analysis and reporting.
+      </p>
+      <div class="mt-4 flex flex-wrap items-center justify-center gap-4 text-xs font-semibold text-gray-300">
+        <span class="bg-[#163A70]/90 px-3 py-1.5 rounded-full border border-[#1E4785] flex items-center gap-1.5">
+          <i class="fas fa-cloud text-sky-400"></i> Cloud-Based LIS
+        </span>
+        <span class="bg-[#163A70]/90 px-3 py-1.5 rounded-full border border-[#1E4785] flex items-center gap-1.5">
+          <i class="fas fa-barcode text-sky-300"></i> Barcode Sample Tracking
+        </span>
+        <span class="bg-[#163A70]/90 px-3 py-1.5 rounded-full border border-[#1E4785] flex items-center gap-1.5">
+          <i class="fas fa-award text-emerald-400"></i> NABL Accredited Scope (MC-6584)
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. The 8 Core Diagnostic Disciplines (3D Interactive Grid) -->
+  <main class="flex-grow">
+    <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span
+          class="inline-block px-3 py-1 bg-sky-100 text-sky-800 rounded-full text-xs font-bold uppercase tracking-wider mb-2">
+          Our Laboratory Disciplines
+        </span>
+        <h2 class="text-3xl font-extrabold text-[#102C58] tracking-tight">
+          Eight Clinical Laboratory Disciplines
+        </h2>
+        <p class="text-gray-600 text-sm mt-2">
+          Availability, specimen requirements, methods and estimated reporting times vary by investigation. Accreditation applies only to tests covered under the laboratory&apos;s current approved scope. Please consult the test directory or contact the laboratory for details.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- Discipline 1: Clinical Biochemistry -->
+        <div class="hospital-white-card p-6 flex flex-col justify-between" data-3d-tilt>
+          <div>
+            <div
+              class="w-14 h-14 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center text-2xl mb-4 border border-sky-100 shadow-sm">
+              <i class="fas fa-flask"></i>
+            </div>
+            <span class="text-[11px] font-bold text-sky-600 uppercase tracking-wider block mb-1">Division 01</span>
+            <h3 class="text-lg font-bold text-[#102C58] mb-2">Clinical Biochemistry</h3>
+            <p class="text-xs text-gray-600 leading-relaxed mb-4">
+              Tests such as blood glucose, lipid profiles, liver function, kidney function, electrolytes and enzymes support assessment of metabolic and organ function.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-gray-100 text-xs text-gray-500 flex items-center justify-between">
+            <span class="font-medium text-gray-800"><i class="fas fa-microchip text-sky-600 mr-1"></i>
+              Automated Analyzers</span>
+            <span class="text-emerald-600 font-bold">Directory TAT</span>
+          </div>
+        </div>
+
+        <!-- Discipline 2: Haematology -->
+        <div class="hospital-white-card p-6 flex flex-col justify-between" data-3d-tilt>
+          <div>
+            <div
+              class="w-14 h-14 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-2xl mb-4 border border-rose-100 shadow-sm">
+              <i class="fas fa-tint"></i>
+            </div>
+            <span class="text-[11px] font-bold text-rose-600 uppercase tracking-wider block mb-1">Division 02 &bull;
+              AIIMS EQAP</span>
+            <h3 class="text-lg font-bold text-[#102C58] mb-2">Haematology</h3>
+            <p class="text-xs text-gray-600 leading-relaxed mb-4">
+              Complete blood counts (CBC), peripheral blood smear examination, haemoglobin variant analysis by HPLC, and coagulation investigations such as PT/INR.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-gray-100 text-xs text-gray-500 flex items-center justify-between">
+            <span class="font-medium text-gray-800"><i class="fas fa-certificate text-rose-600 mr-1"></i> ISHTM-AIIMS
+              EQAP</span>
+            <span class="text-emerald-600 font-bold">Directory TAT</span>
+          </div>
+        </div>
+
+        <!-- Discipline 3: Immunology and Serology -->
+        <div class="hospital-white-card p-6 flex flex-col justify-between" data-3d-tilt>
+          <div>
+            <div
+              class="w-14 h-14 rounded-2xl bg-[#DFF2FD] text-[#157CBF] flex items-center justify-center text-2xl mb-4 border border-[#B8E1FA] shadow-sm">
+              <i class="fas fa-shield-virus"></i>
+            </div>
+            <span class="text-[11px] font-bold text-[#157CBF] uppercase tracking-wider block mb-1">Division 03</span>
+            <h3 class="text-lg font-bold text-[#102C58] mb-2">Immunology &amp; Serology</h3>
+            <p class="text-xs text-gray-600 leading-relaxed mb-4">
+              Immunoassay-based testing for hormones, thyroid function, selected vitamins, cardiac biomarkers, and specific infectious disease markers. Methods include chemiluminescent immunoassay, ELISA, Fluorescent Immunoassay (FIA) and Line Immunoassay (LIA) as applicable.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-gray-100 text-xs text-gray-500 flex items-center justify-between">
+            <span class="font-medium text-gray-800"><i class="fas fa-radiation text-[#157CBF] mr-1"></i> CLIA &bull; ELISA &bull; FIA</span>
+            <span class="text-emerald-600 font-bold">Directory TAT</span>
+          </div>
+        </div>
+
+        <!-- Discipline 4: Microbiology -->
+        <div class="hospital-white-card p-6 flex flex-col justify-between" data-3d-tilt>
+          <div>
+            <div
+              class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl mb-4 border border-emerald-100 shadow-sm">
+              <i class="fas fa-bacterium"></i>
+            </div>
+            <span class="text-[11px] font-bold text-emerald-600 uppercase tracking-wider block mb-1">Division 04</span>
+            <h3 class="text-lg font-bold text-[#102C58] mb-2">Microbiology</h3>
+            <p class="text-xs text-gray-600 leading-relaxed mb-4">
+              Automated culture and antimicrobial susceptibility testing, Gram staining, fungal investigations and acid-fast bacilli (AFB) staining, according to the specimen and requested investigation.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-gray-100 text-xs text-gray-500 flex items-center justify-between">
+            <span class="font-medium text-gray-800"><i class="fas fa-vial text-emerald-600 mr-1"></i> VITEK 2
+              Compact</span>
+            <span class="text-sky-600 font-bold">Specimen Based</span>
+          </div>
+        </div>
+
+        <!-- Discipline 5: Clinical Pathology -->
+        <div class="hospital-white-card p-6 flex flex-col justify-between" data-3d-tilt>
+          <div>
+            <div
+              class="w-14 h-14 rounded-2xl bg-[#DFF2FD] text-[#157CBF] flex items-center justify-center text-2xl mb-4 border border-[#DFF2FD] shadow-sm">
+              <i class="fas fa-microscope"></i>
+            </div>
+            <span class="text-[11px] font-bold text-[#157CBF] uppercase tracking-wider block mb-1">Division 05</span>
+            <h3 class="text-lg font-bold text-[#102C58] mb-2">Clinical Pathology</h3>
+            <p class="text-xs text-gray-600 leading-relaxed mb-4">
+              Routine urine and stool examination, urine albumin-to-creatinine ratio (ACR), semen analysis and selected body fluid examinations.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-gray-100 text-xs text-gray-500 flex items-center justify-between">
+            <span class="font-medium text-gray-800"><i class="fas fa-eye text-[#157CBF] mr-1"></i> Microscopic
+              Review</span>
+            <span class="text-emerald-600 font-bold">Same Day</span>
+          </div>
+        </div>
+
+        <!-- Discipline 6: Histopathology -->
+        <div class="hospital-white-card p-6 flex flex-col justify-between" data-3d-tilt>
+          <div>
+            <div
+              class="w-14 h-14 rounded-2xl bg-[#DFF2FD] text-[#157CBF] flex items-center justify-center text-2xl mb-4 border border-[#DFF2FD] shadow-sm">
+              <i class="fas fa-disease"></i>
+            </div>
+            <span class="text-[11px] font-bold text-[#157CBF] uppercase tracking-wider block mb-1">Division 06</span>
+            <h3 class="text-lg font-bold text-[#102C58] mb-2">Histopathology</h3>
+            <p class="text-xs text-gray-600 leading-relaxed mb-4">
+              Processing and microscopic examination of surgical biopsies and tissue specimens, including routine staining and additional investigations where indicated.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-gray-100 text-xs text-gray-500 flex items-center justify-between">
+            <span class="font-medium text-gray-800"><i class="fas fa-layer-group text-[#157CBF] mr-1"></i> Biopsy
+              Sectioning</span>
+            <span class="text-sky-600 font-bold">3-5 Days</span>
+          </div>
+        </div>
+
+        <!-- Discipline 7: Cytopathology -->
+        <div class="hospital-white-card p-6 flex flex-col justify-between" data-3d-tilt>
+          <div>
+            <div
+              class="w-14 h-14 rounded-2xl bg-cyan-50 text-cyan-600 flex items-center justify-center text-2xl mb-4 border border-cyan-100 shadow-sm">
+              <i class="fas fa-dna"></i>
+            </div>
+            <span class="text-[11px] font-bold text-cyan-600 uppercase tracking-wider block mb-1">Division 07</span>
+            <h3 class="text-lg font-bold text-[#102C58] mb-2">Cytopathology</h3>
+            <p class="text-xs text-gray-600 leading-relaxed mb-4">
+              Fine-needle aspiration cytology (FNAC), cervical cytology and examination of selected body fluid specimens.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-gray-100 text-xs text-gray-500 flex items-center justify-between">
+            <span class="font-medium text-gray-800"><i class="fas fa-syringe text-cyan-600 mr-1"></i> FNAC &amp;
+              Cytology</span>
+            <span class="text-emerald-600 font-bold">24-48 Hours</span>
+          </div>
+        </div>
+
+        <!-- Discipline 8: Molecular Diagnostics -->
+        <div class="hospital-white-card p-6 flex flex-col justify-between" data-3d-tilt>
+          <div>
+            <div
+              class="w-14 h-14 rounded-2xl bg-[#DFF2FD] text-[#157CBF] flex items-center justify-center text-2xl mb-4 border border-[#DFF2FD] shadow-sm">
+              <i class="fas fa-viruses"></i>
+            </div>
+            <span class="text-[11px] font-bold text-[#157CBF] uppercase tracking-wider block mb-1">Division 08</span>
+            <h3 class="text-lg font-bold text-[#102C58] mb-2">Molecular Diagnostics</h3>
+            <p class="text-xs text-gray-600 leading-relaxed mb-4">
+              Selected nucleic acid-based investigations using RT-PCR methods, as listed in the current test directory.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-gray-100 text-xs text-gray-500 flex items-center justify-between">
+            <span class="font-medium text-gray-800"><i class="fas fa-biohazard text-[#157CBF] mr-1"></i> RT-PCR
+              Clean Room</span>
+            <span class="text-emerald-600 font-bold">Directory TAT</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Specialised Investigations & Scope Note (Section 4) -->
+      <div class="mt-8 bg-[#F4F8FF] border-l-4 border-[#157CBF] rounded-r-2xl p-6 shadow-sm">
+        <h3 class="text-base font-extrabold text-[#102C58] mb-1">Specialised Investigations</h3>
+        <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+          For investigations requiring special collection, handling or referral to another laboratory, contact us before submitting the specimen. Where applicable, the performing laboratory and accredited status should be identified clearly. Accreditation applies only to tests covered under the laboratory&apos;s current approved scope.
+        </p>
+      </div>
+    </section>
+
+    <!-- 5. From Sample Collection to Reporting & Laboratory Automation (Section 5) -->
+    <section class="bg-white py-16 border-t border-b border-gray-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <span
+            class="inline-block px-3 py-1 bg-[#DFF2FD] text-[#157CBF] rounded-full text-xs font-bold uppercase tracking-wider mb-2">
+            Our Facility &amp; Quality Processes
+          </span>
+          <h2 class="text-3xl font-extrabold text-[#102C58] tracking-tight">
+            From Sample Collection to Reporting
+          </h2>
+          <p class="text-gray-600 text-sm mt-2">
+            Defined workflow controls across identification, collection, transport, quality verification, and clinical authorisation.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+          <!-- Step 1 -->
+          <div class="p-6 bg-gray-50 rounded-2xl border border-gray-200 shadow-sm">
+            <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center text-lg mb-3">
+              <i class="fas fa-barcode"></i>
+            </div>
+            <h3 class="text-base font-bold text-[#102C58] mb-1.5">Identification &amp; Tracking</h3>
+            <p class="text-xs text-gray-600 leading-relaxed">
+              Barcode-based identification and a laboratory information system (LIS) help track specimens through collection, receipt, testing and reporting.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="p-6 bg-gray-50 rounded-2xl border border-gray-200 shadow-sm">
+            <div class="w-11 h-11 rounded-xl bg-[#DFF2FD] text-[#157CBF] flex items-center justify-center text-lg mb-3">
+              <i class="fas fa-vial"></i>
+            </div>
+            <h3 class="text-base font-bold text-[#102C58] mb-1.5">Sample Collection</h3>
+            <p class="text-xs text-gray-600 leading-relaxed">
+              Appropriate collection devices, hand hygiene and established collection procedures are used according to the specimen type.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="p-6 bg-gray-50 rounded-2xl border border-gray-200 shadow-sm">
+            <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-lg mb-3">
+              <i class="fas fa-snowflake"></i>
+            </div>
+            <h3 class="text-base font-bold text-[#102C58] mb-1.5">Specimen Transport</h3>
+            <p class="text-xs text-gray-600 leading-relaxed">
+              Samples collected at peripheral centres or at home are transported following specimen-specific time, temperature and handling requirements.
+            </p>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="p-6 bg-gray-50 rounded-2xl border border-gray-200 shadow-sm">
+            <div class="w-11 h-11 rounded-xl bg-[#DFF2FD] text-[#157CBF] flex items-center justify-center text-lg mb-3">
+              <i class="fas fa-tasks"></i>
+            </div>
+            <h3 class="text-base font-bold text-[#102C58] mb-1.5">Quality Control</h3>
+            <p class="text-xs text-gray-600 leading-relaxed">
+              Internal quality control is performed according to defined procedures. External quality assessment participation provides additional performance monitoring.
+            </p>
+          </div>
+
+          <!-- Step 5 -->
+          <div class="p-6 bg-gray-50 rounded-2xl border border-gray-200 shadow-sm md:col-span-2">
+            <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center text-lg mb-3">
+              <i class="fas fa-file-signature"></i>
+            </div>
+            <h3 class="text-base font-bold text-[#102C58] mb-1.5">Result Review &amp; Reporting</h3>
+            <p class="text-xs text-gray-600 leading-relaxed">
+              Laboratory results undergo review and authorisation as applicable. Reporting times depend on the investigation, sample suitability and whether additional checks are required.
+            </p>
+          </div>
+        </div>
+
+        <!-- Laboratory Automation Platforms (Section 5) -->
+        <div class="bg-[#F4F8FF] border border-[#B8E1FA] rounded-3xl p-6 sm:p-8 shadow-sm mb-10">
+          <h3 class="text-xl font-extrabold text-[#102C58] mb-4 flex items-center gap-2">
+            <i class="fas fa-microscope text-[#157CBF]"></i> Laboratory Automation Platforms
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+            <div class="bg-white p-4 rounded-2xl border border-[#B8E1FA]">
+              <div class="font-bold text-[#157CBF] uppercase mb-1">Clinical Chemistry &amp; Immunoassay</div>
+              <p class="text-slate-700 leading-relaxed">Beckman Coulter DxC 500i, DxC 700 AU and DxI 800; Abbott ARCHITECT i1000SR; Bio-Rad PR 4100 ELISA reader; i-CHROMA II.</p>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-[#B8E1FA]">
+              <div class="font-bold text-[#157CBF] uppercase mb-1">Haematology &amp; Coagulation</div>
+              <p class="text-slate-700 leading-relaxed">Beckman Coulter DxH 900; Sysmex XN-550 and coagulation analyser; Alifax ROLLER.</p>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-[#B8E1FA]">
+              <div class="font-bold text-[#157CBF] uppercase mb-1">Specialised Testing</div>
+              <p class="text-slate-700 leading-relaxed">PLEXMAT 4, Sebia MINICAP and Bio-Rad D-100.</p>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-[#B8E1FA]">
+              <div class="font-bold text-[#157CBF] uppercase mb-1">Microbiology</div>
+              <p class="text-slate-700 leading-relaxed">VITEK 2 Compact automated identification and antimicrobial susceptibility system.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Infrastructure Metrics Counter (Interactive Glow + Count-Up Animation) -->
+        <div id="infra-metrics-counter" class="mt-8 infra-metrics-shell text-white rounded-3xl p-5 sm:p-7 lg:p-8">
+          <div class="relative z-10 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5 text-center">
+            <div class="infra-metric-tile p-3.5 sm:p-5" style="--tile-delay: 0.0s;">
+              <div class="infra-metric-icon text-sky-300"><i class="fas fa-hospital text-sm"></i></div>
+              <div class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-sky-300 mb-1 tracking-tight"
+                data-count-target="10000" data-count-suffix="+ sq ft">10,000+ sq ft</div>
+              <div class="text-[11px] sm:text-xs text-slate-300 font-medium">Central Laboratory Space</div>
+            </div>
+            <div class="infra-metric-tile p-3.5 sm:p-5" style="--tile-delay: 0.45s;">
+              <div class="infra-metric-icon text-sky-200"><i class="fas fa-award text-sm"></i></div>
+              <div class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-sky-200 mb-1 tracking-tight"
+                data-count-target="60" data-count-suffix="+ Years">60+ Years</div>
+              <div class="text-[11px] sm:text-xs text-slate-300 font-medium">Continuous Operation Since 1965</div>
+            </div>
+            <div class="infra-metric-tile p-3.5 sm:p-5" style="--tile-delay: 0.9s;">
+              <div class="infra-metric-icon text-emerald-300"><i class="fas fa-flask text-sm"></i></div>
+              <div class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-emerald-300 mb-1 tracking-tight"
+                data-count-target="1000" data-count-suffix="+ Tests">1000+ Tests</div>
+              <div class="text-[11px] sm:text-xs text-slate-300 font-medium">Clinical Investigation Menu</div>
+            </div>
+            <div class="infra-metric-tile p-3.5 sm:p-5" style="--tile-delay: 1.35s;">
+              <div class="infra-metric-icon text-sky-300"><i class="fas fa-map-marked-alt text-sm"></i></div>
+              <div class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-sky-300 mb-1 tracking-tight"
+                data-count-target="15" data-count-suffix="+ Service Point">15+ Service Point</div>
+              <div class="text-[11px] sm:text-xs text-slate-300 font-medium">Patna &amp; Surrounding Areas</div>
+            </div>
+          </div>
+        </div>
+        <script>
+          (function () {
+            const counterRoot = document.getElementById('infra-metrics-counter');
+            if (!counterRoot) return;
+            const els = counterRoot.querySelectorAll('[data-count-target]');
+            let ran = false;
+            function runCountUp() {
+              if (ran) return;
+              ran = true;
+              els.forEach(el => {
+                const target = parseInt(el.getAttribute('data-count-target'), 10);
+                const suffix = el.getAttribute('data-count-suffix') || '';
+                const useComma = target >= 10000;
+                const duration = 1100;
+                const start = performance.now();
+                function step(now) {
+                  const p = Math.min(1, (now - start) / duration);
+                  const eased = 1 - Math.pow(1 - p, 3);
+                  const val = Math.round(target * eased);
+                  el.textContent = (useComma ? val.toLocaleString('en-IN') : val) + suffix;
+                  if (p < 1) requestAnimationFrame(step);
+                }
+                requestAnimationFrame(step);
+              });
+            }
+            if ('IntersectionObserver' in window) {
+              const obs = new IntersectionObserver((entries) => {
+                if (entries.some(e => e.isIntersecting)) {
+                  runCountUp();
+                  obs.disconnect();
+                }
+              }, { threshold: 0.25 });
+              obs.observe(counterRoot);
+            } else {
+              runCountUp();
+            }
+          })();
+        </script>
+
+        <!-- Compact AI Patna Service Coverage Map Card (English Labels + Interactive Glow Effects) -->
+        <div class="max-w-3xl mx-auto mt-8">
+          <div class="patna-map-card" id="patna-collection-map-card">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-[#102C58] text-white border-b border-[#1E4785]">
+              <div class="flex items-center gap-2 text-xs font-extrabold tracking-wide uppercase">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>Patna Collection Network Map</span>
+              </div>
+              <span id="patna-map-status" class="text-[11px] font-semibold text-sky-200">
+                Central Lab: Buddh Marg, Opp. ISKCON Temple (Fraser Road Area) &bull; 15+ Service Areas
+              </span>
+            </div>
+
+            <div class="patna-map-canvas">
+              <img src="images/patna-map-ai.jpg" alt="Patna Service Points & Sample Collection Coverage Map"
+                class="w-full h-full object-cover block select-none">
+              <div class="patna-map-scanline"></div>
+
+              <!-- 16 Interactive English Locality Pins (13 Linked Centres + 3 Coverage Zones) -->
+              <a href="https://maps.app.goo.gl/281tbnvCuKW4dp3Y6" target="_blank" rel="noopener noreferrer" class="patna-map-pin" style="left: 31%; top: 11%; --pin-delay: 0.0s;" data-city="Ramnagari More" aria-label="Open Sen Diagnostics Ramnagri Google Maps" title="Open Sen Diagnostics – Ramnagri on Google Maps">
+                <span class="patna-pin-dot"></span><span class="patna-pin-label">Ramnagari More</span>
+              </a>
+              <a href="https://share.google/oQUpAwZRoLKHGPKmV" target="_blank" rel="noopener noreferrer" class="patna-map-pin" style="left: 15%; top: 19%; --pin-delay: 0.25s;" data-city="Gola Road" aria-label="Open Sen Diagnostics Gola Road Google Maps" title="Open Sen Diagnostics – Gola Road on Google Maps">
+                <span class="patna-pin-dot"></span><span class="patna-pin-label">Gola Road</span>
+              </a>
+              <a href="https://share.google/ymDcVgrMTR7cgngH5" target="_blank" rel="noopener noreferrer" class="patna-map-pin" style="left: 39%; top: 24%; --pin-delay: 0.5s;" data-city="Patliputra" aria-label="Open Sen Diagnostics Pataliputra Google Maps" title="Open Sen Diagnostics – Pataliputra on Google Maps">
+                <span class="patna-pin-dot"></span><span class="patna-pin-label">Patliputra</span>
+              </a>
+              <button type="button" class="patna-map-pin" style="left: 11%; top: 34%; --pin-delay: 0.75s;" data-city="Danapur" aria-label="Danapur">
+                <span class="patna-pin-dot"></span><span class="patna-pin-label">Danapur</span>
+              </button>
+              <button type="button" class="patna-map-pin" style="left: 74%; top: 35%; --pin-delay: 1.0s;" data-city="Ashok Rajpath" aria-label="Ashok Rajpath">
+                <span class="patna-pin-dot"></span><span class="patna-pin-label">Ashok Rajpath</span>
+              </button>
+              <a href="https://share.google/EjzJFdJlvhRckuYUo" target="_blank" rel="noopener noreferrer" class="patna-map-pin" style="left: 44%; top: 40%; --pin-delay: 1.25s;" data-city="Boring Canal Road" aria-label="Open Sen Diagnostics Boring Canal Road Google Maps" title="Open Sen Diagnostics – Boring Canal Road on Google Maps">
+                <span class="patna-pin-dot"></span><span class="patna-pin-label">Boring Canal Road</span>
+              </a>
+              <a href="https://share.google/EmpmdCG5rGvne0Hhx" target="_blank" rel="noopener noreferrer" class="patna-map-pin" style="left: 27%; top: 47%; --pin-delay: 1.5s;" data-city="Raja Bazar" aria-label="Open Sen Diagnostics Raja Bazar Google Maps" title="Open Sen Diagnostics – Raja Bazar on Google Maps">
+                <span class="patna-pin-dot"></span><span class="patna-pin-label">Raja Bazar</span>
+              </a>
+              <a href="https://maps.app.goo.gl/Q5uXKur39njuohBs7" target="_blank" rel="noopener noreferrer" class="patna-map-pin" style="left: 64%; top: 46%; --pin-delay: 1.75s;" data-city="Rajendra Nagar" aria-label="Open Sen Diagnostics Rajendra Nagar Google Maps" title="Open Sen Diagnostics – Rajendra Nagar on Google Maps">
+                <span class="patna-pin-dot"></span><span class="patna-pin-label">Rajendra Nagar</span>
+              </a>
+              <a href="https://www.google.com/maps/search/?api=1&query=Sen+Diagnostics+Budh+Marg+Patna" target="_blank" rel="noopener noreferrer" class="patna-map-pin is-hub is-active" style="left: 52%; top: 55%; --pin-delay: 0.1s;" data-city="Budh Marg" aria-label="Open Sen Diagnostics Budh Marg Main Laboratory Google Maps" title="Open Sen Diagnostics – Budh Marg on Google Maps">
+                <span class="patna-pin-dot"></span><span class="patna-pin-label">Buddh Marg (Opp. ISKCON)</span>
+              </a>
+              <a href="https://maps.app.goo.gl/z5iNrKkyv8R77je8A" target="_blank" rel="noopener noreferrer" class="patna-map-pin" style="left: 67%; top: 59%; --pin-delay: 0.4s;" data-city="Kankarbagh" aria-label="Open Sen Diagnostics Kankarbagh Google Maps" title="Open Sen Diagnostics – Kankarbagh on Google Maps">
+                <span class="patna-pin-dot"></span><span class="patna-pin-label">Kankarbagh</span>
+              </a>
+              <a href="https://share.google/fnTYFJI4w0leI6uC5" target="_blank" rel="noopener noreferrer" class="patna-map-pin" style="left: 88%; top: 61%; --pin-delay: 0.65s;" data-city="Patna City" aria-label="Open Sen Diagnostics Patna City Google Maps" title="Open Sen Diagnostics – Patna City on Google Maps">
+                <span class="patna-pin-dot"></span><span class="patna-pin-label">Patna City</span>
+              </a>
+              <a href="https://maps.app.goo.gl/EcENHGQNzQrW1su19" target="_blank" rel="noopener noreferrer" class="patna-map-pin" style="left: 43%; top: 67%; --pin-delay: 0.9s;" data-city="Mithapur" aria-label="Open Sen Diagnostics Mithapur Google Maps" title="Open Sen Diagnostics – Mithapur on Google Maps">
+                <span class="patna-pin-dot"></span><span class="patna-pin-label">Mithapur</span>
+              </a>
+              <a href="https://share.google/2upA6ImTGAf4tAibD" target="_blank" rel="noopener noreferrer" class="patna-map-pin" style="left: 12%; top: 72%; --pin-delay: 1.15s;" data-city="Khagaul" aria-label="Open Sen Diagnostics Khagaul Google Maps" title="Open Sen Diagnostics – Khagaul on Google Maps">
+                <span class="patna-pin-dot"></span><span class="patna-pin-label">Khagaul</span>
+              </a>
+              <button type="button" class="patna-map-pin" style="left: 77%; top: 72%; --pin-delay: 1.4s;" data-city="Bhagwat Nagar" aria-label="Bhagwat Nagar">
+                <span class="patna-pin-dot"></span><span class="patna-pin-label">Bhagwat Nagar</span>
+              </button>
+              <a href="https://share.google/eTBXPe2q07BzRq4qX" target="_blank" rel="noopener noreferrer" class="patna-map-pin" style="left: 33%; top: 78%; --pin-delay: 1.65s;" data-city="Anisabad" aria-label="Open Sen Diagnostics Anisabad Google Maps" title="Open Sen Diagnostics – Anisabad on Google Maps">
+                <span class="patna-pin-dot"></span><span class="patna-pin-label">Anisabad</span>
+              </a>
+              <a href="https://share.google/miNPrjAq7KMphjn4A" target="_blank" rel="noopener noreferrer" class="patna-map-pin" style="left: 20%; top: 88%; --pin-delay: 1.9s;" data-city="Phulwari Sharif" aria-label="Open Sen Diagnostics Phulwarisharif Google Maps" title="Open Sen Diagnostics – Phulwarisharif on Google Maps">
+                <span class="patna-pin-dot"></span><span class="patna-pin-label">Phulwari Sharif</span>
+              </a>
+            </div>
+
+            <!-- Mobile English City Selector Pills (prevents overlap on narrow screens) -->
+            <div class="sm:hidden p-3 bg-[#F4F8FF] border-t border-[#B8E1FA] flex flex-wrap justify-center gap-1.5">
+              <a href="https://www.google.com/maps/search/?api=1&query=Sen+Diagnostics+Budh+Marg+Patna" target="_blank" rel="noopener noreferrer" class="patna-city-chip is-active" data-city="Budh Marg" title="Open Sen Diagnostics – Budh Marg on Google Maps">Buddh Marg (Main Lab)</a>
+              <a href="https://maps.app.goo.gl/281tbnvCuKW4dp3Y6" target="_blank" rel="noopener noreferrer" class="patna-city-chip" data-city="Ramnagari More" title="Open Sen Diagnostics – Ramnagri on Google Maps">Ramnagari More</a>
+              <a href="https://share.google/oQUpAwZRoLKHGPKmV" target="_blank" rel="noopener noreferrer" class="patna-city-chip" data-city="Gola Road" title="Open Sen Diagnostics – Gola Road on Google Maps">Gola Road</a>
+              <a href="https://share.google/ymDcVgrMTR7cgngH5" target="_blank" rel="noopener noreferrer" class="patna-city-chip" data-city="Patliputra" title="Open Sen Diagnostics – Pataliputra on Google Maps">Patliputra</a>
+              <button type="button" class="patna-city-chip" data-city="Danapur">Danapur</button>
+              <a href="https://share.google/EmpmdCG5rGvne0Hhx" target="_blank" rel="noopener noreferrer" class="patna-city-chip" data-city="Raja Bazar" title="Open Sen Diagnostics – Raja Bazar on Google Maps">Raja Bazar</a>
+              <a href="https://share.google/EjzJFdJlvhRckuYUo" target="_blank" rel="noopener noreferrer" class="patna-city-chip" data-city="Boring Canal Road" title="Open Sen Diagnostics – Boring Canal Road on Google Maps">Boring Canal Road</a>
+              <button type="button" class="patna-city-chip" data-city="Ashok Rajpath">Ashok Rajpath</button>
+              <a href="https://maps.app.goo.gl/Q5uXKur39njuohBs7" target="_blank" rel="noopener noreferrer" class="patna-city-chip" data-city="Rajendra Nagar" title="Open Sen Diagnostics – Rajendra Nagar on Google Maps">Rajendra Nagar</a>
+              <a href="https://maps.app.goo.gl/z5iNrKkyv8R77je8A" target="_blank" rel="noopener noreferrer" class="patna-city-chip" data-city="Kankarbagh" title="Open Sen Diagnostics – Kankarbagh on Google Maps">Kankarbagh</a>
+              <a href="https://maps.app.goo.gl/EcENHGQNzQrW1su19" target="_blank" rel="noopener noreferrer" class="patna-city-chip" data-city="Mithapur" title="Open Sen Diagnostics – Mithapur on Google Maps">Mithapur</a>
+              <a href="https://share.google/fnTYFJI4w0leI6uC5" target="_blank" rel="noopener noreferrer" class="patna-city-chip" data-city="Patna City" title="Open Sen Diagnostics – Patna City on Google Maps">Patna City</a>
+              <button type="button" class="patna-city-chip" data-city="Bhagwat Nagar">Bhagwat Nagar</button>
+              <a href="https://share.google/2upA6ImTGAf4tAibD" target="_blank" rel="noopener noreferrer" class="patna-city-chip" data-city="Khagaul" title="Open Sen Diagnostics – Khagaul on Google Maps">Khagaul</a>
+              <a href="https://share.google/eTBXPe2q07BzRq4qX" target="_blank" rel="noopener noreferrer" class="patna-city-chip" data-city="Anisabad" title="Open Sen Diagnostics – Anisabad on Google Maps">Anisabad</a>
+              <a href="https://share.google/miNPrjAq7KMphjn4A" target="_blank" rel="noopener noreferrer" class="patna-city-chip" data-city="Phulwari Sharif" title="Open Sen Diagnostics – Phulwarisharif on Google Maps">Phulwari Sharif</a>
+            </div>
+
+            <!-- Compact Highlight Banner & Exact Pin Links Below Map -->
+            <div class="bg-[#157CBF] text-white px-4 py-2 text-xs sm:text-sm font-bold tracking-wide flex flex-wrap items-center justify-center sm:justify-between gap-2">
+              <span id="patna-open-pin-label">Sen Diagnostics – Budh Marg (Main Laboratory)</span>
+              <div class="flex flex-wrap items-center justify-center gap-2">
+                <a id="patna-open-pin-link" href="https://www.google.com/maps/search/?api=1&query=Sen+Diagnostics+Budh+Marg+Patna" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 bg-white text-[#102C58] px-3 py-1 rounded-full text-xs font-extrabold hover:bg-[#DFF2FD] transition">
+                  <i class="fas fa-map-marker-alt text-[#157CBF]"></i> <span>Open Main Lab Maps</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Patient Facilities & Visiting the Central Laboratory (Section 5) -->
+    <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <span
+            class="inline-block px-3 py-1 bg-emerald-100 text-emerald-800 rounded-full text-xs font-bold uppercase tracking-wider mb-3">
+            Patient Facilities &amp; Visiting
+          </span>
+          <h2 class="text-3xl font-extrabold text-[#102C58] tracking-tight mb-4">
+            Visiting the Central Laboratory
+          </h2>
+          <p class="text-gray-600 text-sm leading-relaxed mb-6">
+            The central laboratory offers facilities for patient registration, phlebotomy and specimen submission. Designated collection spaces support privacy during sample collection. Located on Budh Marg, Patna, Bihar – 800001 (opposite ISKCON Temple, near Ashok Cinema).
+          </p>
+
+          <div class="space-y-4">
+            <div class="flex items-start gap-3">
+              <div
+                class="w-8 h-8 rounded-lg bg-sky-100 text-sky-600 flex items-center justify-center text-sm mt-0.5 shrink-0">
+                <i class="fas fa-chair"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-[#102C58]">Registration &amp; Designated Privacy Spaces</h4>
+                <p class="text-xs text-gray-500">Structured registration, phlebotomy and specimen submission areas with designated spaces to support privacy during sample collection.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <div
+                class="w-8 h-8 rounded-lg bg-[#DFF2FD] text-[#157CBF] flex items-center justify-center text-sm mt-0.5 shrink-0">
+                <i class="fas fa-wheelchair"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-[#102C58]">Mobility Assistance &amp; Senior Citizens</h4>
+                <p class="text-xs text-gray-500">Patients who require mobility assistance, senior citizens and those with specific collection needs may contact the front desk in advance to discuss available arrangements.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <div
+                class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center text-sm mt-0.5 shrink-0">
+                <i class="fas fa-clock"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-[#102C58]">Open Seven Days</h4>
+                <p class="text-xs text-gray-500">Mon–Sat: 7:00 am – 9:00 pm (Last sample collection: 8:00 pm); Sun: 7:00 am – 6:00 pm (Last sample collection: 5:00 pm).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
+            <a href="contact-us.html" class="btn-hospital-primary text-sm font-bold">
+              <i class="fas fa-map-marked-alt mr-2"></i> Directions, Cutoffs &amp; Hours
+            </a>
+            <button onclick="openBookingModal('Budh Marg Lab Visit', 0)"
+              class="btn-hospital-outline text-sm font-semibold">
+              <i class="fas fa-calendar-check mr-2"></i> Schedule Appointment
+            </button>
+          </div>
+        </div>
+
+        <!-- Center Address & Quick Specs Card -->
+        <div
+          class="bg-gradient-to-br from-[#102C58] to-[#0E3A70] text-white rounded-3xl p-8 border border-[#1E4785] shadow-2xl relative overflow-hidden"
+          data-3d-tilt>
+          <div class="absolute -right-10 -bottom-10 w-48 h-48 bg-sky-500/10 rounded-full blur-2xl pointer-events-none">
+          </div>
+
+          <div class="flex items-center gap-2 text-xs font-bold text-sky-400 uppercase tracking-wider mb-2">
+            <i class="fas fa-hospital"></i> Central Processing Facility
+          </div>
+          <h3 class="text-2xl font-extrabold text-white mb-2">Buddh Marg Diagnostic Center</h3>
+          <p class="text-gray-300 text-xs mb-6">Sen Diagnostics, Buddh Marg, opp. ISKCON Temple Patna, Fraser Road Area, Patna, Bihar 800001
+            &bull; <a href="https://www.google.com/maps/search/?api=1&query=Sen+Diagnostics+Budh+Marg+Patna" target="_blank" rel="noopener noreferrer" class="text-sky-300 underline font-semibold">Open Maps</a>
+          </p>
+
+          <div class="space-y-3 border-t border-[#1E4785] pt-5 text-xs text-gray-300">
+            <div class="flex items-center justify-between">
+              <span class="text-gray-400">Working Days:</span>
+              <span class="font-bold text-white">Monday &ndash; Sunday (Open 7 Days)</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-gray-400">Mon &ndash; Sat Timings:</span>
+              <span class="font-bold text-white">7:00 AM &ndash; 9:00 PM</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-gray-400">Sunday Timings:</span>
+              <span class="font-bold text-cyan-300">7:00 AM &ndash; 6:00 PM</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-gray-400">Direct Front Desk:</span>
+              <a href="tel:+917481953528" class="font-bold text-sky-400 hover:underline">+91 74819 53528</a>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-gray-400">Landline Desk:</span>
+              <span class="font-bold text-sky-300"><a href="tel:06122225152" class="hover:underline">0612 222
+                  5152</a> / <a href="tel:06122226868" class="hover:underline">6868</a></span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-gray-400">WhatsApp Dispatch:</span>
+              <a href="https://wa.me/917481955502?text=Hello%20Sen%20Diagnostics%2C%20I%20would%20like%20assistance%20with%20WhatsApp%20report%20dispatch." target="_blank" rel="noopener noreferrer"
+                class="font-bold text-emerald-400 hover:underline">+91 74819 55502</a>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-[#1E4785]/80 flex items-center justify-between text-xs">
+            <span class="text-gray-400">NABL Accreditation No:</span>
+            <span
+              class="px-2 py-1 bg-emerald-900/60 text-emerald-300 border border-emerald-700 rounded font-mono font-bold">MC-6584</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Home Sample Collection Availability Banner (Section 5) -->
+    <section class="bg-gray-100 py-12 border-t border-gray-300">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h3 class="text-2xl font-bold text-[#102C58] mb-2">Home Sample Collection</h3>
+        <p class="text-gray-600 text-sm max-w-2xl mx-auto mb-6">
+          Home sample collection is available subject to location, test requirements, appointment and staff availability. Please contact the laboratory for service areas, charges, preparation instructions and expected reporting time. Certain specimens and procedures require collection at the laboratory.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <button onclick="openBookingModal('Home Collection', 0)"
+            class="btn-hospital-primary px-8 py-3 text-sm font-bold shadow-md shadow-sky-600/30">
+            <i class="fas fa-home mr-2"></i> Enquire for Home Collection
+          </button>
+          <a href="packages.html" class="btn-hospital-outline px-6 py-3 text-sm font-semibold">
+            <i class="fas fa-heartbeat mr-2"></i> View Health Profiles
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. Global Footer -->
+  <footer class="hospital-footer">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+
+        <!-- Col 1: Brand & Accreditation -->
+        <div class="lg:col-span-2">
+          <div class="mb-4">
+            <img src="images/sen-logo.jpg" alt="Sen Diagnostics - Since 1965" class="footer-logo-img mb-3">
+          </div>
+          <p class="text-xs text-gray-300 font-semibold mb-1.5">
+            Sen Diagnostics Private Limited. Established 1965. Budh Marg, Patna, Bihar.
+          </p>
+          <p class="text-xs text-gray-400 mb-3 font-mono">CIN: U00092BR1990PTC004168</p>
+          <p class="text-xs text-gray-400 leading-relaxed mb-2 max-w-lg">
+            NABL-accredited central laboratory (ISO 15189:2022, Certificate No. MC-6584 for approved scope) &bull;
+            ISO 9001:2015 certified QMS &bull; ISHTM–AIIMS EQAP (haematology) &amp; Bio-Rad EQAS (clinical chemistry &amp; immunoassay) participant.
+          </p>
+          <p class="text-[11px] text-gray-500 leading-relaxed max-w-lg">
+            External quality assessment helps monitor laboratory performance; participation is not accreditation.
+          </p>
+        </div>
+
+        <!-- Col 2: Navigation Links -->
+        <div>
+          <h4 class="text-base font-bold text-white mb-4 relative pb-2 border-b border-[#1E4785]">Hospital Pages</h4>
+          <ul class="space-y-1.5 text-sm">
+            <li><a href="index.html" class="footer-link-item"><i class="fas fa-chevron-right text-xs text-gray-600"></i> Home</a></li>
+            <li><a href="about.html" class="footer-link-item"><i class="fas fa-chevron-right text-xs text-gray-600"></i> About Us</a></li>
+            <li><a href="our-team.html" class="footer-link-item"><i class="fas fa-chevron-right text-xs text-gray-600"></i> Our Team</a></li>
+            <li><a href="center-facility.html" class="footer-link-item"><i class="fas fa-chevron-right text-xs text-gray-600"></i> Laboratory Services</a></li>
+            <li><a href="test-list.html" class="footer-link-item"><i class="fas fa-chevron-right text-xs text-gray-600"></i> Test Directory</a></li>
+            <li><a href="packages.html" class="footer-link-item"><i class="fas fa-chevron-right text-xs text-gray-600"></i> Health Check-up Profiles</a></li>
+            <li><a href="service-centres.html" class="footer-link-item"><i class="fas fa-chevron-right text-xs text-gray-600"></i> Service Points</a></li>
+            <li><a href="our-activities.html" class="footer-link-item"><i class="fas fa-chevron-right text-xs text-gray-600"></i> Our Activities</a></li>
+            <li><a href="contact-us.html" class="footer-link-item"><i class="fas fa-chevron-right text-xs text-gray-600"></i> Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Central Facility -->
+        <div>
+          <h4 class="text-base font-bold text-white mb-4 relative pb-2 border-b border-[#1E4785]">Central Laboratory</h4>
+          <p class="text-xs text-gray-400 mb-2.5">
+            <i class="fas fa-map-marker-alt text-[#157CBF] mr-2"></i>
+            <a href="https://www.google.com/maps?q=25.606790452775765,85.13403927920602" target="_blank" rel="noopener noreferrer" class="hover:text-white">
+              Sen Diagnostics, Buddh Marg, opp. ISKCON Temple Patna, Fraser Road Area, Patna, Bihar 800001
+            </a>
+          </p>
+          <p class="text-xs text-gray-400 mb-2">
+            <i class="fas fa-phone-alt text-sky-400 mr-2"></i> Front desk: <a href="tel:+917481953528" class="hover:text-white">+91 74819 53528</a>
+          </p>
+          <p class="text-xs text-gray-400 mb-2">
+            <i class="fas fa-phone text-sky-300 mr-2"></i> <a href="tel:06122225152" class="hover:text-white">0612 222 5152</a> / <a href="tel:06122226868" class="hover:text-white">0612 222 6868</a>
+          </p>
+          <p class="text-xs text-gray-400 mb-2">
+            <i class="fa-brands fa-whatsapp text-emerald-400 mr-2"></i> <a href="https://wa.me/917481955502?text=Hello%20Sen%20Diagnostics%2C%20I%20would%20like%20assistance%20with%20WhatsApp%20report%20dispatch."
+              target="_blank" rel="noopener noreferrer" class="hover:text-white">+91 74819 55502 (WhatsApp report dispatch)</a>
+          </p>
+          <p class="text-xs text-gray-400 mb-4">
+            <i class="fas fa-envelope text-sky-400 mr-2"></i> ask@senlabs.in
+          </p>
+          <button type="button"
+            class="open-holiday-modal btn-hospital-outline text-xs w-full justify-center py-2">
+            <i class="far fa-calendar-alt mr-1"></i> List of Holidays 2027
+          </button>
+        </div>
+
+      </div>
+
+      <div class="pt-6 border-t border-[#1E4785] space-y-3 text-xs text-gray-400">
+        <div class="flex flex-col sm:flex-row justify-between items-center gap-3">
+          <div>Copyright &copy; 2024 <strong>Sen Diagnostics Private Limited</strong> &bull; CIN: U00092BR1990PTC004168</div>
+          <div class="flex flex-wrap items-center justify-center gap-2 text-sky-300">
+            <a href="contact-us.html#privacy-policy" class="hover:text-white">Privacy policy</a> &middot;
+            <a href="contact-us.html#terms-of-use" class="hover:text-white">Terms of use</a> &middot;
+            <a href="contact-us.html" class="hover:text-white">Contact us</a> &middot;
+            <a href="about.html#accreditation-scope" class="hover:text-white">Accreditation scope</a> &middot;
+            <a href="contact-us.html#feedback-grievances" class="hover:text-white">Feedback and grievances</a>
+          </div>
+        </div>
+        <p class="text-[11px] text-gray-500 text-center sm:text-left leading-relaxed">
+          Website information is general and may be updated periodically. Test preparation, availability, reporting time and charges should be confirmed when arranging collection. Personal medical decisions should be made in consultation with a qualified medical practitioner.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 9. Interactive Booking Modal -->
+  <div id="booking-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 class="text-xl font-bold text-white flex items-center gap-2">
+            <i class="fas fa-notes-medical text-[#157CBF]"></i> Book Investigation / Lab Visit
+          </h3>
+          <p class="text-xs text-gray-400 mt-0.5">Sen Diagnostics Central Processing Lab &bull; Budh Marg, Patna</p>
+        </div>
+        <button id="close-booking-modal" class="text-gray-400 hover:text-white text-xl p-1">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="booking-form" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Selected Investigation / Service</label>
+            <div class="flex items-center justify-between bg-sky-50 border border-sky-200 rounded-lg p-2.5">
+              <input type="text" id="book-test-name"
+                class="bg-transparent border-none text-sky-900 font-bold text-sm w-full outline-none" readonly
+                value="Central Facility Appointment">
+              <span id="book-price-display"
+                class="font-extrabold text-[#157CBF] text-base whitespace-nowrap ml-2">₹0</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Patient Full Name *</label>
+              <input type="text" id="book-patient-name" required placeholder="e.g. Ramesh Kumar"
+                class="w-full text-xs px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Contact Mobile Number *</label>
+              <input type="tel" id="book-patient-phone" required placeholder="e.g. 9876543210"
+                class="w-full text-xs px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 outline-none">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Preferred Date</label>
+              <input type="date" id="book-date"
+                class="w-full text-xs px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Preferred Time Slot</label>
+              <select id="book-slot"
+                class="w-full text-xs px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 outline-none">
+                <option value="07:00 AM - 09:00 AM (Fasting)">07:00 AM - 09:00 AM (Fasting)</option>
+                <option value="09:00 AM - 11:00 AM">09:00 AM - 11:00 AM</option>
+                <option value="11:00 AM - 01:00 PM">11:00 AM - 01:00 PM</option>
+                <option value="01:00 PM - 04:00 PM">01:00 PM - 04:00 PM</option>
+                <option value="04:00 PM - 07:00 PM">04:00 PM - 07:00 PM</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Service Type</label>
+            <div class="grid grid-cols-2 gap-3">
+              <label
+                class="flex items-center gap-2 p-2.5 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 text-xs">
+                <input type="radio" name="collection-type" value="center" checked class="text-sky-600">
+                <span class="font-medium text-gray-800">Budh Marg Lab Visit</span>
+              </label>
+              <label
+                class="flex items-center gap-2 p-2.5 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 text-xs">
+                <input type="radio" name="collection-type" value="home" class="text-sky-600">
+                <span class="font-medium text-gray-800">Home Sample Collection</span>
+              </label>
+            </div>
+          </div>
+
+          <div id="address-field-wrap">
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Notes / Address (if home collection
+              requested)</label>
+            <textarea id="book-address" rows="2"
+              placeholder="Optional notes, doctor's prescription reference, or residential address in Patna..."
+              class="w-full text-xs p-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 outline-none"></textarea>
+          </div>
+
+          <div class="pt-2">
+            <button type="submit"
+              class="w-full sen-btn-mail-submit justify-center py-2.5 text-sm font-bold">
+              <i class="fas fa-envelope mr-1.5"></i> Confirm &amp; Send via Email (ask@senlabs.in &amp; Patient)
+            </button>
+            <p class="text-[11px] text-gray-500 text-center mt-2">
+              Confirmation sent via Email to ask@senlabs.in &amp; Patient.
+            </p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10. Official 2027 Holiday Schedule Modal -->
+  <div id="holiday-modal" class="modal-backdrop">
+    <div class="modal-card max-w-2xl">
+      <div class="modal-header">
+        <div>
+          <h3 class="text-xl font-bold text-white flex items-center gap-2">
+            <i class="far fa-calendar-alt text-sky-400"></i> List of Holidays &ndash; 2027
+          </h3>
+          <p class="text-xs text-gray-400">Sen Diagnostics Central Laboratory, Budh Marg, Patna</p>
+        </div>
+        <button id="close-holiday-modal" class="text-gray-400 hover:text-white text-xl p-1">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body p-6">
+        <p class="text-xs text-gray-600 mb-4 leading-relaxed">
+          The central laboratory remains closed on the following declared holidays. Routine and emergency phlebotomy
+          resumes normally the following morning at 7:00 AM.
+        </p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="bg-gray-100 text-gray-700 border-b border-gray-200">
+                <th class="py-2.5 px-3 font-bold">Holiday / Occasion</th>
+                <th class="py-2.5 px-3 font-bold">Date (2026)</th>
+                <th class="py-2.5 px-3 font-bold">Day</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200 text-gray-600">
+              <tr><td class="py-2.5 px-3 font-bold">1</td><td class="py-2.5 px-3">26th January 2027</td><td class="py-2.5 px-3">Tuesday</td><td class="py-2.5 px-3">Republic Day</td></tr>
+              <tr class="bg-[#DFF2FD]/65"><td class="py-2.5 px-3 font-bold">2</td><td class="py-2.5 px-3">22nd March 2027</td><td class="py-2.5 px-3">Monday</td><td class="py-2.5 px-3">Holi</td></tr>
+              <tr class="bg-[#DFF2FD]/65"><td class="py-2.5 px-3 font-bold"></td><td class="py-2.5 px-3">23rd March 2027</td><td class="py-2.5 px-3">Tuesday</td><td class="py-2.5 px-3">Holi</td></tr>
+              <tr class="bg-[#DFF2FD]/65"><td class="py-2.5 px-3 font-bold"></td><td class="py-2.5 px-3">24th March 2027</td><td class="py-2.5 px-3">Wednesday</td><td class="py-2.5 px-3">Annual Maintenance</td></tr>
+              <tr><td class="py-2.5 px-3 font-bold">3</td><td class="py-2.5 px-3">15th August 2027</td><td class="py-2.5 px-3">Sunday</td><td class="py-2.5 px-3">Independence Day</td></tr>
+              <tr class="bg-[#DFF2FD]/65"><td class="py-2.5 px-3 font-bold">4</td><td class="py-2.5 px-3">6th October 2027</td><td class="py-2.5 px-3">Wednesday</td><td class="py-2.5 px-3">Durga Puja</td></tr>
+              <tr class="bg-[#DFF2FD]/65"><td class="py-2.5 px-3 font-bold"></td><td class="py-2.5 px-3">7th October 2027</td><td class="py-2.5 px-3">Thursday</td><td class="py-2.5 px-3">Durga Puja</td></tr>
+              <tr class="bg-[#DFF2FD]/65"><td class="py-2.5 px-3 font-bold"></td><td class="py-2.5 px-3">8th October 2027</td><td class="py-2.5 px-3">Friday</td><td class="py-2.5 px-3">Durga Puja</td></tr>
+              <tr class="bg-[#DFF2FD]/65"><td class="py-2.5 px-3 font-bold"></td><td class="py-2.5 px-3">9th October 2027</td><td class="py-2.5 px-3">Saturday</td><td class="py-2.5 px-3">Dussehra / Durga Puja</td></tr>
+              <tr><td class="py-2.5 px-3 font-bold">5</td><td class="py-2.5 px-3">29th October 2027</td><td class="py-2.5 px-3">Friday</td><td class="py-2.5 px-3">Diwali</td></tr>
+              <tr class="bg-[#DFF2FD]/65"><td class="py-2.5 px-3 font-bold">6</td><td class="py-2.5 px-3">4th November 2027</td><td class="py-2.5 px-3">Thursday</td><td class="py-2.5 px-3">Chhath Puja</td></tr>
+              <tr class="bg-[#DFF2FD]/65"><td class="py-2.5 px-3 font-bold"></td><td class="py-2.5 px-3">5th November 2027</td><td class="py-2.5 px-3">Friday</td><td class="py-2.5 px-3">Chhath Puja</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11. Floating WhatsApp Action Button -->
+  <a href="https://wa.me/917481955502?text=Hello%20Sen%20Diagnostics%2C%20I%20would%20like%20to%20book%20a%20diagnostic%20test%20or%20home%20collection."
+    target="_blank" rel="noopener noreferrer" class="btn-floating-whatsapp" aria-label="Chat on WhatsApp" title="Chat on WhatsApp (+91 74819 55502)">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- 12. Toast Notification Container -->
+  <div id="hospital-toast-container" class="fixed bottom-6 left-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Scripts -->
+  <script src="js/main.js?v=20261243"></script>
+
+  <!-- MOBILE BOTTOM STICKY QUICK-ACTION BAR -->
+  <aside class="mobile-sticky-action-bar" aria-label="Mobile Quick Actions">
+    <div class="mobile-action-bar-inner">
+      <a href="tel:+917481953528" class="mobile-action-tab" title="Call Sen Diagnostics">
+        <div class="mobile-tab-icon-wrap text-sky-600">
+          <i class="fas fa-phone-alt"></i>
+        </div>
+        <span class="mobile-tab-label">Call Lab</span>
+      </a>
+      <a href="https://wa.me/917481955502?text=Hello%20Sen%20Diagnostics%2C%20I%20would%20like%20assistance%20on%20WhatsApp."
+        target="_blank" rel="noopener noreferrer" class="mobile-action-tab" title="Chat on WhatsApp (+91 74819 55502)">
+        <div class="mobile-tab-icon-wrap text-emerald-600">
+          <i class="fa-brands fa-whatsapp"></i>
+        </div>
+        <span class="mobile-tab-label">WhatsApp</span>
+      </a>
+      <button type="button" class="mobile-action-btn-primary"
+        onclick="openBookingModal('General Investigation Inquiry', 0)" title="Book Home Visit">
+        <div class="pulse-ring"></div>
+        <i class="fas fa-calendar-check text-sm"></i>
+        <span>Book Visit</span>
+      </button>
+      <a href="service-centres.html" class="mobile-action-tab" title="Find Patna Service Points">
+        <div class="mobile-tab-icon-wrap text-[#157CBF]">
+          <i class="fas fa-map-marker-alt"></i>
+        </div>
+        <span class="mobile-tab-label">Service Points</span>
+      </a>
+    </div>
+  </aside>
+
+</body>
+
+</html>
