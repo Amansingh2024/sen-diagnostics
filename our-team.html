@@ -407,6 +407,35 @@
           </div>
         </div>
 
+        <!-- Dr. Priyanka Narain -->
+        <div class="team-card-3d cursor-pointer"
+          onclick="openLightbox('images/sen-logo.jpg', 'Dr. Priyanka Narain - Consultant Microbiologist', 'Consultant Microbiologist at Sen Diagnostics Pvt. Ltd.')">
+          <div class="team-card-inner">
+            <div class="team-img-wrap bg-slate-100 flex flex-col items-center justify-center text-slate-400">
+              <div class="w-20 h-20 rounded-full bg-slate-200 flex items-center justify-center mb-2 border-2 border-dashed border-slate-300">
+                <i class="fas fa-user-md text-3xl text-slate-400"></i>
+              </div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Photo Coming Soon</span>
+              <div class="expand-btn"><i class="fas fa-expand-alt"></i></div>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <span
+                  class="text-[11px] font-bold uppercase tracking-wider text-sky-600 bg-sky-50 px-2.5 py-1 rounded-full inline-block mb-2">
+                  Consultant Microbiologist
+                </span>
+                <h3 class="text-base font-bold text-[#102C58] leading-snug">Dr. Priyanka Narain</h3>
+                <p class="text-xs text-gray-500 mt-2 line-clamp-2">Consultant Microbiologist, Sen Diagnostics Pvt. Ltd.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-400">
+                <span><i class="fas fa-microscope text-sky-500 mr-1"></i> Microbiology</span>
+                <span class="text-[#157CBF] font-semibold">View Details <i
+                    class="fas fa-arrow-right text-[10px] ml-0.5"></i></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- Department 1: Bio-chemistry -->
         <div class="team-card-3d cursor-pointer"
           onclick="openLightbox('images/team/dept-biochemistry.jpg', 'Bio-chemistry', 'Automated Abbott ARCHITECT PLUS clinical chemistry testing for liver, kidney, lipid, cardiac, and metabolic profiles.')">
@@ -741,16 +770,16 @@
 
   <!-- LIGHTBOX MODAL FOR HD PHOTO PREVIEW -->
   <div id="imageModal"
-    class="fixed inset-0 z-50 bg-[#102C58]/88 backdrop-blur-md opacity-0 pointer-events-none flex items-center justify-center p-4">
+    class="fixed inset-0 z-50 bg-black/95 backdrop-blur-md opacity-0 pointer-events-none flex items-center justify-center p-4">
     <button onclick="closeLightbox()"
-      class="absolute top-6 right-6 w-12 h-12 rounded-full bg-[#157CBF] text-white hover:bg-[#106399] border border-white/30 flex items-center justify-center text-xl transition-colors">
+      class="absolute top-6 right-6 w-12 h-12 rounded-full bg-neutral-800 text-white hover:bg-neutral-700 border border-white/25 flex items-center justify-center text-xl transition-colors">
       <i class="fas fa-times"></i>
     </button>
-    <div class="max-w-4xl w-full text-center">
+    <div class="max-w-4xl w-full text-center bg-black/80 rounded-2xl p-4 sm:p-6 border border-white/10">
       <img id="modalImg" src="" alt="Team Photo Preview"
-        class="max-h-[75vh] w-auto mx-auto rounded-2xl shadow-2xl object-contain border border-white/20">
+        class="max-h-[65vh] w-auto mx-auto rounded-xl shadow-2xl object-contain border border-white/15">
       <h3 id="modalTitle" class="text-xl sm:text-2xl font-bold text-white mt-4 font-serif"></h3>
-      <p id="modalDesc" class="text-sm text-slate-300 mt-1 max-w-xl mx-auto"></p>
+      <p id="modalDesc" class="text-sm text-neutral-300 mt-2 max-w-xl mx-auto leading-relaxed"></p>
     </div>
   </div>
 
