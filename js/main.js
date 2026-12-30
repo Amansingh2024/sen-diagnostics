@@ -16,6 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
   init3DTilt();
   initFlipCards();
   initTestDirectory();
+  initNablScopeTable();
   initBookingSystem();
   initHolidayModal();
   initAccordion();
@@ -406,292 +407,254 @@ function initFlipCards() {
    4. Real-Time Diagnostic Test Search Engine
    ========================================================================== */
 const testDatabase = [
-  { name: 'Complete Blood Count (CBC) with Peripheral Smear', price: 350, sample: 'EDTA Whole Blood', time: 'Same Day', cat: 'hematology' },
-  { name: 'Kidney Function Test (KFT / RFT - 7 Tests)', price: 900, sample: 'Serum (Fasting/Random)', time: 'Same Day', cat: 'biochemistry' },
-  { name: 'Liver Function Test (LFT - 11 Tests)', price: 900, sample: 'Serum (Fasting)', time: 'Same Day', cat: 'biochemistry' },
-  { name: 'LFT + KFT Combo Profile', price: 1530, sample: 'Serum', time: 'Same Day', cat: 'biochemistry' },
-  { name: 'Lipid Profile (8 Essential Parameters)', price: 900, sample: 'Serum (10-12 hrs Fasting)', time: 'Same Day', cat: 'cardiac' },
-  { name: 'HbA1c (Glycosylated Hemoglobin)', price: 500, sample: 'EDTA Blood (Random)', time: 'Same Day', cat: 'diabetes' },
-  { name: 'Thyroid Profile Total (T3, T4, TSH)', price: 600, sample: 'Serum (Fasting)', time: 'Same Day', cat: 'biochemistry' },
-  { name: 'Vitamin D (25-Hydroxy)', price: 1200, sample: 'Serum', time: 'Same Day', cat: 'biochemistry' },
-  { name: 'Vitamin B12 (Cyanocobalamin)', price: 1000, sample: 'Serum', time: 'Same Day', cat: 'biochemistry' },
-  { name: 'Serum Ferritin', price: 650, sample: 'Serum', time: 'Same Day', cat: 'hematology' },
-  { name: 'HOMA-IR (Insulin Resistance Index)', price: 900, sample: 'Fasting Serum', time: 'Same Day', cat: 'diabetes' },
-  { name: 'Blood Urea Nitrogen (BUN)', price: 150, sample: 'Serum', time: 'Same Day', cat: 'biochemistry' },
-  { name: 'Serum Creatinine', price: 150, sample: 'Serum', time: 'Same Day', cat: 'biochemistry' },
-  { name: 'Serum Uric Acid', price: 150, sample: 'Serum', time: 'Same Day', cat: 'biochemistry' },
-  { name: 'Serum Electrolytes (Na+, K+, Cl-)', price: 450, sample: 'Serum', time: 'Same Day', cat: 'biochemistry' },
-  { name: 'Beta Thalassemia HPLC (Hemoglobin Variant)', price: 1000, sample: 'EDTA Whole Blood', time: '48 Hours', cat: 'hematology' },
-  { name: 'Cardiac High-Sensitivity CRP (hs-CRP)', price: 600, sample: 'Serum', time: 'Same Day', cat: 'cardiac' },
-  { name: 'NT-proBNP (Heart Failure Marker)', price: 2500, sample: 'Serum/Plasma', time: 'Same Day', cat: 'cardiac' },
-  { name: 'Troponin-I (High Sensitivity)', price: 1400, sample: 'Serum', time: 'Same Day', cat: 'cardiac' },
-  { name: 'D-Dimer Quantitative Assay', price: 1200, sample: 'Citrate Plasma', time: 'Same Day', cat: 'hematology' },
-  { name: 'Urine Albumin:Creatinine Ratio (ACR)', price: 550, sample: 'Spot Urine', time: 'Same Day', cat: 'routine' },
-  { name: 'Urine Routine & Microscopic Examination', price: 150, sample: 'Clean Catch Urine', time: 'Same Day', cat: 'routine' },
-  { name: 'Blood Glucose (Fasting or PP or Random)', price: 60, sample: 'Fluoride Plasma', time: 'Same Day', cat: 'diabetes' },
-  { name: 'Total IgE (Allergy Screening Marker)', price: 800, sample: 'Serum', time: 'Same Day', cat: 'immunology' },
-  { name: 'Rheumatoid Factor (RA Factor) Quantitative', price: 400, sample: 'Serum', time: 'Same Day', cat: 'immunology' },
-  { name: 'Anti-Streptolysin O (ASO Titre)', price: 400, sample: 'Serum', time: 'Same Day', cat: 'immunology' },
-  { name: 'Viral Markers Combo (HIV 1 & 2, HBsAg, HCV)', price: 1200, sample: 'Serum', time: 'Same Day', cat: 'immunology' },
-  { name: 'Microbiological Automated Culture & Sensitivity', price: 800, sample: 'Urine/Pus/Sputum', time: '48-72 Hours', cat: 'routine' },
-  { name: 'Serum Lipase / Amylase', price: 700, sample: 'Serum', time: 'Same Day', cat: 'biochemistry' },
-  { name: 'Fluid Analysis (Pleural / Ascitic Fluid)', price: 750, sample: 'Aspirated Fluid', time: 'Same Day', cat: 'routine' }
+  { name: 'Fluid/Urine Lipase', price: 700, sample: 'Random', time: 'Same Day', cat: 'routine' },
+  { name: 'Urine Urea', price: 350, sample: 'Random', time: 'Same Day', cat: 'routine' },
+  { name: 'Urine PO4', price: 500, sample: 'Random', time: 'Same Day', cat: 'routine' },
+  { name: 'Serum Chloride', price: 170, sample: 'Random', time: 'Same Day', cat: 'biochemistry' },
+  { name: 'Blood Urea Nitrogen (BUN)', price: 150, sample: 'Random', time: 'Same Day', cat: 'biochemistry' },
+  { name: 'Fluid/Urine Sodium', price: 400, sample: 'Random', time: 'Same Day', cat: 'routine' },
+  { name: 'Fluid/Urine Potassium', price: 400, sample: 'Random', time: 'Same Day', cat: 'routine' },
+  { name: 'Fluid Chem+TLC', price: 600, sample: 'Random', time: 'Next Day', cat: 'routine' },
+  { name: 'Ascitic/Peritoneal Fluid Analysis', price: 750, sample: 'Random', time: 'Next Day', cat: 'routine' },
+  { name: 'Pleural/Chest Fluid Analysis', price: 1300, sample: 'Random', time: 'Next Day', cat: 'routine' },
+  { name: 'Sodium', price: 170, sample: 'Random', time: 'Same Day', cat: 'biochemistry' },
+  { name: 'Lactose Dehydrogenase (LDH)', price: 550, sample: 'Random', time: 'Same Day', cat: 'biochemistry' },
+  { name: 'Serum Zinc', price: 300, sample: 'Random', time: 'Same Day', cat: 'biochemistry' },
+  { name: 'Bilirubin', price: 110, sample: 'Random', time: 'Same Day', cat: 'biochemistry' },
+  { name: 'Glucose Oral Glucose Tolerance Test', price: 60, sample: 'After Glucose', time: 'Same Day', cat: 'diabetes' },
+  { name: 'Fluid/Urine Calcium', price: 500, sample: 'Random', time: 'Same Day', cat: 'routine' },
+  { name: 'Fluid/Urine Uric Acid', price: 350, sample: 'Random', time: 'Same Day', cat: 'routine' },
+  { name: 'Urine Protein 24Hr', price: 400, sample: 'After 24 hrs urine collection', time: 'Same Day', cat: 'routine' },
+  { name: 'Fluid/Urine Creatinine', price: 300, sample: 'Random', time: 'Same Day', cat: 'routine' },
+  { name: 'Glucose PP (PPBS)', price: 60, sample: '2 hrs after meal', time: 'Same Day', cat: 'diabetes' },
+  { name: 'Fluid/Urine Albumin', price: 500, sample: 'Random', time: 'Same Day', cat: 'routine' },
+  { name: 'Urine Albumin:Creatinine Ratio (ACR)', price: 550, sample: 'Random', time: 'Same Day', cat: 'routine' },
+  { name: 'ASO Titre', price: 400, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'ADA Fluid', price: 500, sample: 'Random', time: 'Same Day', cat: 'routine' },
+  { name: 'Bicarbonate CO2', price: 300, sample: 'Random', time: 'Same Day', cat: 'biochemistry' },
+  { name: 'Kidney Function Test (KFT)', price: 900, sample: 'Random', time: 'Same Day', cat: 'biochemistry' },
+  { name: 'Urine Osmolality', price: 600, sample: 'Random', time: 'Same Day', cat: 'routine' },
+  { name: 'Ammonia', price: 600, sample: 'Random', time: 'Same Day', cat: 'biochemistry' },
+  { name: 'HOMA-IR', price: 900, sample: 'Fasting', time: 'Same Day', cat: 'diabetes' },
+  { name: 'AST (GOT)', price: 110, sample: 'Random', time: 'Same Day', cat: 'biochemistry' },
+  { name: 'Fluid/Urine Chloride', price: 400, sample: 'Random', time: 'Same Day', cat: 'routine' },
+  { name: 'Liver Function Test + Kidney Function Test', price: 1530, sample: 'Random', time: 'Same Day', cat: 'biochemistry' },
+  { name: 'Uric Acid', price: 150, sample: 'Random', time: 'Same Day', cat: 'biochemistry' },
+  { name: 'RA Factor', price: 400, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'Serum IgE', price: 800, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'Urine Protein SPOT', price: 150, sample: 'Random', time: 'Same Day', cat: 'routine' },
+  { name: 'ALT (GPT)', price: 110, sample: 'Random', time: 'Same Day', cat: 'biochemistry' },
+  { name: 'ALP', price: 150, sample: 'Random', time: 'Same Day', cat: 'biochemistry' },
+  { name: 'Triglyceride', price: 200, sample: 'Fasting', time: 'Same Day', cat: 'cardiac' },
+  { name: 'CSF Chem+TLC', price: 600, sample: 'Random', time: 'Same Day', cat: 'routine' },
+  { name: 'PO4', price: 350, sample: 'Random', time: 'Same Day', cat: 'biochemistry' },
+  { name: 'CPK', price: 600, sample: 'Random', time: 'Same Day', cat: 'cardiac' },
+  { name: 'Serum Iron', price: 600, sample: 'Random', time: 'Same Day', cat: 'hematology' },
+  { name: 'CRP', price: 400, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'Gamma-glutamyl transpeptidase', price: 700, sample: 'Random', time: 'Same Day', cat: 'biochemistry' },
+  { name: 'Lipid Profile', price: 750, sample: 'Fasting', time: 'Same Day', cat: 'cardiac' },
+  { name: 'Calcium', price: 300, sample: 'Random', time: 'Same Day', cat: 'biochemistry' },
+  { name: 'Lipase', price: 650, sample: 'Random', time: 'Same Day', cat: 'biochemistry' },
+  { name: 'D-Dimer', price: 1000, sample: 'Random', time: 'Same Day', cat: 'hematology' },
+  { name: 'Magnesium', price: 600, sample: 'Random', time: 'Same Day', cat: 'biochemistry' },
+  { name: 'Potassium', price: 170, sample: 'Random', time: 'Same Day', cat: 'biochemistry' },
+  { name: 'Cholesterol', price: 200, sample: 'Fasting', time: 'Same Day', cat: 'cardiac' },
+  { name: 'Serum Osmolality', price: 600, sample: 'Random', time: 'Same Day', cat: 'biochemistry' },
+  { name: 'Amylase', price: 550, sample: 'Random', time: 'Same Day', cat: 'biochemistry' },
+  { name: 'Creatinine', price: 150, sample: 'Random', time: 'Same Day', cat: 'biochemistry' },
+  { name: '24 hr Urine Protein Creatinine Ratio', price: 550, sample: 'Random', time: 'Same Day', cat: 'routine' },
+  { name: 'Urine Protein Creatinine Ratio', price: 450, sample: 'Random', time: 'Same Day', cat: 'routine' },
+  { name: 'Cholesterol Triglyceride HDL-Cholesterol', price: 650, sample: 'Fasting', time: 'Same Day', cat: 'cardiac' },
+  { name: 'Full LFT+KFT', price: 1850, sample: 'Random', time: 'Same Day', cat: 'biochemistry' },
+  { name: 'Complete LFT + GGT', price: 1000, sample: 'Random', time: 'Same Day', cat: 'biochemistry' },
+  { name: 'Cardiac HS-CRP', price: 500, sample: 'Random', time: 'Same Day', cat: 'cardiac' },
+  { name: 'Protein', price: 150, sample: 'Random', time: 'Same Day', cat: 'biochemistry' },
+  { name: 'Oral Glucose Challenge Test', price: 500, sample: 'Please ask while billing', time: 'Same Day', cat: 'diabetes' },
+  { name: 'Glucose Random (RBS)', price: 60, sample: 'Random', time: 'Same Day', cat: 'diabetes' },
+  { name: 'ADA Blood', price: 500, sample: 'Random', time: 'Same Day', cat: 'biochemistry' },
+  { name: 'Glucose Fasting (FBS)', price: 60, sample: 'Fasting 8-10 hrs', time: 'Same Day', cat: 'diabetes' },
+  { name: 'Seminal Fluid', price: 400, sample: 'Random', time: 'Same Day', cat: 'routine' },
+  { name: 'Stool R/E', price: 150, sample: 'Random', time: 'Same Day', cat: 'routine' },
+  { name: 'Semen Fructose', price: 150, sample: 'Random', time: 'Same Day', cat: 'routine' },
+  { name: 'Sperm Agglutination', price: 200, sample: 'Random', time: 'Same Day', cat: 'routine' },
+  { name: 'Fluid/Urine Amylase', price: 600, sample: 'Random', time: 'Same Day', cat: 'routine' },
+  { name: 'Urine Routine Microscopic Examination', price: 120, sample: 'Random', time: 'Same Day', cat: 'routine' },
+  { name: 'Fluid/Urine LDH', price: 600, sample: 'Random', time: 'Same Day', cat: 'routine' },
+  { name: 'B.J.Protein', price: 200, sample: 'Random', time: 'Same Day', cat: 'routine' },
+  { name: 'APTT', price: 350, sample: 'Random', time: 'Same Day', cat: 'hematology' },
+  { name: 'ABO+Rh Type (Blood Grouping)', price: 70, sample: 'Random', time: 'Same Day', cat: 'hematology' },
+  { name: 'Hemoglobin', price: 70, sample: 'Random', time: 'Same Day', cat: 'hematology' },
+  { name: 'Filaria-Smear', price: 200, sample: 'Random', time: 'Same Day', cat: 'microbiology' },
+  { name: 'Rapid Plasma Reagin (RPR for Syphillis)', price: 200, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'Indirect Coomb Test (Indirect AHG)', price: 300, sample: 'Random', time: 'Same Day', cat: 'hematology' },
+  { name: 'Lupus Anticoagulant', price: 1500, sample: 'Random', time: 'Same Day', cat: 'hematology' },
+  { name: 'Reticulocyte', price: 300, sample: 'Random', time: 'Same Day', cat: 'hematology' },
+  { name: 'Prothrombin Time (PT/INR)', price: 350, sample: 'Random', time: 'Same Day', cat: 'hematology' },
+  { name: 'Hemoglobin, Total and Differential Leukocyte Count', price: 200, sample: 'Random', time: 'Same Day', cat: 'hematology' },
+  { name: 'Malaria-Smear', price: 150, sample: 'Random', time: 'Same Day', cat: 'microbiology' },
+  { name: 'Total Leukocyte Count', price: 70, sample: 'Random', time: 'Same Day', cat: 'hematology' },
+  { name: 'VDRL for Syphillis', price: 200, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'HbA1c (HPLC)', price: 450, sample: 'Random', time: 'Same Day', cat: 'diabetes' },
+  { name: 'Erythrocyte Sedimentation Rate (ESR)', price: 120, sample: 'Random', time: 'Same Day', cat: 'hematology' },
+  { name: 'Direct Coomb Test (AHG)', price: 300, sample: 'Random', time: 'Same Day', cat: 'hematology' },
+  { name: 'BT/CT', price: 50, sample: 'Random', time: 'Same Day', cat: 'hematology' },
+  { name: 'Platelet Profile', price: 250, sample: 'Random', time: 'Same Day', cat: 'hematology' },
+  { name: 'TLC Protein Electrophoresis', price: 1000, sample: 'Random', time: 'Same Day', cat: 'biochemistry' },
+  { name: 'G6PD', price: 450, sample: 'Random', time: 'Same Day', cat: 'hematology' },
+  { name: 'WIDAL', price: 200, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'Basic Anemia Profile', price: 1600, sample: 'Random', time: 'Same Day', cat: 'hematology' },
+  { name: 'Complete Anemia Profile', price: 3200, sample: 'Random', time: '2 Days', cat: 'hematology' },
+  { name: 'Beta Thalassemia + Complete Blood Count', price: 750, sample: 'Random', time: '2 Days', cat: 'hematology' },
+  { name: 'Beta Thalassemia Profile (CBC+Thal+Iron)', price: 1500, sample: 'Random', time: '2 Days', cat: 'hematology' },
+  { name: 'Complete Blood Count + Peripheral Smear', price: 350, sample: 'Random', time: 'Same Day', cat: 'hematology' },
+  { name: 'Complete Blood Count + Peripheral Smear + Reticulocyte Count', price: 450, sample: 'Random', time: 'Same Day', cat: 'hematology' },
+  { name: 'Basic Bleeding Profile', price: 1000, sample: 'Random', time: 'Same Day', cat: 'hematology' },
+  { name: 'CA 125', price: 800, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'Cortisol (evening sample)', price: 600, sample: 'As per Doctor\'s Instructions', time: 'Same Day', cat: 'immunology' },
+  { name: 'Anti Nuclear Antibody (ANA)', price: 650, sample: 'Random', time: 'Next Day', cat: 'immunology' },
+  { name: 'Carcinoembryonic Antigen (CEA)', price: 800, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'Anti HCV', price: 450, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'Human papillomavirus PCR', price: 2500, sample: 'Random', time: 'Same Day', cat: 'molecular' },
+  { name: 'Cortisol (morning sample)', price: 600, sample: 'As per doctor\'s instruction', time: 'Same Day', cat: 'immunology' },
+  { name: 'HCG URINE', price: 650, sample: 'Random', time: 'Same Day', cat: 'routine' },
+  { name: 'Anti Hepatitis A virus antibody', price: 450, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'CK-MB', price: 600, sample: 'Random', time: 'Same Day', cat: 'cardiac' },
+  { name: 'Paratharmone', price: 1200, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'HCG SERUM', price: 650, sample: 'Random', time: 'Same Day', cat: 'biochemistry' },
+  { name: 'Anticardiolipin Antibodies', price: 1500, sample: 'Random', time: 'Next Day', cat: 'immunology' },
+  { name: 'HBsAg Hi-Sens', price: 350, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'Free-T3', price: 250, sample: 'As per doctor\'s instruction', time: 'Same Day', cat: 'immunology' },
+  { name: 'HBe-Ag', price: 500, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'HBc-IgM', price: 500, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'Dengue Ag+Ab', price: 1500, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'Leishmania Rapid Test', price: 400, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'Insulin Post Prandial', price: 550, sample: '2 hrs post meal', time: 'Same Day', cat: 'diabetes' },
+  { name: 'Mycobacterium tuberculosis PCR', price: 2500, sample: 'Random', time: 'Next Day', cat: 'molecular' },
+  { name: 'Anti-Thyroid Peroxidase (TPO)', price: 500, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'TSH Receptor Antibody (TRAB)', price: 4000, sample: 'Random', time: '48 hrs', cat: 'immunology' },
+  { name: 'Anti HBs', price: 600, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'Malaria Rapid Card', price: 400, sample: 'Random', time: 'Same Day', cat: 'microbiology' },
+  { name: 'COVID Antibody IgG', price: 1200, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'DHEA-SO4', price: 800, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'Pregnancy (POC)', price: 100, sample: 'Random', time: 'Same Day', cat: 'routine' },
+  { name: 'Typhoid IgM/IgG', price: 500, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'Treponema Pallidum Hemagglutination Assay (TPHA)', price: 500, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'Troponin I', price: 700, sample: 'Random', time: 'Same Day', cat: 'cardiac' },
+  { name: 'Cytomegalovirus (CMV) IgG+M', price: 550, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'H1N1 RT-PCR', price: 2500, sample: 'Random', time: 'Same Day', cat: 'molecular' },
+  { name: 'Swine Flu Panel (H1N1/H3N2 RTPCR)', price: 3000, sample: 'Random', time: 'Same Day', cat: 'molecular' },
+  { name: 'Toxoplasma IgG+M', price: 550, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'HBc-Total', price: 500, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'Anti Beta 2 Glycoprotein', price: 2000, sample: 'Random', time: 'Next Day', cat: 'immunology' },
+  { name: 'Free-T4', price: 250, sample: 'As per doctor\'s instructions', time: 'Same Day', cat: 'immunology' },
+  { name: 'Chikungunya IgM', price: 1500, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'Follicle Stimulating Hormone (FSH)', price: 450, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'Western Blot for HIV', price: 2500, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'C3 C4', price: 1500, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'Leutenizing Hormone (LH)', price: 450, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'Vitamin D3', price: 1200, sample: 'Random', time: 'Same Day', cat: 'biochemistry' },
+  { name: 'Hepatitis B Viral Load', price: 4000, sample: 'Random', time: 'Next Day', cat: 'molecular' },
+  { name: 'Rubella IgG+M', price: 550, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'Anti-Thyroglobulin', price: 500, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'Herpes Simplex Virus IgG+M', price: 550, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'Insulin Fasting', price: 550, sample: 'Random', time: 'Same Day', cat: 'diabetes' },
+  { name: 'Estradiol (E2)', price: 700, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'Inhibin', price: 1000, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'Anti HBe', price: 500, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'Anti ds-DNA', price: 650, sample: 'Random', time: 'Next Day', cat: 'immunology' },
+  { name: 'Anti Cyclic Citrullinated Peptide Antibody (Anti-CCP)', price: 1000, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'Anti Mullerian Hormone (AMH)', price: 2000, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'HS-TSH', price: 250, sample: 'As per doctor\'s instructions', time: 'Same Day', cat: 'immunology' },
+  { name: 'CA 15-3', price: 1000, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'Homocystein', price: 1000, sample: 'Random', time: 'Same Day', cat: 'cardiac' },
+  { name: 'Alpha feto protein', price: 800, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'PSA Total + Free', price: 1000, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'HIV 4th Gen', price: 500, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'Hepatitis E Virus', price: 450, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'Hepatitis C Viral Load', price: 4000, sample: 'Random', time: 'Same Day', cat: 'molecular' },
+  { name: 'Testosterone', price: 700, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'Interleukin 6', price: 2500, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'HLA-B27', price: 2500, sample: 'Random', time: 'Next Day', cat: 'molecular' },
+  { name: 'C-Peptide', price: 900, sample: 'Random', time: 'Same Day', cat: 'diabetes' },
+  { name: 'PSA Total', price: 800, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'CA 19-9', price: 1000, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'TORCH', price: 2200, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'Procalcitonin', price: 1000, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'Growth Hormone', price: 800, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'Ferritin', price: 600, sample: 'Random', time: 'Same Day', cat: 'hematology' },
+  { name: 'Prolactin', price: 450, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'Unconjugated Estriol uE3', price: 700, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'HIV 1 & 2 Viral Load', price: 3500, sample: 'Random', time: 'Next Day', cat: 'molecular' },
+  { name: 'Folate', price: 600, sample: 'Random', time: 'Same Day', cat: 'hematology' },
+  { name: 'Progesterone', price: 700, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'Dual Marker', price: 2200, sample: 'Random', time: 'Next Day', cat: 'immunology' },
+  { name: 'Marker Hepatitis B', price: 2600, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'Quadruple Marker', price: 2300, sample: 'Random', time: 'Next Day', cat: 'immunology' },
+  { name: 'Polycystic Ovarian Syndrome (PCOS/PCOD) Panel', price: 3500, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'NT pro-BNP', price: 2500, sample: 'Random', time: 'Same Day', cat: 'cardiac' },
+  { name: 'APLA Screen', price: 4500, sample: 'Random', time: 'Next Day', cat: 'biochemistry' },
+  { name: 'Vitamin B12', price: 600, sample: 'Random', time: 'Same Day', cat: 'biochemistry' },
+  { name: 'H. pylori Stool Antigen Test', price: 1000, sample: 'Random', time: 'Same Day', cat: 'routine' },
+  { name: 'Acid Fast Bacilli (AFB) Routine Microscopic Examination', price: 350, sample: 'Random', time: 'Next Day', cat: 'microbiology' },
+  { name: 'Fungus Microscopy (KOH)', price: 250, sample: 'Random', time: 'Next Day', cat: 'microbiology' },
+  { name: 'Mantoux Test (PPD 5TU)', price: 50, sample: 'Random', time: '3 Days', cat: 'microbiology' },
+  { name: 'Gram Stain', price: 250, sample: 'Random', time: 'Next Day', cat: 'microbiology' },
+  { name: 'Aerobic/Anaerobic Blood C/S (3 Samples)', price: 2700, sample: 'Random', time: '5 Days', cat: 'microbiology' },
+  { name: 'Aerobic Blood C/S', price: 900, sample: 'Random', time: '5 Days', cat: 'microbiology' },
+  { name: 'Anaerobic Blood C/S', price: 1200, sample: 'Random', time: '5 Days', cat: 'microbiology' },
+  { name: 'Fungus Culture AST', price: 700, sample: 'Random', time: '2-3 Days', cat: 'microbiology' },
+  { name: 'Lipoprotein a - Lp(a)', price: 800, sample: '12 hrs Fasting', time: 'Same Day', cat: 'cardiac' },
+  { name: 'Apolipoprotein A1 & B (Apo A1 & B)', price: 1000, sample: '12 hrs Fasting', time: 'Same Day', cat: 'cardiac' },
+  { name: 'Serum ACE (Angiotensin Converting Enzyme)', price: 1500, sample: '12 hrs Fasting', time: 'Same Day', cat: 'biochemistry' },
+  { name: 'Stool C/S', price: 650, sample: 'Random', time: '2 Days', cat: 'microbiology' },
+  { name: 'Pyogenic C/S', price: 650, sample: 'Random', time: '2-3 Days', cat: 'microbiology' },
+  { name: 'Throat Swab', price: 650, sample: 'Random', time: '2-3 Days', cat: 'microbiology' },
+  { name: 'Urine C/S', price: 550, sample: 'Random', time: '2 Days', cat: 'microbiology' },
+  { name: 'Mantoux Test (PPD 10TU)', price: 50, sample: 'Random', time: '3 Days', cat: 'microbiology' },
+  { name: 'H. pylori Antibody Test', price: 1000, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'Fine Needle Aspiration Cytology (Large)', price: 1500, sample: 'Random', time: '2 Days', cat: 'pathology' },
+  { name: 'Fine Needle Aspiration Cytology (Multiple Sites)', price: 2000, sample: 'Random', time: '2 Days', cat: 'pathology' },
+  { name: 'Tissue (S 1) Multiple', price: 1600, sample: 'Random', time: '7 Days', cat: 'pathology' },
+  { name: 'Opinion-SLIDE', price: 1000, sample: 'Random', time: '3 Days', cat: 'pathology' },
+  { name: 'Opinion-BLOCK', price: 1000, sample: 'Random', time: '5 Days', cat: 'pathology' },
+  { name: 'Malignant Cell Cytology', price: 1000, sample: 'Random', time: '2 Days', cat: 'pathology' },
+  { name: 'Tissue (L 3-4)', price: 2200, sample: 'Random', time: '10 Days', cat: 'pathology' },
+  { name: 'Vaginal Smear (PAP Smear) Cytology', price: 1000, sample: 'Random', time: '2 Days', cat: 'pathology' },
+  { name: 'Smear Examination', price: 500, sample: 'Random', time: '2 Days', cat: 'pathology' },
+  { name: 'Hysterectomy for Histopathoological Examination', price: 3000, sample: 'Random', time: '10 Days', cat: 'pathology' },
+  { name: 'Tissue BONE', price: 1500, sample: 'Random', time: '12 Days', cat: 'pathology' },
+  { name: 'Tissue (S 1)', price: 1000, sample: 'Random', time: '10 Days', cat: 'pathology' },
+  { name: 'Tissue (M 2)', price: 1800, sample: 'Random', time: '10 Days', cat: 'pathology' },
+  { name: 'FNAC', price: 0, priceText: 'Subject to size and number', sample: 'Random', time: '2 Days', cat: 'pathology' },
+  { name: 'Dengue Screen', price: 1200, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'Chikungunya RT PCR', price: 2500, sample: 'Random', time: 'Same Day', cat: 'molecular' },
+  { name: 'Dengue RT PCR', price: 3500, sample: 'Random', time: 'Same Day', cat: 'molecular' },
+  { name: 'Chikungunya IgG/IgM', price: 1500, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'Basic LFT+KFT', price: 1530, sample: 'Random', time: 'Same Day', cat: 'biochemistry' },
+  { name: 'Basic LFT', price: 630, sample: 'Random', time: 'Same Day', cat: 'biochemistry' },
+  { name: 'Filaria Antigen', price: 1000, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'Filaria Antibodies', price: 1250, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'RFT Advanced', price: 1450, sample: 'Random', time: 'Same Day', cat: 'biochemistry' },
+  { name: 'Basic LFT + RFT Advanced', price: 1800, sample: 'Random', time: 'Same Day', cat: 'biochemistry' },
+  { name: 'Advanced Liver + Kidney Profile', price: 2300, sample: 'Random', time: 'Same Day', cat: 'biochemistry' },
+  { name: 'Cystatin C', price: 1350, sample: 'Random', time: 'Same Day', cat: 'biochemistry' },
+  { name: 'Scrub Typhus', price: 900, sample: 'Random', time: 'Same Day', cat: 'immunology' },
+  { name: 'Aspergillus IgE', price: 1300, sample: 'Random', time: 'Next Day', cat: 'immunology' },
+  { name: 'Aspergillus IgG', price: 1300, sample: 'Random', time: 'Next Day', cat: 'immunology' },
+  { name: 'ABPA Panel', price: 3000, sample: 'Random', time: 'Next Day', cat: 'immunology' },
+  { name: 'Twin Pregnancy Dual Marker', price: 3300, sample: 'Random', time: 'Next Day', cat: 'immunology' },
+  { name: 'Allergy Profile (Food)', price: 4500, sample: 'Random', time: '48 hrs', cat: 'immunology' },
+  { name: 'Allergy Profile (Air)', price: 4500, sample: 'Random', time: '48 hrs', cat: 'immunology' },
+  { name: 'Allergy Profile (Food+Air)', price: 8000, sample: 'Random', time: '48 hrs', cat: 'immunology' },
+  { name: 'Pediatric Allergy Profile', price: 8000, sample: 'Random', time: '48 hrs', cat: 'immunology' },
+  { name: 'Atopy Profile', price: 7500, sample: 'Random', time: '48 hrs', cat: 'immunology' },
+  { name: 'ANA Profile', price: 4500, sample: 'Random', time: '48 hrs', cat: 'immunology' },
+  { name: 'Sen 360 Health Profile', price: 4800, sample: 'Fasting or Random', time: 'Same Day', cat: 'profiles' },
+  { name: 'Sen 360 Health Profile (with Urine)', price: 4800, sample: 'Fasting or Random', time: 'Same Day', cat: 'routine' },
+  { name: 'Autoimmune Hepatitis Profile', price: 5000, sample: 'Random', time: '48 hrs', cat: 'immunology' },
+  { name: 'TB Gold (IGRA)', price: 2800, sample: 'Random', time: 'Next Day', cat: 'immunology' }
 ];
 
-const senExtraTestsCatalog = [
-  { name: "Fluid/Urine Lipase", price: 700, type: "Lab Test", cat: "Clinical Pathology", sample: "Random", time: "Same Day" },
-  { name: "Urine Urea", price: 350, type: "Lab Test", cat: "Clinical Pathology", sample: "Random", time: "Same Day" },
-  { name: "Urine PO4", price: 500, type: "Lab Test", cat: "Clinical Pathology", sample: "Random", time: "Same Day" },
-  { name: "Serum Chloride", price: 170, type: "Lab Test", cat: "Biochemistry", sample: "Random", time: "Same Day" },
-  { name: "Fluid/Urine Sodium", price: 400, type: "Lab Test", cat: "Clinical Pathology", sample: "Random", time: "Same Day" },
-  { name: "Fluid/Urine Potassium", price: 400, type: "Lab Test", cat: "Clinical Pathology", sample: "Random", time: "Same Day" },
-  { name: "Fluid Chem+TLC", price: 600, type: "Lab Test", cat: "Clinical Pathology", sample: "Random", time: "Next Day" },
-  { name: "Ascitic/Peritoneal Fluid Analysis", price: 750, type: "Lab Test", cat: "Clinical Pathology", sample: "Random", time: "Next Day" },
-  { name: "Pleural/Chest Fluid Analysis", price: 1300, type: "Lab Test", cat: "Clinical Pathology", sample: "Random", time: "Next Day" },
-  { name: "Sodium", price: 170, type: "Lab Test", cat: "Biochemistry", sample: "Random", time: "Same Day" },
-  { name: "Lactose Dehydrogenase (LDH)", price: 550, type: "Lab Test", cat: "Laboratory Test", sample: "Random", time: "Same Day" },
-  { name: "Serum Zinc", price: 300, type: "Lab Test", cat: "Laboratory Test", sample: "Random", time: "Same Day" },
-  { name: "Bilirubin", price: 110, type: "Lab Test", cat: "Biochemistry", sample: "Random", time: "Same Day" },
-  { name: "Glucose Oral Glucose Tolerance Test", price: 60, type: "Lab Test", cat: "Diabetes Care", sample: "After Glucose", time: "Same Day" },
-  { name: "Fluid/Urine Calcium", price: 500, type: "Lab Test", cat: "Clinical Pathology", sample: "Random", time: "Same Day" },
-  { name: "Fluid/Urine Uric Acid", price: 350, type: "Lab Test", cat: "Clinical Pathology", sample: "Random", time: "Same Day" },
-  { name: "Urine Protein 24Hr", price: 400, type: "Lab Test", cat: "Clinical Pathology", sample: "After 24 hrs urine collection", time: "Same Day" },
-  { name: "Fluid/Urine Creatinine", price: 300, type: "Lab Test", cat: "Clinical Pathology", sample: "Random", time: "Same Day" },
-  { name: "Glucose PP (PPBS)", price: 60, type: "Lab Test", cat: "Diabetes Care", sample: "2 hrs after meal", time: "Same Day" },
-  { name: "Fluid/Urine Albumin", price: 500, type: "Lab Test", cat: "Clinical Pathology", sample: "Random", time: "Same Day" },
-  { name: "ASO Titre", price: 400, type: "Lab Test", cat: "Laboratory Test", sample: "Random", time: "Same Day" },
-  { name: "ADA Fluid", price: 500, type: "Lab Test", cat: "Clinical Pathology", sample: "Random", time: "Same Day" },
-  { name: "Bicarbonate CO2", price: 300, type: "Lab Test", cat: "Laboratory Test", sample: "Random", time: "Same Day" },
-  { name: "Kidney Function Test (KFT)", price: 900, type: "Lab Test", cat: "Biochemistry", sample: "Random", time: "Same Day" },
-  { name: "Urine Osmolality", price: 600, type: "Lab Test", cat: "Clinical Pathology", sample: "Random", time: "Same Day" },
-  { name: "Ammonia", price: 600, type: "Lab Test", cat: "Laboratory Test", sample: "Random", time: "Same Day" },
-  { name: "HOMA-IR", price: 900, type: "Lab Test", cat: "Diabetes Care", sample: "Fasting", time: "Same Day" },
-  { name: "AST (GOT)", price: 110, type: "Lab Test", cat: "Biochemistry", sample: "Random", time: "Same Day" },
-  { name: "Fluid/Urine Chloride", price: 400, type: "Lab Test", cat: "Clinical Pathology", sample: "Random", time: "Same Day" },
-  { name: "Liver Function Test + Kidney Function Test", price: 1530, type: "Lab Test", cat: "Laboratory Test", sample: "Random", time: "Same Day" },
-  { name: "Uric Acid", price: 150, type: "Lab Test", cat: "Biochemistry", sample: "Random", time: "Same Day" },
-  { name: "RA Factor", price: 400, type: "Lab Test", cat: "Laboratory Test", sample: "Random", time: "Same Day" },
-  { name: "Serum IgE", price: 800, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "Urine Protein SPOT", price: 150, type: "Lab Test", cat: "Clinical Pathology", sample: "Random", time: "Same Day" },
-  { name: "ALT (GPT)", price: 110, type: "Lab Test", cat: "Biochemistry", sample: "Random", time: "Same Day" },
-  { name: "ALP", price: 150, type: "Lab Test", cat: "Biochemistry", sample: "Random", time: "Same Day" },
-  { name: "Triglyceride", price: 200, type: "Lab Test", cat: "Cardiac & Lipid", sample: "Fasting", time: "Same Day" },
-  { name: "CSF Chem+TLC", price: 600, type: "Lab Test", cat: "Clinical Pathology", sample: "Random", time: "Same Day" },
-  { name: "PO4", price: 350, type: "Lab Test", cat: "Laboratory Test", sample: "Random", time: "Same Day" },
-  { name: "CPK", price: 600, type: "Lab Test", cat: "Cardiac & Lipid", sample: "Random", time: "Same Day" },
-  { name: "Serum Iron", price: 600, type: "Lab Test", cat: "Hematology", sample: "Random", time: "Same Day" },
-  { name: "CRP", price: 400, type: "Lab Test", cat: "Laboratory Test", sample: "Random", time: "Same Day" },
-  { name: "Gamma-glutamyl transpeptidase", price: 700, type: "Lab Test", cat: "Biochemistry", sample: "Random", time: "Same Day" },
-  { name: "Lipid Profile", price: 750, type: "Health Package", cat: "Diagnostic Profile", sample: "Fasting", time: "Same Day" },
-  { name: "Calcium", price: 300, type: "Lab Test", cat: "Biochemistry", sample: "Random", time: "Same Day" },
-  { name: "Lipase", price: 650, type: "Lab Test", cat: "Biochemistry", sample: "Random", time: "Same Day" },
-  { name: "D-Dimer", price: 1000, type: "Lab Test", cat: "Hematology", sample: "Random", time: "Same Day" },
-  { name: "Magnesium", price: 600, type: "Lab Test", cat: "Biochemistry", sample: "Random", time: "Same Day" },
-  { name: "Potassium", price: 170, type: "Lab Test", cat: "Biochemistry", sample: "Random", time: "Same Day" },
-  { name: "Cholesterol", price: 200, type: "Lab Test", cat: "Cardiac & Lipid", sample: "Fasting", time: "Same Day" },
-  { name: "Serum Osmolality", price: 600, type: "Lab Test", cat: "Laboratory Test", sample: "Random", time: "Same Day" },
-  { name: "Amylase", price: 550, type: "Lab Test", cat: "Biochemistry", sample: "Random", time: "Same Day" },
-  { name: "Creatinine", price: 150, type: "Lab Test", cat: "Biochemistry", sample: "Random", time: "Same Day" },
-  { name: "24 hr Urine Protein Creatinine Ratio", price: 550, type: "Lab Test", cat: "Clinical Pathology", sample: "Random", time: "Same Day" },
-  { name: "Urine Protein Creatinine Ratio", price: 450, type: "Lab Test", cat: "Clinical Pathology", sample: "Random", time: "Same Day" },
-  { name: "Cholesterol Triglyceride HDL-Cholesterol", price: 650, type: "Lab Test", cat: "Cardiac & Lipid", sample: "Fasting", time: "Same Day" },
-  { name: "Full LFT+KFT", price: 1850, type: "Lab Test", cat: "Biochemistry", sample: "Random", time: "Same Day" },
-  { name: "Complete LFT + GGT", price: 1000, type: "Lab Test", cat: "Biochemistry", sample: "Random", time: "Same Day" },
-  { name: "Cardiac HS-CRP", price: 500, type: "Lab Test", cat: "Cardiac & Lipid", sample: "Random", time: "Same Day" },
-  { name: "Protein", price: 150, type: "Lab Test", cat: "Biochemistry", sample: "Random", time: "Same Day" },
-  { name: "Oral Glucose Challenge Test", price: 500, type: "Lab Test", cat: "Diabetes Care", sample: "Please ask while billing", time: "Same Day" },
-  { name: "Glucose Random (RBS)", price: 60, type: "Lab Test", cat: "Diabetes Care", sample: "Random", time: "Same Day" },
-  { name: "ADA Blood", price: 500, type: "Lab Test", cat: "Laboratory Test", sample: "Random", time: "Same Day" },
-  { name: "Glucose Fasting (FBS)", price: 60, type: "Lab Test", cat: "Diabetes Care", sample: "Fasting 8-10 hrs", time: "Same Day" },
-  { name: "Seminal Fluid", price: 400, type: "Lab Test", cat: "Clinical Pathology", sample: "Random", time: "Same Day" },
-  { name: "Stool R/E", price: 150, type: "Lab Test", cat: "Clinical Pathology", sample: "Random", time: "Same Day" },
-  { name: "Semen Fructose", price: 150, type: "Lab Test", cat: "Clinical Pathology", sample: "Random", time: "Same Day" },
-  { name: "Sperm Agglutination", price: 200, type: "Lab Test", cat: "Clinical Pathology", sample: "Random", time: "Same Day" },
-  { name: "Fluid/Urine Amylase", price: 600, type: "Lab Test", cat: "Clinical Pathology", sample: "Random", time: "Same Day" },
-  { name: "Fluid/Urine LDH", price: 600, type: "Lab Test", cat: "Clinical Pathology", sample: "Random", time: "Same Day" },
-  { name: "B.J.Protein", price: 200, type: "Lab Test", cat: "Biochemistry", sample: "Random", time: "Same Day" },
-  { name: "APTT", price: 350, type: "Lab Test", cat: "Hematology", sample: "Random", time: "Same Day" },
-  { name: "ABO+Rh Type (Blood Grouping)", price: 70, type: "Lab Test", cat: "Hematology", sample: "Random", time: "Same Day" },
-  { name: "Hemoglobin", price: 70, type: "Lab Test", cat: "Hematology", sample: "Random", time: "Same Day" },
-  { name: "Filaria-Smear", price: 200, type: "Lab Test", cat: "Microbiology", sample: "Random", time: "Same Day" },
-  { name: "Rapid Plasma Reagin (RPR for Syphillis)", price: 200, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "Indirect Coomb Test (Indirect AHG)", price: 300, type: "Lab Test", cat: "Hematology", sample: "Random", time: "Same Day" },
-  { name: "Lupus Anticoagulant", price: 1500, type: "Lab Test", cat: "Hematology", sample: "Random", time: "Same Day" },
-  { name: "Reticulocyte", price: 300, type: "Lab Test", cat: "Hematology", sample: "Random", time: "Same Day" },
-  { name: "Prothrombin Time (PT/INR)", price: 350, type: "Lab Test", cat: "Hematology", sample: "Random", time: "Same Day" },
-  { name: "Hemoglobin, Total and Differential Leukocyte Count", price: 200, type: "Lab Test", cat: "Hematology", sample: "Random", time: "Same Day" },
-  { name: "Malaria-Smear", price: 150, type: "Lab Test", cat: "Microbiology", sample: "Random", time: "Same Day" },
-  { name: "Total Leukocyte Count", price: 70, type: "Lab Test", cat: "Hematology", sample: "Random", time: "Same Day" },
-  { name: "VDRL for Syphillis", price: 200, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "HbA1c (HPLC)", price: 450, type: "Lab Test", cat: "Diabetes Care", sample: "Random", time: "Same Day" },
-  { name: "Erythrocyte Sedimentation Rate (ESR)", price: 120, type: "Lab Test", cat: "Hematology", sample: "Random", time: "Same Day" },
-  { name: "Direct Coomb Test (AHG)", price: 300, type: "Lab Test", cat: "Hematology", sample: "Random", time: "Same Day" },
-  { name: "BT/CT", price: 50, type: "Lab Test", cat: "Hematology", sample: "Random", time: "Same Day" },
-  { name: "Platelet Profile", price: 250, type: "Health Package", cat: "Diagnostic Profile", sample: "Random", time: "Same Day" },
-  { name: "TLC Protein Electrophoresis", price: 1000, type: "Lab Test", cat: "Biochemistry", sample: "Random", time: "Same Day" },
-  { name: "G6PD", price: 450, type: "Lab Test", cat: "Hematology", sample: "Random", time: "Same Day" },
-  { name: "WIDAL", price: 200, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "Basic Anemia Profile", price: 1600, type: "Health Package", cat: "Diagnostic Profile", sample: "Random", time: "Same Day" },
-  { name: "Beta Thalassemia + Complete Blood Count", price: 750, type: "Lab Test", cat: "Hematology", sample: "Random", time: "2 Days" },
-  { name: "Beta Thalassemia Profile (CBC+Thal+Iron)", price: 1500, type: "Health Package", cat: "Diagnostic Profile", sample: "Random", time: "2 Days" },
-  { name: "Complete Blood Count + Peripheral Smear", price: 350, type: "Lab Test", cat: "Hematology", sample: "Random", time: "Same Day" },
-  { name: "Complete Blood Count + Peripheral Smear + Reticulocyte Count", price: 450, type: "Lab Test", cat: "Hematology", sample: "Random", time: "Same Day" },
-  { name: "Basic Bleeding Profile", price: 1000, type: "Health Package", cat: "Diagnostic Profile", sample: "Random", time: "Same Day" },
-  { name: "CA 125", price: 800, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "Cortisol (evening sample)", price: 600, type: "Lab Test", cat: "Immunology & Serology", sample: "As per Doctor's Instructions", time: "Same Day" },
-  { name: "Anti Nuclear Antibody (ANA)", price: 650, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Next Day" },
-  { name: "Carcinoembryonic Antigen (CEA)", price: 800, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "Anti HCV", price: 450, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "Human papillomavirus PCR", price: 2500, type: "Lab Test", cat: "Molecular Diagnostics", sample: "Random", time: "Same Day" },
-  { name: "Cortisol (morning sample)", price: 600, type: "Lab Test", cat: "Immunology & Serology", sample: "As per doctor's instruction", time: "Same Day" },
-  { name: "HCG URINE", price: 650, type: "Lab Test", cat: "Clinical Pathology", sample: "Random", time: "Same Day" },
-  { name: "Anti Hepatitis A virus antibody", price: 450, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "CK-MB", price: 600, type: "Lab Test", cat: "Cardiac & Lipid", sample: "Random", time: "Same Day" },
-  { name: "Paratharmone", price: 1200, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "HCG SERUM", price: 650, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "Anticardiolipin Antibodies", price: 1500, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Next Day" },
-  { name: "HBsAg Hi-Sens", price: 350, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "Free-T3", price: 250, type: "Lab Test", cat: "Immunology & Serology", sample: "As per doctor's instruction", time: "Same Day" },
-  { name: "HBe-Ag", price: 500, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "HBc-IgM", price: 500, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "Dengue Ag+Ab", price: 1500, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "Leishmania Rapid Test", price: 400, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "Insulin Post Prandial", price: 550, type: "Lab Test", cat: "Immunology & Serology", sample: "2 hrs post meal", time: "Same Day" },
-  { name: "Mycobacterium tuberculosis PCR", price: 2500, type: "Lab Test", cat: "Molecular Diagnostics", sample: "Random", time: "Next Day" },
-  { name: "Anti-Thyroid Peroxidase (TPO)", price: 500, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "TSH Receptor Antibody (TRAB)", price: 4000, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "48 hrs" },
-  { name: "Anti HBs", price: 600, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "Malaria Rapid Card", price: 400, type: "Lab Test", cat: "Microbiology", sample: "Random", time: "Same Day" },
-  { name: "COVID Antibody IgG", price: 1200, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "DHEA-SO4", price: 800, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "Pregnancy (POC)", price: 100, type: "Lab Test", cat: "Clinical Pathology", sample: "Random", time: "Same Day" },
-  { name: "Typhoid IgM/IgG", price: 500, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "Treponema Pallidum Hemagglutination Assay (TPHA)", price: 500, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "Troponin I", price: 700, type: "Lab Test", cat: "Cardiac & Lipid", sample: "Random", time: "Same Day" },
-  { name: "Cytomegalovirus (CMV) IgG+M", price: 550, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "H1N1 RT-PCR", price: 2500, type: "Lab Test", cat: "Molecular Diagnostics", sample: "Random", time: "Same Day" },
-  { name: "Swine Flu Panel (H1N1/H3N2 RTPCR)", price: 3000, type: "Health Package", cat: "Diagnostic Profile", sample: "Random", time: "Same Day" },
-  { name: "Toxoplasma IgG+M", price: 550, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "HBc-Total", price: 500, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "Anti Beta 2 Glycoprotein", price: 2000, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Next Day" },
-  { name: "Free-T4", price: 250, type: "Lab Test", cat: "Immunology & Serology", sample: "As per doctor's instructions", time: "Same Day" },
-  { name: "Chikungunya IgM", price: 1500, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "Follicle Stimulating Hormone (FSH)", price: 450, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "Western Blot for HIV", price: 2500, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "C3 C4", price: 1500, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "Leutenizing Hormone (LH)", price: 450, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "Vitamin D3", price: 1200, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "Hepatitis B Viral Load", price: 4000, type: "Lab Test", cat: "Molecular Diagnostics", sample: "Random", time: "Next Day" },
-  { name: "Rubella IgG+M", price: 550, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "Anti-Thyroglobulin", price: 500, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "Herpes Simplex Virus IgG+M", price: 550, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "Insulin Fasting", price: 550, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "Estradiol (E2)", price: 700, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "Inhibin", price: 1000, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "Anti HBe", price: 500, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "Anti ds-DNA", price: 650, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Next Day" },
-  { name: "Anti Cyclic Citrullinated Peptide Antibody (Anti-CCP)", price: 1000, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "Anti Mullerian Hormone (AMH)", price: 2000, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "HS-TSH", price: 250, type: "Lab Test", cat: "Immunology & Serology", sample: "As per doctor's instructions", time: "Same Day" },
-  { name: "CA 15-3", price: 1000, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "Homocystein", price: 1000, type: "Lab Test", cat: "Cardiac & Lipid", sample: "Random", time: "Same Day" },
-  { name: "Alpha feto protein", price: 800, type: "Lab Test", cat: "Biochemistry", sample: "Random", time: "Same Day" },
-  { name: "PSA Total + Free", price: 1000, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "HIV 4th Gen", price: 500, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "Hepatitis E Virus", price: 450, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "Hepatitis C Viral Load", price: 4000, type: "Lab Test", cat: "Molecular Diagnostics", sample: "Random", time: "Same Day" },
-  { name: "Testosterone", price: 700, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "Interleukin 6", price: 2500, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "HLA-B27", price: 2500, type: "Lab Test", cat: "Molecular Diagnostics", sample: "Random", time: "Next Day" },
-  { name: "C-Peptide", price: 900, type: "Lab Test", cat: "Diabetes Care", sample: "Random", time: "Same Day" },
-  { name: "PSA Total", price: 800, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "CA 19-9", price: 1000, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "TORCH", price: 2200, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "Procalcitonin", price: 1000, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "Growth Hormone", price: 800, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "Ferritin", price: 600, type: "Lab Test", cat: "Hematology", sample: "Random", time: "Same Day" },
-  { name: "Prolactin", price: 450, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "Unconjugated Estriol uE3", price: 700, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "HIV 1 & 2 Viral Load", price: 3500, type: "Lab Test", cat: "Molecular Diagnostics", sample: "Random", time: "Next Day" },
-  { name: "Folate", price: 600, type: "Lab Test", cat: "Hematology", sample: "Random", time: "Same Day" },
-  { name: "Progesterone", price: 700, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "Dual Marker", price: 2200, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Next Day" },
-  { name: "Marker Hepatitis B", price: 2600, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "Quadruple Marker", price: 2300, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Next Day" },
-  { name: "Polycystic Ovarian Syndrome (PCOS/PCOD) Panel", price: 3500, type: "Health Package", cat: "Diagnostic Profile", sample: "Random", time: "Same Day" },
-  { name: "NT pro-BNP", price: 2500, type: "Lab Test", cat: "Cardiac & Lipid", sample: "Random", time: "Same Day" },
-  { name: "APLA Screen", price: 4500, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Next Day" },
-  { name: "Vitamin B12", price: 600, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "H. pylori Stool Antigen Test", price: 1000, type: "Lab Test", cat: "Clinical Pathology", sample: "Random", time: "Same Day" },
-  { name: "Acid Fast Bacilli (AFB) Routine Microscopic Examination", price: 350, type: "Lab Test", cat: "Microbiology", sample: "Random", time: "Next Day" },
-  { name: "Fungus Microscopy (KOH)", price: 250, type: "Lab Test", cat: "Microbiology", sample: "Random", time: "Next Day" },
-  { name: "Mantoux Test (PPD 5TU)", price: 50, type: "Lab Test", cat: "Microbiology", sample: "Random", time: "3 Days" },
-  { name: "Gram Stain", price: 250, type: "Lab Test", cat: "Microbiology", sample: "Random", time: "Next Day" },
-  { name: "Aerobic/Anaerobic Blood C/S (3 Samples)", price: 2700, type: "Lab Test", cat: "Microbiology", sample: "Random", time: "5 Days" },
-  { name: "Aerobic Blood C/S", price: 900, type: "Lab Test", cat: "Microbiology", sample: "Random", time: "5 Days" },
-  { name: "Anaerobic Blood C/S", price: 1200, type: "Lab Test", cat: "Microbiology", sample: "Random", time: "5 Days" },
-  { name: "Fungus Culture AST", price: 700, type: "Lab Test", cat: "Microbiology", sample: "Random", time: "2-3 Days" },
-  { name: "Lipoprotein a - Lp(a)", price: 800, type: "Lab Test", cat: "Cardiac & Lipid", sample: "12 hrs Fasting", time: "Same Day" },
-  { name: "Apolipoprotein A1 & B (Apo A1 & B)", price: 1000, type: "Lab Test", cat: "Cardiac & Lipid", sample: "12 hrs Fasting", time: "Same Day" },
-  { name: "Serum ACE (Angiotensin Converting Enzyme)", price: 1500, type: "Lab Test", cat: "Biochemistry", sample: "12 hrs Fasting", time: "Same Day" },
-  { name: "Stool C/S", price: 650, type: "Lab Test", cat: "Microbiology", sample: "Random", time: "2 Days" },
-  { name: "Pyogenic C/S", price: 650, type: "Lab Test", cat: "Microbiology", sample: "Random", time: "2-3 Days" },
-  { name: "Throat Swab", price: 650, type: "Lab Test", cat: "Microbiology", sample: "Random", time: "2-3 Days" },
-  { name: "Urine C/S", price: 550, type: "Lab Test", cat: "Microbiology", sample: "Random", time: "2 Days" },
-  { name: "Mantoux Test (PPD 10TU)", price: 50, type: "Lab Test", cat: "Microbiology", sample: "Random", time: "3 Days" },
-  { name: "H. pylori Antibody Test", price: 1000, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "Fine Needle Aspiration Cytology (Large)", price: 1500, type: "Lab Test", cat: "Cytopathology", sample: "Random", time: "2 Days" },
-  { name: "Fine Needle Aspiration Cytology (Multiple Sites)", price: 2000, type: "Lab Test", cat: "Cytopathology", sample: "Random", time: "2 Days" },
-  { name: "Tissue (S 1) Multiple", price: 1600, type: "Lab Test", cat: "Histopathology", sample: "Random", time: "7 Days" },
-  { name: "Opinion-SLIDE", price: 1000, type: "Lab Test", cat: "Histopathology", sample: "Random", time: "3 Days" },
-  { name: "Opinion-BLOCK", price: 1000, type: "Lab Test", cat: "Histopathology", sample: "Random", time: "5 Days" },
-  { name: "Malignant Cell Cytology", price: 1000, type: "Lab Test", cat: "Cytopathology", sample: "Random", time: "2 Days" },
-  { name: "Tissue (L 3-4)", price: 2200, type: "Lab Test", cat: "Histopathology", sample: "Random", time: "10 Days" },
-  { name: "Vaginal Smear (PAP Smear) Cytology", price: 1000, type: "Lab Test", cat: "Cytopathology", sample: "Random", time: "2 Days" },
-  { name: "Smear Examination", price: 500, type: "Lab Test", cat: "Cytopathology", sample: "Random", time: "2 Days" },
-  { name: "Hysterectomy for Histopathological Examination", price: 3000, type: "Lab Test", cat: "Histopathology", sample: "Random", time: "10 Days" },
-  { name: "Tissue BONE", price: 1500, type: "Lab Test", cat: "Histopathology", sample: "Random", time: "12 Days" },
-  { name: "Tissue (S 1)", price: 1000, type: "Lab Test", cat: "Histopathology", sample: "Random", time: "10 Days" },
-  { name: "Tissue (M 2)", price: 1800, type: "Lab Test", cat: "Histopathology", sample: "Random", time: "10 Days" },
-  { name: "FNAC", price: 0, type: "Lab Test", cat: "Cytopathology", sample: "Random", time: "2 Days" },
-  { name: "Dengue Screen", price: 1200, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "Chikungunya RT PCR", price: 2500, type: "Lab Test", cat: "Molecular Diagnostics", sample: "Random", time: "Same Day" },
-  { name: "Dengue RT PCR", price: 3500, type: "Lab Test", cat: "Molecular Diagnostics", sample: "Random", time: "Same Day" },
-  { name: "Chikungunya IgG/IgM", price: 1500, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "Basic LFT+KFT", price: 1530, type: "Lab Test", cat: "Biochemistry", sample: "Random", time: "Same Day" },
-  { name: "Basic LFT", price: 630, type: "Lab Test", cat: "Biochemistry", sample: "Random", time: "Same Day" },
-  { name: "Filaria Antigen", price: 1000, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "Filaria Antibodies", price: 1250, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "RFT Advanced", price: 1450, type: "Lab Test", cat: "Biochemistry", sample: "Random", time: "Same Day" },
-  { name: "Basic LFT + RFT Advanced", price: 1800, type: "Lab Test", cat: "Biochemistry", sample: "Random", time: "Same Day" },
-  { name: "Advanced Liver + Kidney Profile", price: 2300, type: "Health Package", cat: "Diagnostic Profile", sample: "Random", time: "Same Day" },
-  { name: "Cystatin C", price: 1350, type: "Lab Test", cat: "Biochemistry", sample: "Random", time: "Same Day" },
-  { name: "Scrub Typhus", price: 900, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Same Day" },
-  { name: "Aspergillus IgE", price: 1300, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Next Day" },
-  { name: "Aspergillus IgG", price: 1300, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Next Day" },
-  { name: "ABPA Panel", price: 3000, type: "Health Package", cat: "Diagnostic Profile", sample: "Random", time: "Next Day" },
-  { name: "Twin Pregnancy Dual Marker", price: 3300, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Next Day" },
-  { name: "Allergy Profile (Food)", price: 4500, type: "Health Package", cat: "Diagnostic Profile", sample: "Random", time: "48 hrs" },
-  { name: "Allergy Profile (Air)", price: 4500, type: "Health Package", cat: "Diagnostic Profile", sample: "Random", time: "48 hrs" },
-  { name: "Allergy Profile (Food+Air)", price: 8000, type: "Health Package", cat: "Diagnostic Profile", sample: "Random", time: "48 hrs" },
-  { name: "Pediatric Allergy Profile", price: 8000, type: "Health Package", cat: "Diagnostic Profile", sample: "Random", time: "48 hrs" },
-  { name: "Atopy Profile", price: 7500, type: "Health Package", cat: "Diagnostic Profile", sample: "Random", time: "48 hrs" },
-  { name: "ANA Profile", price: 4500, type: "Health Package", cat: "Diagnostic Profile", sample: "Random", time: "48 hrs" },
-  { name: "Sen 360 Health Profile", price: 4800, type: "Health Package", cat: "Diagnostic Profile", sample: "Fasting or Random", time: "Same Day" },
-  { name: "Full Body – Basic", price: 1800, type: "Health Package", cat: "Diagnostic Profile", sample: "10-12h Fasting", time: "Same Day" },
-  { name: "Comprehensive Full Body Profile", price: 4500, type: "Health Package", cat: "Diagnostic Profile", sample: "10-12h Fasting", time: "Same Day" },
-  { name: "SDPL Quick Check", price: 900, type: "Health Package", cat: "Diagnostic Profile", sample: "10-12h Fasting", time: "Same Day" },
-  { name: "SEN DiabiChek (Fasting)", price: 550, type: "Health Package", cat: "Diagnostic Profile", sample: "10-12h Fasting", time: "Same Day" },
-  { name: "SEN DiabiChek (Random)", price: 550, type: "Health Package", cat: "Diagnostic Profile", sample: "Random", time: "Same Day" },
-  { name: "Sugar Check", price: 450, type: "Health Package", cat: "Diagnostic Profile", sample: "10-12h Fasting", time: "Same Day" },
-  { name: "Quarterly Diabetes Check", price: 1200, type: "Health Package", cat: "Diagnostic Profile", sample: "Random", time: "Same Day" },
-  { name: "Annual Diabetes Profile", price: 2500, type: "Health Package", cat: "Diagnostic Profile", sample: "10-12h Fasting", time: "Same Day" },
-  { name: "Anemia Profile", price: 3200, type: "Health Package", cat: "Diagnostic Profile", sample: "Random", time: "Same Day / 48h" },
-  { name: "Nutrition Profile", price: 3200, type: "Health Package", cat: "Diagnostic Profile", sample: "Random", time: "Same Day" },
-  { name: "PAC – Pre-Anaesthesia Check-up Package", price: 4200, type: "Health Package", cat: "Diagnostic Profile", sample: "Fasting / Random", time: "Same Day" },
-  { name: "Autoimmune Hepatitis Profile", price: 5000, type: "Health Package", cat: "Diagnostic Profile", sample: "Random", time: "48 hrs" },
-  { name: "TB Gold (IGRA)", price: 2800, type: "Lab Test", cat: "Immunology & Serology", sample: "Random", time: "Next Day" }
-];
 
 function initTestDirectory() {
   const searchInput = document.getElementById('test-search-field');
@@ -712,9 +675,29 @@ function initTestDirectory() {
       cardiac: 'Monitors lipid fractions and cardiac markers in consultation with your physician.',
       diabetes: 'Evaluates blood glucose regulation and long-term glycaemic control.',
       immunology: 'Tests hormone, allergy, autoimmune, or infectious serology markers.',
-      routine: 'Supports urinary, body fluid, and microbiological culture evaluation.'
+      microbiology: 'Supports bacterial, mycobacterial, fungal culture, sensitivity, and smear evaluation.',
+      pathology: 'Histopathological tissue biopsy and FNAC / cytology examination by MD Pathologists.',
+      molecular: 'Nucleic acid-based RT-PCR and viral load molecular diagnostics.',
+      routine: 'Supports urinary, stool, seminal, and body fluid clinical pathology evaluation.',
+      profiles: 'Comprehensive multi-parameter diagnostic screening and preventive profile.'
     };
     return map[t.cat] || 'Routine and specialised clinical laboratory investigation.';
+  }
+
+  function getCategoryLabel(cat) {
+    const labels = {
+      biochemistry: 'Biochemistry',
+      hematology: 'Hematology',
+      cardiac: 'Cardiac & Lipid',
+      diabetes: 'Diabetes & Glucose',
+      immunology: 'Immunology & Serology',
+      microbiology: 'Microbiology & Cultures',
+      pathology: 'Histopathology & Cytology',
+      molecular: 'Molecular Diagnostics (PCR)',
+      routine: 'Clinical Pathology & Fluids',
+      profiles: 'Health Profiles'
+    };
+    return labels[cat] || cat;
   }
 
   function render() {
@@ -722,57 +705,65 @@ function initTestDirectory() {
       const matchCat = currentCategory === 'all' || item.cat === currentCategory;
       const matchQuery = item.name.toLowerCase().includes(query.toLowerCase()) ||
                          item.sample.toLowerCase().includes(query.toLowerCase()) ||
+                         getCategoryLabel(item.cat).toLowerCase().includes(query.toLowerCase()) ||
                          getClinicalUse(item).toLowerCase().includes(query.toLowerCase());
       return matchCat && matchQuery;
     });
 
     if (counterSpan) {
-      counterSpan.textContent = `${list.length} Catalog Tests Displayed (1000+ Total Investigations Available)`;
+      counterSpan.textContent = `${list.length} Tests Listed (Please call +91 74819 53528 to confirm latest prices)`;
     }
 
     if (list.length === 0) {
       resultsGrid.innerHTML = `
         <div class="col-span-full text-center py-12 bg-white rounded-2xl border border-gray-200">
           <i class="fas fa-search text-4xl text-[#157CBF] mb-3"></i>
-          <h4 class="text-xl font-bold text-[#102C58] mb-1">No diagnostic test found for "${query}"</h4>
+          <h4 class="text-xl font-bold text-[#102C58] mb-1">No diagnostic test found for "${senEscapeHtml(query)}"</h4>
           <p class="text-gray-500 text-sm">Please contact our Budh Marg front desk at <strong>+91 74819 53528</strong> for availability and charges across 1000+ tests.</p>
         </div>
       `;
       return;
     }
 
-    resultsGrid.innerHTML = list.map(t => `
+    resultsGrid.innerHTML = list.map(t => {
+      const priceLabel = Number(t.price) > 0
+        ? `₹${Number(t.price).toLocaleString('en-IN')}`
+        : (t.priceText || 'On Request');
+      const priceSizeClass = Number(t.price) > 0 ? 'text-xl' : 'text-sm';
+      return `
       <div class="test-catalog-card">
         <div>
           <div class="flex items-center justify-between gap-2 mb-1">
-            <span class="text-xs font-bold text-sky-600 uppercase tracking-wider">${t.cat}</span>
-            <span class="text-[10px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">Within Approved Scope / Lab Directory</span>
+            <span class="text-xs font-bold text-sky-600 uppercase tracking-wider">${getCategoryLabel(t.cat)}</span>
+            <span class="text-[10px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">Official Test Tariff</span>
           </div>
           <h4 class="text-lg font-bold text-[#102C58] mb-1.5">${highlight(t.name, query)}</h4>
           <p class="text-[11px] text-gray-600 leading-snug mb-3">${getClinicalUse(t)}</p>
           <div class="space-y-1 text-[11px] text-gray-600 mb-3 bg-[#F4F8FF] border border-[#DFF2FD] rounded-xl p-2.5">
-            <div><i class="fas fa-vial text-[#157CBF] mr-1.5"></i><strong>Specimen &amp; Prep:</strong> ${t.sample}</div>
-            <div><i class="far fa-clock text-sky-600 mr-1.5"></i><strong>Est. Reporting:</strong> ${t.time}</div>
+            <div><i class="fas fa-vial text-[#157CBF] mr-1.5"></i><strong>Specimen &amp; Prep:</strong> ${senEscapeHtml(t.sample)}</div>
+            <div><i class="far fa-clock text-sky-600 mr-1.5"></i><strong>Est. Reporting:</strong> ${senEscapeHtml(t.time)}</div>
             <div><i class="fas fa-calendar-day text-emerald-600 mr-1.5"></i><strong>Availability:</strong> Mon–Sat (7am–8pm) &bull; Sun (7am–5pm) &bull; Home collection on request</div>
           </div>
         </div>
         <div class="flex items-center justify-between pt-3 border-t border-dashed border-gray-200 mt-2">
           <div>
-            <span class="block text-[10px] text-gray-500 uppercase font-semibold">Approved Charge</span>
-            <span class="text-xl font-extrabold text-[#102C58]">₹${t.price.toLocaleString('en-IN')}</span>
+            <span class="block text-[10px] text-gray-500 uppercase font-semibold">Tariff</span>
+            <span class="${priceSizeClass} font-extrabold text-[#102C58]">${senEscapeHtml(priceLabel)}</span>
           </div>
-          <button class="btn-hospital-outline text-xs px-3 py-1.5" onclick="openBookingModal('${t.name.replace(/'/g, "\\'")}', ${t.price})">
+          <button class="btn-hospital-outline text-xs px-3 py-1.5" onclick="openBookingModal('${t.name.replace(/'/g, "\\'")}', ${Number(t.price || 0)})">
             <i class="fas fa-plus mr-1"></i> Enquire / Book
           </button>
         </div>
       </div>
-    `).join('');
+    `;
+    }).join('');
   }
 
   function highlight(text, q) {
-    if (!q) return text;
-    const r = new RegExp(`(${q})`, 'gi');
-    return text.replace(r, '<mark class="bg-[#DFF2FD] text-[#102C58] px-1 rounded">$1</mark>');
+    if (!q) return senEscapeHtml(text);
+    const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const r = new RegExp(`(${escaped})`, 'gi');
+    return senEscapeHtml(text).replace(r, '<mark class="bg-[#DFF2FD] text-[#102C58] px-1 rounded">$1</mark>');
   }
 
   if (searchInput) {
@@ -836,20 +827,20 @@ function senGetFullBookingCatalog() {
     price: Number(t.price || 0),
     type: 'Lab Test',
     cat: t.cat || 'Laboratory Test',
-    sample: t.sample || 'Blood / Serum',
+    sample: t.sample || 'Random',
     time: t.time || 'Same Day',
     keywords: ''
   }));
-  const extra = (typeof senExtraTestsCatalog !== 'undefined' ? senExtraTestsCatalog : []).map(x => ({
-    name: x.name,
-    price: Number(x.price || 0),
-    type: x.type || 'Lab Test',
-    cat: x.cat || 'Laboratory Test',
-    sample: x.sample || 'Random',
-    time: x.time || 'Same Day',
-    keywords: ''
-  }));
-  window.__senFullCatalogCache = [...pkgs, ...coreTests, ...extra];
+  const seen = new Set();
+  const deduped = [];
+  [...pkgs, ...coreTests].forEach(item => {
+    const key = String(item.name || '').trim().toLowerCase();
+    if (key && !seen.has(key)) {
+      seen.add(key);
+      deduped.push(item);
+    }
+  });
+  window.__senFullCatalogCache = deduped;
   return window.__senFullCatalogCache;
 }
 
@@ -876,10 +867,10 @@ function attachSenTestPicker(options) {
     <div class="sen-picker-search-wrap">
       <i class="fas fa-search sen-picker-icon"></i>
       <input type="search" class="sen-picker-input" data-role="search"
-        placeholder="Search ${catalog.length} Website Tests & Health Packages (e.g. CBC, Thyroid, Sen 360)..."
+        placeholder="Search Tests & Health Packages (e.g. CBC, Thyroid, Sen 360)..."
         autocomplete="off" aria-label="Search tests and health packages">
-      <button type="button" class="sen-picker-browse-btn" data-role="browse" title="Browse All ${catalog.length} Tests & Packages">
-        <span>All (${catalog.length})</span> <i class="fas fa-chevron-down"></i>
+      <button type="button" class="sen-picker-browse-btn" data-role="browse" title="Browse All Tests & Packages">
+        <span>All</span> <i class="fas fa-chevron-down"></i>
       </button>
     </div>
     <div class="sen-picker-dropdown hidden" data-role="dropdown" role="listbox"></div>
@@ -1045,9 +1036,26 @@ function attachSenTestPicker(options) {
     });
   }
 
+  let hoverOpenedAt = 0;
+
   searchEl.addEventListener('focus', () => renderDropdown(searchEl.value));
   searchEl.addEventListener('input', () => renderDropdown(searchEl.value));
+
+  browseBtn.addEventListener('mouseenter', () => {
+    if (dropdownEl.classList.contains('hidden')) {
+      hoverOpenedAt = Date.now();
+      renderDropdown(searchEl.value);
+    }
+  });
+
+  pickerWrap.addEventListener('mouseleave', () => {
+    if (document.activeElement !== searchEl) {
+      dropdownEl.classList.add('hidden');
+    }
+  });
+
   browseBtn.addEventListener('click', () => {
+    if (Date.now() - hoverOpenedAt < 350) return;
     if (dropdownEl.classList.contains('hidden')) {
       renderDropdown(searchEl.value);
     } else {
@@ -2625,4 +2633,150 @@ function initPatnaMapNetwork() {
     el.addEventListener('mouseenter', () => selectCity(el.getAttribute('data-city')));
     el.addEventListener('click', () => selectCity(el.getAttribute('data-city')));
   });
+}
+
+
+/* ==========================================================================
+   NABL ACCREDITED TEST PARAMETERS (ISO 15189:2022 | CERT. NO. MC-6584)
+   ========================================================================== */
+const nablScopeParameters = [
+  { sno: 1, disc: 'CLINICAL BIOCHEMISTRY', mat: 'Plasma', param: 'Glucose', method: 'Hexokinase' },
+  { sno: 2, disc: 'CLINICAL BIOCHEMISTRY', mat: 'Serum', param: 'A/G Ratio', method: 'Calculated' },
+  { sno: 3, disc: 'CLINICAL BIOCHEMISTRY', mat: 'Serum', param: 'Alanine Transaminase (ALT/SGPT)', method: 'UV without P5P' },
+  { sno: 4, disc: 'CLINICAL BIOCHEMISTRY', mat: 'Serum', param: 'Albumin', method: 'Bromocresol Green (BCG)' },
+  { sno: 5, disc: 'CLINICAL BIOCHEMISTRY', mat: 'Serum', param: 'Alkaline Phosphatase', method: 'PNPP, AMP Buffer' },
+  { sno: 6, disc: 'CLINICAL BIOCHEMISTRY', mat: 'Serum', param: 'Aspartate Aminotransferase (AST/SGOT)', method: 'UV without P5P' },
+  { sno: 7, disc: 'CLINICAL BIOCHEMISTRY', mat: 'Serum', param: 'BUN/ Creatinine Ratio', method: 'Calculated' },
+  { sno: 8, disc: 'CLINICAL BIOCHEMISTRY', mat: 'Serum', param: 'Chloride', method: 'ISE indirect' },
+  { sno: 9, disc: 'CLINICAL BIOCHEMISTRY', mat: 'Serum', param: 'Creatinine', method: 'Enzymatic- Alkaline picrate method' },
+  { sno: 10, disc: 'CLINICAL BIOCHEMISTRY', mat: 'Serum', param: 'Direct Bilirubin', method: 'Diazotization' },
+  { sno: 11, disc: 'CLINICAL BIOCHEMISTRY', mat: 'Serum', param: 'eGFR', method: 'Calculated' },
+  { sno: 12, disc: 'CLINICAL BIOCHEMISTRY', mat: 'Serum', param: 'FT3', method: 'Chemiluminescence (CLIA)' },
+  { sno: 13, disc: 'CLINICAL BIOCHEMISTRY', mat: 'Serum', param: 'FT4', method: 'Chemiluminescence (CLIA)' },
+  { sno: 14, disc: 'CLINICAL BIOCHEMISTRY', mat: 'Serum', param: 'GGT', method: 'G-glutamyl-carboxy-nitroanilide - IFCC' },
+  { sno: 15, disc: 'CLINICAL BIOCHEMISTRY', mat: 'Serum', param: 'Globulin', method: 'Calculated' },
+  { sno: 16, disc: 'CLINICAL BIOCHEMISTRY', mat: 'Serum', param: 'HDL Cholesterol', method: 'CHE-CHO-POD' },
+  { sno: 17, disc: 'CLINICAL BIOCHEMISTRY', mat: 'Serum', param: 'Indirect Bilirubin', method: 'Calculated' },
+  { sno: 18, disc: 'CLINICAL BIOCHEMISTRY', mat: 'Serum', param: 'LDL Cholesterol', method: 'CHE-CHO-POD' },
+  { sno: 19, disc: 'CLINICAL BIOCHEMISTRY', mat: 'Serum', param: 'LDLCholesterol/HDL Cholesterol Ratio', method: 'Calculated' },
+  { sno: 20, disc: 'CLINICAL BIOCHEMISTRY', mat: 'Serum', param: 'Non HDL Cholesterol', method: 'Calculated' },
+  { sno: 21, disc: 'CLINICAL BIOCHEMISTRY', mat: 'Serum', param: 'Potassium (K)', method: 'ISE indirect' },
+  { sno: 22, disc: 'CLINICAL BIOCHEMISTRY', mat: 'Serum', param: 'Sodium (Na+)', method: 'ISE indirect' },
+  { sno: 23, disc: 'CLINICAL BIOCHEMISTRY', mat: 'Serum', param: 'Total Bilirubin', method: 'Diazonium Ion' },
+  { sno: 24, disc: 'CLINICAL BIOCHEMISTRY', mat: 'Serum', param: 'Total Cholesterol', method: 'Cholesterol oxidase, esterase, peroxidase' },
+  { sno: 25, disc: 'CLINICAL BIOCHEMISTRY', mat: 'Serum', param: 'Total Cholesterol/ HDL Cholesterol Ratio', method: 'Calculated' },
+  { sno: 26, disc: 'CLINICAL BIOCHEMISTRY', mat: 'Serum', param: 'Total Protein', method: 'Biuret' },
+  { sno: 27, disc: 'CLINICAL BIOCHEMISTRY', mat: 'Serum', param: 'Triglycerides', method: 'GPO-POD' },
+  { sno: 28, disc: 'CLINICAL BIOCHEMISTRY', mat: 'Serum', param: 'TSH', method: 'Chemiluminescence (CLIA)' },
+  { sno: 29, disc: 'CLINICAL BIOCHEMISTRY', mat: 'Serum', param: 'UREA', method: 'Urease, UV' },
+  { sno: 30, disc: 'CLINICAL BIOCHEMISTRY', mat: 'Serum', param: 'Urea Nitrogen (BUN)', method: 'Calculated' },
+  { sno: 31, disc: 'CLINICAL BIOCHEMISTRY', mat: 'Serum', param: 'Uric Acid', method: 'Uricase' },
+  { sno: 32, disc: 'CLINICAL BIOCHEMISTRY', mat: 'Serum', param: 'VLDL Cholesterol', method: 'Calculated' },
+  { sno: 33, disc: 'HAEMATOLOGY & IMMUNOHAEMATOLOGY', mat: 'EDTA Whole blood', param: 'Absolute Basophils', method: 'Calculated' },
+  { sno: 34, disc: 'HAEMATOLOGY & IMMUNOHAEMATOLOGY', mat: 'EDTA Whole blood', param: 'Absolute Eosinophils', method: 'Calculated' },
+  { sno: 35, disc: 'HAEMATOLOGY & IMMUNOHAEMATOLOGY', mat: 'EDTA Whole blood', param: 'Absolute Lymphocytes', method: 'Calculated' },
+  { sno: 36, disc: 'HAEMATOLOGY & IMMUNOHAEMATOLOGY', mat: 'EDTA Whole blood', param: 'Absolute Monocytes', method: 'Calculated' },
+  { sno: 37, disc: 'HAEMATOLOGY & IMMUNOHAEMATOLOGY', mat: 'EDTA Whole blood', param: 'Absolute Neutrophils', method: 'Calculated' },
+  { sno: 38, disc: 'HAEMATOLOGY & IMMUNOHAEMATOLOGY', mat: 'EDTA Whole blood', param: 'Basophils', method: 'Leishman Staining and Microscopy' },
+  { sno: 39, disc: 'HAEMATOLOGY & IMMUNOHAEMATOLOGY', mat: 'EDTA Whole blood', param: 'Basophils', method: 'VCS (Volume Conductance Scatter) Flow Cytometry' },
+  { sno: 40, disc: 'HAEMATOLOGY & IMMUNOHAEMATOLOGY', mat: 'EDTA Whole blood', param: 'Eosinophils', method: 'Leishman Staining and Microscopy' },
+  { sno: 41, disc: 'HAEMATOLOGY & IMMUNOHAEMATOLOGY', mat: 'EDTA Whole blood', param: 'Eosinophils', method: 'VCS (Volume Conductance Scatter) Flow Cytometry' },
+  { sno: 42, disc: 'HAEMATOLOGY & IMMUNOHAEMATOLOGY', mat: 'EDTA Whole blood', param: 'HCT', method: 'Calculated' },
+  { sno: 43, disc: 'HAEMATOLOGY & IMMUNOHAEMATOLOGY', mat: 'EDTA Whole blood', param: 'Hemoglobin', method: 'Cyanide Free' },
+  { sno: 44, disc: 'HAEMATOLOGY & IMMUNOHAEMATOLOGY', mat: 'EDTA Whole blood', param: 'Lymphocytes', method: 'Leishman Staining and Microscopy' },
+  { sno: 45, disc: 'HAEMATOLOGY & IMMUNOHAEMATOLOGY', mat: 'EDTA Whole blood', param: 'Lymphocytes', method: 'VCS (Volume Conductance Scatter) Flow Cytometry' },
+  { sno: 46, disc: 'HAEMATOLOGY & IMMUNOHAEMATOLOGY', mat: 'EDTA Whole blood', param: 'MCH', method: 'Calculated' },
+  { sno: 47, disc: 'HAEMATOLOGY & IMMUNOHAEMATOLOGY', mat: 'EDTA Whole blood', param: 'MCHC', method: 'Calculated' },
+  { sno: 48, disc: 'HAEMATOLOGY & IMMUNOHAEMATOLOGY', mat: 'EDTA Whole blood', param: 'MCV', method: 'Derived from RBC Histogram' },
+  { sno: 49, disc: 'HAEMATOLOGY & IMMUNOHAEMATOLOGY', mat: 'EDTA Whole blood', param: 'Mentzer Index', method: 'Calculated' },
+  { sno: 50, disc: 'HAEMATOLOGY & IMMUNOHAEMATOLOGY', mat: 'EDTA Whole blood', param: 'Monocytes', method: 'Leishman Staining and Microscopy' },
+  { sno: 51, disc: 'HAEMATOLOGY & IMMUNOHAEMATOLOGY', mat: 'EDTA Whole blood', param: 'Monocytes', method: 'VCS (Volume Conductance Scatter) Flow Cytometry' },
+  { sno: 52, disc: 'HAEMATOLOGY & IMMUNOHAEMATOLOGY', mat: 'EDTA Whole blood', param: 'MPV', method: 'Derived from Plt Histogram' },
+  { sno: 53, disc: 'HAEMATOLOGY & IMMUNOHAEMATOLOGY', mat: 'EDTA Whole blood', param: 'Neutrophils', method: 'Leishman Staining and Microscopy' },
+  { sno: 54, disc: 'HAEMATOLOGY & IMMUNOHAEMATOLOGY', mat: 'EDTA Whole blood', param: 'Neutrophils', method: 'VCS (Volume Conductance Scatter) Flow Cytometry' },
+  { sno: 55, disc: 'HAEMATOLOGY & IMMUNOHAEMATOLOGY', mat: 'EDTA Whole blood', param: 'Nucleated RBC', method: 'Leishman Staining and Microscopy' },
+  { sno: 56, disc: 'HAEMATOLOGY & IMMUNOHAEMATOLOGY', mat: 'EDTA Whole blood', param: 'Nucleated RBC', method: 'VCS (Volume Conductance Scatter) Flow Cytometry' },
+  { sno: 57, disc: 'HAEMATOLOGY & IMMUNOHAEMATOLOGY', mat: 'EDTA Whole blood', param: 'PCT', method: 'Calculated' },
+  { sno: 58, disc: 'HAEMATOLOGY & IMMUNOHAEMATOLOGY', mat: 'EDTA Whole blood', param: 'PDW', method: 'Calculated' },
+  { sno: 59, disc: 'HAEMATOLOGY & IMMUNOHAEMATOLOGY', mat: 'EDTA Whole blood', param: 'Peripheral Blood Smear', method: 'Leishman Staining and Microscopy' },
+  { sno: 60, disc: 'HAEMATOLOGY & IMMUNOHAEMATOLOGY', mat: 'EDTA Whole blood', param: 'Platelets', method: 'Impedance' },
+  { sno: 61, disc: 'HAEMATOLOGY & IMMUNOHAEMATOLOGY', mat: 'EDTA Whole blood', param: 'Platelets', method: 'Neubauer Chamber Counting and Microscopy' },
+  { sno: 62, disc: 'HAEMATOLOGY & IMMUNOHAEMATOLOGY', mat: 'EDTA Whole blood', param: 'RBC Count', method: 'Electrical Impedance' },
+  { sno: 63, disc: 'HAEMATOLOGY & IMMUNOHAEMATOLOGY', mat: 'EDTA Whole blood', param: 'RDW-CV', method: 'Derived from RBC Histogram' },
+  { sno: 64, disc: 'HAEMATOLOGY & IMMUNOHAEMATOLOGY', mat: 'EDTA Whole blood', param: 'RDW-SD', method: 'Derived from RBC Histogram' },
+  { sno: 65, disc: 'HAEMATOLOGY & IMMUNOHAEMATOLOGY', mat: 'EDTA Whole blood', param: 'WBC Count', method: 'Electrical Impedance' },
+  { sno: 66, disc: 'HAEMATOLOGY & IMMUNOHAEMATOLOGY', mat: 'Whole Blood EDTA', param: 'Basophils', method: 'Flow cytometry method using semi conductor laser' },
+  { sno: 67, disc: 'HAEMATOLOGY & IMMUNOHAEMATOLOGY', mat: 'Whole Blood EDTA', param: 'Eosinophils', method: 'Flowcytometry method using semi conductor laser' },
+  { sno: 68, disc: 'HAEMATOLOGY & IMMUNOHAEMATOLOGY', mat: 'Whole Blood EDTA', param: 'Hemoglobin', method: '(SLS) HB' },
+  { sno: 69, disc: 'HAEMATOLOGY & IMMUNOHAEMATOLOGY', mat: 'Whole Blood EDTA', param: 'Lymphocytes', method: 'Flowcytometry method using semi conductor laser' },
+  { sno: 70, disc: 'HAEMATOLOGY & IMMUNOHAEMATOLOGY', mat: 'Whole Blood EDTA', param: 'Monocytes', method: 'Flowcytometry method using semi conductor laser' },
+  { sno: 71, disc: 'HAEMATOLOGY & IMMUNOHAEMATOLOGY', mat: 'Whole Blood EDTA', param: 'Neutrophils', method: 'Flowcytometry method using semi conductor laser' },
+  { sno: 72, disc: 'HAEMATOLOGY & IMMUNOHAEMATOLOGY', mat: 'Whole Blood EDTA', param: 'Platelet Count', method: 'Hydrodynamically focussed DC detection method' },
+  { sno: 73, disc: 'HAEMATOLOGY & IMMUNOHAEMATOLOGY', mat: 'Whole Blood EDTA', param: 'RBC Count', method: 'Hydrodynamically focussed DC detection method' },
+  { sno: 74, disc: 'HAEMATOLOGY & IMMUNOHAEMATOLOGY', mat: 'Whole Blood EDTA', param: 'WBC Count', method: 'Flowcytometry method using semi conductor laser' }
+];
+
+function initNablScopeTable() {
+  const tbody = document.getElementById('nabl-scope-tbody');
+  const searchEl = document.getElementById('nabl-scope-search');
+  const countEl = document.getElementById('nabl-scope-count');
+  const filterBtns = document.querySelectorAll('.nabl-disc-filter');
+  if (!tbody) return;
+
+  let activeDisc = 'all';
+  let q = '';
+
+  function renderNabl() {
+    const filtered = nablScopeParameters.filter(row => {
+      const matchDisc = activeDisc === 'all' || row.disc === activeDisc;
+      const matchQ = !q ||
+        row.param.toLowerCase().includes(q) ||
+        row.mat.toLowerCase().includes(q) ||
+        row.method.toLowerCase().includes(q) ||
+        row.disc.toLowerCase().includes(q) ||
+        String(row.sno) === q;
+      return matchDisc && matchQ;
+    });
+
+    if (countEl) {
+      countEl.textContent = `Showing ${filtered.length} of ${nablScopeParameters.length} NABL Accredited Parameters (Cert. No. MC-6584)`;
+    }
+
+    if (filtered.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="5" class="py-8 text-center text-sm text-gray-500">No NABL accredited parameter matched your search.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = filtered.map(row => `
+      <tr class="hover:bg-[#F0F9FF] transition-colors">
+        <td class="py-2.5 px-3 font-bold text-[#102C58] whitespace-nowrap">${row.sno}</td>
+        <td class="py-2.5 px-3 text-[11px] font-bold ${row.disc.includes('BIOCHEMISTRY') ? 'text-[#157CBF]' : 'text-rose-700'}">${senEscapeHtml(row.disc)}</td>
+        <td class="py-2.5 px-3 text-xs text-slate-700 whitespace-nowrap">${senEscapeHtml(row.mat)}</td>
+        <td class="py-2.5 px-3 text-xs sm:text-sm font-bold text-[#102C58]">${senEscapeHtml(row.param)}</td>
+        <td class="py-2.5 px-3 text-xs text-slate-600">${senEscapeHtml(row.method)}</td>
+      </tr>
+    `).join('');
+  }
+
+  if (searchEl) {
+    searchEl.addEventListener('input', (e) => {
+      q = e.target.value.trim().toLowerCase();
+      renderNabl();
+    });
+  }
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => {
+        b.classList.remove('bg-[#157CBF]', 'text-white', 'border-[#157CBF]', 'shadow-sm');
+        b.classList.add('bg-white', 'text-[#102C58]', 'border-gray-300');
+      });
+      btn.classList.add('bg-[#157CBF]', 'text-white', 'border-[#157CBF]', 'shadow-sm');
+      btn.classList.remove('bg-white', 'text-[#102C58]', 'border-gray-300');
+      activeDisc = btn.getAttribute('data-disc');
+      renderNabl();
+    });
+  });
+
+  renderNabl();
 }

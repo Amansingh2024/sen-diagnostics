@@ -52,107 +52,104 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <!-- Custom Hospital 3D CSS -->
-  <link rel="stylesheet" href="css/style.css?v=20261243">
+  <link rel="stylesheet" href="css/style.css?v=20261250">
 </head>
 
 <body class="bg-gray-50 text-slate-800 antialiased font-sans flex flex-col min-h-screen">
 
   <!-- 1. Clinical Top Announcement Bar -->
-  <div class="top-clinical-bar">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="top-bar-flex">
-        <div class="flex items-center gap-4">
-          <div class="flex items-center gap-2">
-            <a href="https://www.facebook.com/profile.php?id=61556254943224" target="_blank" rel="noopener noreferrer"
-              class="w-6 h-6 rounded-full bg-slate-800 flex items-center justify-center text-xs text-slate-300 hover:text-white hover:bg-sky-600 transition-colors"><i
-                class="fa-brands fa-facebook-f"></i></a>
-            <a href="https://twitter.com/SenDiagnostics" target="_blank" rel="noopener noreferrer"
-              class="w-6 h-6 rounded-full bg-slate-800 flex items-center justify-center text-xs text-slate-300 hover:text-white hover:bg-sky-600 transition-colors"><i
-                class="fa-brands fa-x-twitter"></i></a>
-            <a href="https://www.linkedin.com/company/sen-diagnostics/" target="_blank" rel="noopener noreferrer"
-              class="w-6 h-6 rounded-full bg-slate-800 flex items-center justify-center text-xs text-slate-300 hover:text-white hover:bg-sky-600 transition-colors"><i
-                class="fa-brands fa-linkedin-in"></i></a>
-            <a href="https://www.instagram.com/sendiagnostics/" target="_blank" rel="noopener noreferrer"
-              class="w-6 h-6 rounded-full bg-slate-800 flex items-center justify-center text-xs text-slate-300 hover:text-white hover:bg-sky-600 transition-colors"><i
-                class="fa-brands fa-instagram"></i></a>
-          </div>
-          <button type="button"
-            class="open-holiday-modal text-xs font-semibold text-white bg-[#157CBF] border border-[#157CBF] px-3 py-1 rounded-full hover:bg-[#106399] transition-all flex items-center gap-1.5">
-            <i class="far fa-calendar-alt"></i> List of Holidays 2027
-          </button>
-        </div>
-
-        <div class="flex items-center gap-4 text-xs sm:text-sm whitespace-nowrap">
-          <a href="tel:+917481953528" class="top-bar-item font-medium">
-            <i class="fas fa-phone-alt"></i> +91 74819 53528
-          </a>
-          <a href="tel:06122225152" class="top-bar-item font-medium hidden xl:inline-flex">
-            <i class="fas fa-phone"></i> 0612 222 5152 / 6868
-          </a>
-          <a href="https://wa.me/917481955502?text=Hello%20Sen%20Diagnostics%2C%20I%20would%20like%20assistance%20with%20diagnostic%20tests%20or%20home%20collection."
-            target="_blank" rel="noopener noreferrer" class="top-bar-item font-medium">
-            <i class="fa-brands fa-whatsapp text-emerald-400"></i> WhatsApp: +91 74819 55502
-          </a>
-          <span class="hidden lg:inline-flex items-center gap-1.5 text-slate-400">
-            <i class="fas fa-clock text-[#157CBF]"></i> Mon-Sat: 7AM-9PM (last sample 8PM) | Sun: 7AM-6PM (last sample 5PM)
-          </span>
-        </div>
+  <div class="clinical-topbar text-xs py-2 px-4 border-b border-[#1E4785]">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-4 flex-wrap">
+        <span class="flex items-center gap-1.5 text-gray-300">
+          <i class="fas fa-certificate text-emerald-400"></i>
+          <strong class="text-white">NABL Accredited</strong> (Cert. No. MC-6584) | ISO 9001:2015
+        </span>
+        <span class="hidden md:inline-block text-gray-500">|</span>
+        <span class="hidden md:flex items-center gap-1.5 text-gray-300">
+          <i class="fas fa-microscope text-sky-400"></i>
+          ISHTM-AIIMS EQAP Registered Hematology
+        </span>
+      </div>
+      <div class="flex items-center gap-4 text-gray-300 flex-wrap">
+        <a href="tel:+917481953528" class="hover:text-white transition flex items-center gap-1">
+          <i class="fas fa-phone-alt text-sky-300"></i> +91 74819 53528
+        </a>
+        <span class="hidden sm:inline text-gray-600">•</span>
+        <a href="tel:06122225152" class="hidden sm:flex hover:text-white transition items-center gap-1">
+          <i class="fas fa-phone text-sky-400"></i> 0612 222 5152 / 6868
+        </a>
+        <span class="hidden md:inline text-gray-600">•</span>
+        <a href="https://wa.me/917481955502?text=Hello%20Sen%20Diagnostics%2C%20I%20would%20like%20assistance%20with%20diagnostic%20tests%20or%20home%20collection."
+          target="_blank" rel="noopener noreferrer"
+          class="hidden md:flex hover:text-white transition items-center gap-1 text-emerald-400">
+          <i class="fab fa-whatsapp"></i> +91 74819 55502
+        </a>
+        <span class="text-gray-600">•</span>
+        <button
+          class="open-holiday-modal px-3 py-1 rounded-full bg-[#157CBF] hover:bg-[#106399] text-white font-semibold transition flex items-center gap-1">
+          <i class="far fa-calendar-alt"></i> 2027 Holiday Schedule
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- ==========================================================================
-       MAIN NAVIGATION BAR (WHITE GLASS)
-       ========================================================================== -->
-  <header class="hospital-nav">
-    <div class="nav-container-flex">
+  <!-- 2. Sticky Glass Header Navigation -->
+  <header class="navbar-sticky-glass sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Brand Logo -->
       <a href="index.html" class="hospital-brand" aria-label="Sen Diagnostics - Established 1965">
         <img src="images/sen-logo.jpg" alt="Sen Diagnostics - The Pioneer of Laboratory Medicine in Bihar - Since 1965"
           class="hospital-brand-logo">
       </a>
 
       <!-- Desktop Navigation Menu -->
-      <nav>
-        <ul class="nav-links-menu">
-          <li><a href="index.html" class="nav-link-btn">Home</a></li>
-          <li><a href="about.html" class="nav-link-btn">About Us</a></li>
-          <li><a href="our-team.html" class="nav-link-btn">Our Team &amp; Operations</a></li>
-          <li><a href="center-facility.html" class="nav-link-btn">Lab Service</a></li>
-          <li><a href="test-list.html" class="nav-link-btn active">Test Directory</a></li>
-          <li><a href="packages.html" class="nav-link-btn">Health Package</a></li>
-          <li><a href="service-centres.html" class="nav-link-btn">Service Points</a></li>
-          <li><a href="our-activities.html" class="nav-link-btn">Our Activities</a></li>
-          <li><a href="contact-us.html" class="nav-link-btn">Contact Us</a></li>
-        </ul>
+      <nav class="hidden lg:flex items-center gap-3.5 xl:gap-5 text-[13px] xl:text-sm font-medium whitespace-nowrap">
+        <a href="index.html" class="text-gray-600 hover:text-sky-600 transition">Home</a>
+        <a href="about.html" class="text-gray-600 hover:text-sky-600 transition">About Us</a>
+        <a href="our-team.html" class="text-gray-600 hover:text-sky-600 transition">Our Team</a>
+        <a href="center-facility.html" class="text-gray-600 hover:text-sky-600 transition">Lab Services</a>
+        <a href="test-list.html" class="text-sky-600 font-bold border-b-2 border-sky-600 pb-1">Test Directory</a>
+        <a href="packages.html" class="text-gray-600 hover:text-sky-600 transition">Health Profiles</a>
+        <a href="service-centres.html" class="text-gray-600 hover:text-sky-600 transition">Service Points</a>
+        <a href="our-activities.html" class="text-gray-600 hover:text-sky-600 transition">Our Activities</a>
+        <a href="contact-us.html" class="text-gray-600 hover:text-sky-600 transition">Contact Us</a>
       </nav>
 
-      <div class="flex items-center gap-3">
-        <button class="btn-hospital-orange text-sm hidden sm:inline-flex"
-          onclick="openBookingModal('Home Collection Request', 0)">
-          <i class="fas fa-calendar-check mr-1"></i> Book Home Collection
-        </button>
-        <button id="mobile-nav-toggle" class="lg:hidden p-2 text-white hover:text-sky-300 focus:outline-none"
-          aria-label="Toggle menu">
-          <i class="fas fa-bars text-xl"></i>
+      <!-- CTA Action Button -->
+      <div class="hidden sm:flex items-center gap-3">
+        <button onclick="openBookingModal('General Investigation Inquiry', 0)"
+          class="btn-hospital-primary text-sm shadow-lg shadow-sky-600/20">
+          <i class="fas fa-calendar-check mr-2"></i> Book Home Collection
         </button>
       </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-menu-btn" class="lg:hidden text-gray-700 hover:text-[#102C58] p-2">
+        <i class="fas fa-bars text-xl"></i>
+      </button>
     </div>
 
-    <!-- Mobile Drawer Menu -->
-    <div id="mobile-menu-drawer" class="hidden lg:hidden bg-white border-b border-gray-200 px-6 py-4 shadow-xl">
-      <div class="flex flex-col gap-2.5 font-semibold text-gray-700">
-        <a href="index.html" class="hover:text-sky-600 py-1">Home</a>
-        <a href="about.html" class="hover:text-sky-600 py-1">About Us</a>
-        <a href="our-team.html" class="hover:text-sky-600 py-1">Our Team &amp; Operations</a>
-        <a href="center-facility.html" class="hover:text-sky-600 py-1">Lab Service</a>
-        <a href="test-list.html" class="text-sky-600 py-1">Test Directory</a>
-        <a href="packages.html" class="hover:text-sky-600 py-1">Health Package</a>
-        <a href="service-centres.html" class="hover:text-sky-600 py-1">Service Points</a>
-        <a href="our-activities.html" class="hover:text-sky-600 py-1">Our Activities</a>
-        <a href="contact-us.html" class="hover:text-sky-600 py-1">Contact Us</a>
-        <button class="btn-hospital-orange text-sm w-full mt-2"
-          onclick="openBookingModal('Home Collection Request', 0)">
-          <i class="fas fa-calendar-check mr-1"></i> Book Home Collection
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-gray-200 bg-white px-4 pt-3 pb-6 space-y-2">
+      <a href="index.html" class="block py-1.5 text-base font-medium text-gray-700 hover:text-sky-600">Home</a>
+      <a href="about.html" class="block py-1.5 text-base font-medium text-gray-700 hover:text-sky-600">About Us</a>
+      <a href="our-team.html" class="block py-1.5 text-base font-medium text-gray-700 hover:text-sky-600">Our Team</a>
+      <a href="center-facility.html"
+        class="block py-1.5 text-base font-medium text-gray-700 hover:text-sky-600">Laboratory Services</a>
+      <a href="test-list.html" class="block py-1.5 text-base font-bold text-sky-600">Test Directory</a>
+      <a href="packages.html" class="block py-1.5 text-base font-medium text-gray-700 hover:text-sky-600">Health
+        Check-up Profiles</a>
+      <a href="service-centres.html" class="block py-1.5 text-base font-medium text-gray-700 hover:text-sky-600">Service
+        Centres</a>
+      <a href="our-activities.html" class="block py-1.5 text-base font-medium text-gray-700 hover:text-sky-600">Patient
+        Resources</a>
+      <a href="contact-us.html" class="block py-1.5 text-base font-medium text-gray-700 hover:text-sky-600">Contact
+        Us</a>
+      <div class="pt-2">
+        <button onclick="openBookingModal('General Investigation Inquiry', 0)"
+          class="w-full btn-hospital-primary justify-center text-sm">
+          <i class="fas fa-calendar-check mr-2"></i> Book Home Collection
         </button>
       </div>
     </div>
@@ -211,37 +208,168 @@
             <i class="fas fa-th-large mr-1.5"></i> All Tests
           </button>
           <button class="category-pill-filter" data-cat="biochemistry">
-            <i class="fas fa-flask mr-1.5"></i> Biochemistry & Organ Profiles
+            <i class="fas fa-flask mr-1.5"></i> Biochemistry
           </button>
           <button class="category-pill-filter" data-cat="hematology">
-            <i class="fas fa-tint mr-1.5"></i> Hematology & Blood Counts
+            <i class="fas fa-tint mr-1.5"></i> Hematology
           </button>
           <button class="category-pill-filter" data-cat="cardiac">
-            <i class="fas fa-heartbeat mr-1.5"></i> Cardiac Markers
+            <i class="fas fa-heartbeat mr-1.5"></i> Cardiac &amp; Lipid
           </button>
           <button class="category-pill-filter" data-cat="diabetes">
-            <i class="fas fa-chart-line mr-1.5"></i> Diabetes & Glucose
+            <i class="fas fa-chart-line mr-1.5"></i> Diabetes &amp; Glucose
           </button>
           <button class="category-pill-filter" data-cat="immunology">
-            <i class="fas fa-shield-virus mr-1.5"></i> Immunology & Allergy
+            <i class="fas fa-shield-virus mr-1.5"></i> Immunology &amp; Serology
+          </button>
+          <button class="category-pill-filter" data-cat="microbiology">
+            <i class="fas fa-bacterium mr-1.5"></i> Microbiology &amp; Cultures
+          </button>
+          <button class="category-pill-filter" data-cat="pathology">
+            <i class="fas fa-microscope mr-1.5"></i> Histopathology &amp; FNAC
+          </button>
+          <button class="category-pill-filter" data-cat="molecular">
+            <i class="fas fa-dna mr-1.5"></i> Molecular PCR
           </button>
           <button class="category-pill-filter" data-cat="routine">
-            <i class="fas fa-vial mr-1.5"></i> Routine & Cultures
+            <i class="fas fa-vial mr-1.5"></i> Routine &amp; Fluids
           </button>
         </div>
 
         <!-- Count Indicator -->
-        <div class="flex items-center justify-between text-xs text-gray-500 mt-6 pt-4 border-t border-gray-100">
-          <span id="test-count-indicator" class="font-bold text-gray-800">30 Diagnostic Tests Available</span>
-          <span class="flex items-center gap-1 text-emerald-600 font-medium">
-            <i class="fas fa-shield-alt"></i> NABL Certified Reference Limits Included
-          </span>
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-500 mt-6 pt-4 border-t border-gray-100">
+          <span id="test-count-indicator" class="font-bold text-gray-800">246 Tests Listed (Please call +91 74819 53528
+            to confirm latest prices)</span>
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="#nabl-accredited-scope"
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 font-bold transition-colors">
+              <i class="fas fa-certificate"></i> View NABL Accredited Parameters (74)
+            </a>
+            <span class="flex items-center gap-1 text-emerald-600 font-medium">
+              <i class="fas fa-shield-alt"></i> NABL Cert. No. MC-6584
+            </span>
+          </div>
         </div>
       </div>
 
       <!-- Test Catalog Grid Container -->
       <div id="tests-display-grid" class="test-grid-cards mt-8">
         <!-- Rendered dynamically by js/main.js initTestDirectory() -->
+      </div>
+    </section>
+
+    <!-- 4B. Separate Dedicated Section: NABL Scope of Accreditation (ISO 15189:2022 | MC-6584) -->
+    <section id="nabl-accredited-scope" class="bg-[#F4F8FF] py-14 sm:py-16 border-t border-[#B8E1FA]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- NABL Header Banner Card -->
+        <div class="bg-gradient-to-br from-[#0B2246] via-[#102C58] to-[#0E3A70] text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-[#1E4785] mb-8">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-extrabold uppercase tracking-wider mb-3">
+                <i class="fas fa-award"></i> National Accreditation Board for Testing and Calibration Laboratories (NABL)
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-2">
+                NABL Accredited Test Parameters &mdash; Scope of Accreditation
+              </h2>
+              <p class="text-xs sm:text-sm text-sky-100 max-w-3xl leading-relaxed">
+                <strong>(Department of Laboratory Medicine) Sen Diagnostics Private Limited</strong>, Budh Marg, Maurya Lok, Patna, Bihar, India &bull; Permanent Facility
+              </p>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3 shrink-0 text-xs">
+              <div class="bg-white/10 border border-white/15 rounded-xl px-3.5 py-2.5">
+                <span class="block text-[10px] uppercase tracking-wider text-sky-200 font-semibold">Standard</span>
+                <strong class="text-white font-bold">ISO 15189:2022</strong>
+              </div>
+              <div class="bg-white/10 border border-white/15 rounded-xl px-3.5 py-2.5">
+                <span class="block text-[10px] uppercase tracking-wider text-sky-200 font-semibold">Certificate No.</span>
+                <strong class="text-emerald-300 font-mono font-bold">MC-6584</strong>
+              </div>
+              <div class="bg-white/10 border border-white/15 rounded-xl px-3.5 py-2.5">
+                <span class="block text-[10px] uppercase tracking-wider text-sky-200 font-semibold">Validity</span>
+                <strong class="text-white font-bold">07/06/2026 &ndash; 06/06/2030</strong>
+              </div>
+              <div class="bg-white/10 border border-white/15 rounded-xl px-3.5 py-2.5">
+                <span class="block text-[10px] uppercase tracking-wider text-sky-200 font-semibold">Last Amended</span>
+                <strong class="text-white font-bold">11/12/2026</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search & Discipline Filters for NABL Scope -->
+        <div class="bg-white rounded-2xl border border-[#B8E1FA] shadow-md p-4 sm:p-6 mb-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-disc="all"
+                class="nabl-disc-filter px-4 py-2 rounded-full text-xs font-bold border bg-[#157CBF] text-white border-[#157CBF] shadow-sm transition-all">
+                All Parameters (74)
+              </button>
+              <button type="button" data-disc="CLINICAL BIOCHEMISTRY"
+                class="nabl-disc-filter px-4 py-2 rounded-full text-xs font-bold border bg-white text-[#102C58] border-gray-300 hover:border-[#157CBF] transition-all">
+                Clinical Biochemistry (32)
+              </button>
+              <button type="button" data-disc="HAEMATOLOGY & IMMUNOHAEMATOLOGY"
+                class="nabl-disc-filter px-4 py-2 rounded-full text-xs font-bold border bg-white text-[#102C58] border-gray-300 hover:border-[#157CBF] transition-all">
+                Haematology &amp; Immunohaematology (42)
+              </button>
+            </div>
+            <div class="relative w-full md:w-80">
+              <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
+              <input type="search" id="nabl-scope-search"
+                placeholder="Search parameter, sample, or method (e.g. CLIA, Glucose, Hemoglobin)..."
+                class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-xl border border-gray-300 focus:border-[#157CBF] focus:ring-2 focus:ring-sky-100 outline-none text-slate-800">
+            </div>
+          </div>
+          <div class="mt-3 pt-3 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+            <span id="nabl-scope-count" class="font-bold text-[#102C58]">Showing 74 of 74 NABL Accredited Parameters (Cert. No. MC-6584)</span>
+            <span class="text-[11px] text-slate-500">Official Annexure &bull; Permanent Facility (Budh Marg, Patna)</span>
+          </div>
+        </div>
+
+        <!-- NABL 74-Parameter Scope Table -->
+        <div class="bg-white rounded-2xl border border-[#B8E1FA] shadow-md overflow-hidden mb-8">
+          <div class="overflow-x-auto max-h-[560px] overflow-y-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="sticky top-0 z-10 bg-[#102C58] text-white text-xs uppercase tracking-wider">
+                <tr>
+                  <th class="py-3.5 px-3 font-bold">S.No</th>
+                  <th class="py-3.5 px-3 font-bold">Discipline / Group</th>
+                  <th class="py-3.5 px-3 font-bold">Materials / Specimen</th>
+                  <th class="py-3.5 px-3 font-bold">Component / Specific Test Parameter</th>
+                  <th class="py-3.5 px-3 font-bold">Test Method Specification / Equipment</th>
+                </tr>
+              </thead>
+              <tbody id="nabl-scope-tbody" class="divide-y divide-gray-200 text-xs sm:text-sm">
+                <!-- Populated dynamically by js/main.js initNablScopeTable() -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Recognised Sample Collection Centers (Pages 5 & 6 of Scope) -->
+        <div class="bg-white rounded-2xl border border-[#B8E1FA] shadow-sm p-5 sm:p-6">
+          <h3 class="text-base sm:text-lg font-extrabold text-[#102C58] mb-3 flex items-center gap-2">
+            <i class="fas fa-hospital-alt text-[#157CBF]"></i> NABL Recognised Sample Collection Centers / Facilities
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="p-4 rounded-xl bg-[#F4F8FF] border border-[#B8E1FA]">
+              <div class="flex items-center justify-between mb-1.5">
+                <strong class="text-sm text-[#102C58]">SEN DIAGNOSTICS PRIVATE LIMITED (PATALIPUTRA)</strong>
+                <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-mono font-bold text-[11px]">SCF0014380</span>
+              </div>
+              <p class="text-slate-600 leading-relaxed">House no. 2, Road no.6, near, Indrapuri, Patna, Bihar 800024</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#F4F8FF] border border-[#B8E1FA]">
+              <div class="flex items-center justify-between mb-1.5">
+                <strong class="text-sm text-[#102C58]">SEN DIAGNOSTICS PRIVATE LIMITED (PATNA CITY)</strong>
+                <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-mono font-bold text-[11px]">SCF0014381</span>
+              </div>
+              <p class="text-slate-600 leading-relaxed">Ground Floor, Shakambhari Complex, Near Subji Bazar, Chowk, Patna city, Patna, Bihar</p>
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
 
@@ -405,13 +533,13 @@
             <li><a href="about.html" class="footer-link-item"><i class="fas fa-chevron-right text-xs text-gray-600"></i>
                 About Us</a></li>
             <li><a href="our-team.html" class="footer-link-item"><i
-                  class="fas fa-chevron-right text-xs text-gray-600"></i> Our Team &amp; Operations</a></li>
+                  class="fas fa-chevron-right text-xs text-gray-600"></i> Our Team</a></li>
             <li><a href="center-facility.html" class="footer-link-item"><i
-                  class="fas fa-chevron-right text-xs text-gray-600"></i> Lab Service</a></li>
+                  class="fas fa-chevron-right text-xs text-gray-600"></i> Laboratory Services</a></li>
             <li><a href="test-list.html" class="footer-link-item"><i
                   class="fas fa-chevron-right text-xs text-gray-600"></i> Test Directory</a></li>
             <li><a href="packages.html" class="footer-link-item"><i
-                  class="fas fa-chevron-right text-xs text-gray-600"></i> Health Package</a></li>
+                  class="fas fa-chevron-right text-xs text-gray-600"></i> Health Check-up Profiles</a></li>
             <li><a href="service-centres.html" class="footer-link-item"><i
                   class="fas fa-chevron-right text-xs text-gray-600"></i> Service Points</a></li>
             <li><a href="our-activities.html" class="footer-link-item"><i
@@ -427,7 +555,8 @@
           </h4>
           <p class="text-xs text-gray-400 mb-2.5">
             <i class="fas fa-map-marker-alt text-[#157CBF] mr-2"></i>
-            <a href="https://www.google.com/maps?q=25.606790452775765,85.13403927920602" target="_blank" rel="noopener noreferrer" class="hover:text-white">
+            <a href="https://www.google.com/maps?q=25.606790452775765,85.13403927920602" target="_blank"
+              rel="noopener noreferrer" class="hover:text-white">
               Sen Diagnostics, Buddh Marg, opp. ISKCON Temple Patna, Fraser Road Area, Patna, Bihar 800001
             </a>
           </p>
@@ -439,15 +568,17 @@
             <i class="fas fa-phone text-sky-300 mr-2"></i> <a href="tel:06122225152" class="hover:text-white">0612 222
               5152</a> / <a href="tel:06122226868" class="hover:text-white">0612 222 6868</a>
           </p>
-          <p class="text-xs text-gray-400 mb-3 leading-relaxed">
-            <strong class="text-gray-300">Operating Schedule:</strong><br>
-            Monday &ndash; Saturday: <strong class="text-gray-300">7:00 AM &ndash; 9:00 PM</strong><br>
-            Sunday: <strong class="text-gray-300">7:00 AM &ndash; 6:00 PM</strong>
+          <p class="text-xs text-gray-300 mb-3 leading-relaxed">
+            <strong class="text-white">Operating Schedule:</strong><br>
+            Monday &ndash; Saturday: <strong class="text-white">7:00 AM &ndash; 9:00 PM</strong><br>
+            <span class="text-[11px] text-sky-200">(Last sample collection accepted at 8:00 PM)</span><br>
+            Sunday: <strong class="text-white">7:00 AM &ndash; 6:00 PM</strong><br>
+            <span class="text-[11px] text-sky-200">(Last sample collection accepted at 5:00 PM)</span>
           </p>
           <p class="text-xs text-gray-400 mb-2">
-            <i class="fa-brands fa-whatsapp text-emerald-400 mr-2"></i> <a href="https://wa.me/917481955502?text=Hello%20Sen%20Diagnostics%2C%20I%20would%20like%20assistance%20with%20WhatsApp%20report%20dispatch."
-              target="_blank" rel="noopener noreferrer"
-              class="hover:text-white">+91 74819 55502</a>
+            <i class="fa-brands fa-whatsapp text-emerald-400 mr-2"></i> <a
+              href="https://wa.me/917481955502?text=Hello%20Sen%20Diagnostics%2C%20I%20would%20like%20assistance%20with%20diagnostic%20tests%20or%20home%20collection."
+              target="_blank" rel="noopener noreferrer" class="hover:text-white">+91 74819 55502</a>
           </p>
           <p class="text-xs text-gray-400 mb-4">
             <i class="fas fa-envelope text-sky-400 mr-2"></i> ask@senlabs.in
@@ -455,12 +586,12 @@
           <div class="flex items-center gap-3 mb-4" aria-label="Follow Sen Diagnostics">
             <a href="https://www.facebook.com/profile.php?id=61556254943224" target="_blank" rel="noopener noreferrer"
               aria-label="Sen Diagnostics on Facebook"
-              class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-slate-300 hover:text-white hover:bg-sky-600 transition-colors">
+              class="w-8 h-8 rounded-full bg-[#163A70] border border-sky-400/25 flex items-center justify-center text-slate-100 hover:text-white hover:bg-[#1877F2] transition-colors">
               <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
             </a>
             <a href="https://www.instagram.com/sendiagnostics/" target="_blank" rel="noopener noreferrer"
               aria-label="Sen Diagnostics on Instagram"
-              class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-slate-300 hover:text-white hover:bg-pink-600 transition-colors">
+              class="w-8 h-8 rounded-full bg-[#163A70] border border-sky-400/25 flex items-center justify-center text-slate-100 hover:text-white hover:bg-pink-600 transition-colors">
               <i class="fa-brands fa-instagram" aria-hidden="true"></i>
             </a>
           </div>
@@ -473,7 +604,7 @@
 
       <div class="pt-6 border-t border-[#1E4785] space-y-3 text-xs text-gray-400">
         <div class="flex flex-col sm:flex-row justify-between items-center gap-3">
-          <div>Copyright &copy; 2024 <strong>Sen Diagnostics Private Limited</strong> &bull; CIN: U00092BR1990PTC004168
+          <div>Copyright &copy; 2024 <strong>Sen Diagnostics Private Limited</strong>
           </div>
           <div class="flex flex-wrap items-center justify-center gap-2 text-sky-300">
             <a href="contact-us.html#privacy-policy" class="hover:text-white">Privacy policy</a> &middot;
@@ -608,35 +739,34 @@
           resumes normally the following morning at 7:00 AM.
         </p>
         <div class="overflow-x-auto">
-          <table class="w-full text-left text-xs sm:text-sm border-collapse">
+          <table class="w-full text-left text-xs border-collapse">
             <thead>
-              <tr class="bg-gray-100 text-gray-700 uppercase font-bold border-b border-gray-200">
-                <th class="py-2.5 px-3">#</th>
-                <th class="py-2.5 px-3">Date</th>
-                <th class="py-2.5 px-3">Day</th>
-                <th class="py-2.5 px-3">Holiday / Occasion</th>
+              <tr class="bg-gray-100 text-gray-700 border-b border-gray-200">
+                <th class="py-2.5 px-3 font-bold">Holiday / Occasion</th>
+                <th class="py-2.5 px-3 font-bold">Date (2026)</th>
+                <th class="py-2.5 px-3 font-bold">Day</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-gray-200">
+            <tbody class="divide-y divide-gray-200 text-gray-600">
               <tr>
                 <td class="py-2.5 px-3 font-bold">1</td>
                 <td class="py-2.5 px-3">26th January 2027</td>
                 <td class="py-2.5 px-3">Tuesday</td>
                 <td class="py-2.5 px-3">Republic Day</td>
               </tr>
-              <tr>
+              <tr class="bg-[#DFF2FD]/65">
                 <td class="py-2.5 px-3 font-bold">2</td>
                 <td class="py-2.5 px-3">22nd March 2027</td>
                 <td class="py-2.5 px-3">Monday</td>
                 <td class="py-2.5 px-3">Holi</td>
               </tr>
-              <tr>
+              <tr class="bg-[#DFF2FD]/65">
                 <td class="py-2.5 px-3 font-bold"></td>
                 <td class="py-2.5 px-3">23rd March 2027</td>
                 <td class="py-2.5 px-3">Tuesday</td>
                 <td class="py-2.5 px-3">Holi</td>
               </tr>
-              <tr>
+              <tr class="bg-[#DFF2FD]/65">
                 <td class="py-2.5 px-3 font-bold"></td>
                 <td class="py-2.5 px-3">24th March 2027</td>
                 <td class="py-2.5 px-3">Wednesday</td>
@@ -648,25 +778,25 @@
                 <td class="py-2.5 px-3">Sunday</td>
                 <td class="py-2.5 px-3">Independence Day</td>
               </tr>
-              <tr>
+              <tr class="bg-[#DFF2FD]/65">
                 <td class="py-2.5 px-3 font-bold">4</td>
                 <td class="py-2.5 px-3">6th October 2027</td>
                 <td class="py-2.5 px-3">Wednesday</td>
                 <td class="py-2.5 px-3">Durga Puja</td>
               </tr>
-              <tr>
+              <tr class="bg-[#DFF2FD]/65">
                 <td class="py-2.5 px-3 font-bold"></td>
                 <td class="py-2.5 px-3">7th October 2027</td>
                 <td class="py-2.5 px-3">Thursday</td>
                 <td class="py-2.5 px-3">Durga Puja</td>
               </tr>
-              <tr>
+              <tr class="bg-[#DFF2FD]/65">
                 <td class="py-2.5 px-3 font-bold"></td>
                 <td class="py-2.5 px-3">8th October 2027</td>
                 <td class="py-2.5 px-3">Friday</td>
                 <td class="py-2.5 px-3">Durga Puja</td>
               </tr>
-              <tr>
+              <tr class="bg-[#DFF2FD]/65">
                 <td class="py-2.5 px-3 font-bold"></td>
                 <td class="py-2.5 px-3">9th October 2027</td>
                 <td class="py-2.5 px-3">Saturday</td>
@@ -678,13 +808,13 @@
                 <td class="py-2.5 px-3">Friday</td>
                 <td class="py-2.5 px-3">Diwali</td>
               </tr>
-              <tr>
+              <tr class="bg-[#DFF2FD]/65">
                 <td class="py-2.5 px-3 font-bold">6</td>
                 <td class="py-2.5 px-3">4th November 2027</td>
                 <td class="py-2.5 px-3">Thursday</td>
                 <td class="py-2.5 px-3">Chhath Puja</td>
               </tr>
-              <tr>
+              <tr class="bg-[#DFF2FD]/65">
                 <td class="py-2.5 px-3 font-bold"></td>
                 <td class="py-2.5 px-3">5th November 2027</td>
                 <td class="py-2.5 px-3">Friday</td>
@@ -708,7 +838,7 @@
   <div id="hospital-toast-container" class="fixed bottom-6 left-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- Scripts -->
-  <script src="js/main.js?v=20261243"></script>
+  <script src="js/main.js?v=20261250"></script>
 
   <!-- MOBILE BOTTOM STICKY QUICK-ACTION BAR -->
   <aside class="mobile-sticky-action-bar" aria-label="Mobile Quick Actions">

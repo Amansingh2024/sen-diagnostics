@@ -122,30 +122,32 @@ a:hover {
 .top-clinical-bar,
 .clinical-topbar {
   background: #0B2246 !important;
-  color: #E2E8F0;
-  font-size: 0.85rem;
-  padding: 0.6rem 0;
-  border-bottom: 1px solid rgba(56, 189, 248, 0.18) !important;
+  color: #F1F5F9;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-size: 0.78rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.22) !important;
 }
 
 .top-bar-flex {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
-  gap: .6rem;
+  flex-wrap: nowrap;
+  gap: 0.75rem;
 }
 
 .top-bar-item {
   display: inline-flex;
   align-items: center;
   gap: .4rem;
-  color: #E2E8F0;
+  color: #F1F5F9;
+  font-weight: 500;
   transition: var(--transition-fast);
 }
 
 .top-bar-item:hover {
-  color: #ffffff;
+  color: #FFFFFF;
 }
 
 .top-bar-item i {
@@ -189,9 +191,10 @@ a:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.8rem 1.5rem;
-  max-width: 1280px;
+  padding: 0.7rem 1.5rem;
+  max-width: 1320px;
   margin: 0 auto;
+  gap: 1rem;
 }
 
 /* Logo */
@@ -252,10 +255,12 @@ a:hover {
 
 .nav-link-btn,
 .navbar-sticky-glass nav a {
-  color: #E2E8F0 !important;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  color: #F1F5F9 !important;
   font-weight: 600;
-  font-size: 0.84rem;
-  padding: 0.4rem 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.01em;
+  padding: 0.42rem 0;
   position: relative;
   white-space: nowrap;
   transition: var(--transition-fast);
@@ -266,6 +271,7 @@ a:hover {
 .navbar-sticky-glass nav a:hover,
 .navbar-sticky-glass nav a.font-bold {
   color: #FFFFFF !important;
+  font-weight: 700;
 }
 
 .nav-link-btn.active::after {
@@ -276,12 +282,36 @@ a:hover {
   width: 100%;
   height: 2.5px;
   background: #38BDF8;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.55);
   border-radius: 2px;
+}
+
+#mobile-menu-drawer a {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  color: #102C58;
+  font-weight: 600;
+  font-size: 0.94rem;
+  border-radius: 8px;
+  padding: 0.45rem 0.65rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#mobile-menu-drawer a:hover {
+  background-color: #F0F9FF;
+  color: #157CBF;
+}
+
+#mobile-menu-drawer a.text-sky-600 {
+  background-color: #EFF6FF;
+  color: #157CBF !important;
+  font-weight: 700;
 }
 
 header .btn-hospital-primary,
 header .btn-hospital-orange {
-  border-color: rgba(125, 211, 252, 0.55);
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: 0.01em;
+  border-color: rgba(125, 211, 252, 0.65);
   box-shadow: 0 4px 14px rgba(10, 30, 62, 0.35);
   white-space: nowrap !important;
   flex-shrink: 0 !important;
@@ -1039,8 +1069,8 @@ header .btn-hospital-orange {
 }
 
 .inner-page-hero p {
-  color: #94A3B8;
-  font-size: 1.15rem;
+  color: #E2E8F0;
+  font-size: 1.12rem;
   max-width: 750px;
   margin: 0 auto;
 }
@@ -1051,8 +1081,16 @@ header .btn-hospital-orange {
   justify-content: center;
   gap: 0.5rem;
   font-size: 0.85rem;
-  color: #94A3B8;
+  color: #CBD5E1;
   margin-bottom: 1.25rem;
+}
+
+.breadcrumbs a {
+  color: #7DD3FC;
+}
+
+.breadcrumbs a:hover {
+  color: #FFFFFF;
 }
 
 .breadcrumbs a {
@@ -1513,7 +1551,7 @@ header .btn-hospital-orange {
 }
 
 .footer-link-item {
-  color: #94A3B8;
+  color: #CBD5E1;
   font-size: 0.92rem;
   display: inline-flex;
   align-items: center;
@@ -1533,7 +1571,8 @@ header .btn-hospital-orange {
     display: none;
   }
 
-  .nav-links-menu {
+  .nav-links-menu,
+  .hospital-nav nav {
     display: none !important;
   }
 
@@ -1814,38 +1853,37 @@ section {
 
   .hospital-nav,
   .navbar-sticky-glass {
-    padding-top: 0.45rem !important;
-    padding-bottom: 0.45rem !important;
+    padding-top: 0.25rem !important;
+    padding-bottom: 0.25rem !important;
   }
 
   .nav-container-flex {
-    padding-left: 0.65rem !important;
-    padding-right: 0.65rem !important;
-    gap: 0.4rem !important;
+    padding: 0.55rem 1rem !important;
+    gap: 0.65rem !important;
   }
 
   .hospital-brand-logo {
-    height: 36px !important;
-    max-width: 125px !important;
+    height: 40px !important;
+    max-width: 145px !important;
   }
 
   .nav-links-menu,
   .navbar-sticky-glass nav {
-    gap: 0.2rem !important;
+    gap: 0.65rem !important;
   }
 
   .nav-link-btn,
   .navbar-sticky-glass nav a {
-    font-size: 0.72rem !important;
-    padding: 0.32rem 0 !important;
+    font-size: 0.76rem !important;
+    padding: 0.35rem 0 !important;
     white-space: nowrap !important;
   }
 
   header .btn-hospital-orange,
   header .btn-hospital-primary,
   .navbar-sticky-glass .btn-hospital-primary {
-    font-size: 0.72rem !important;
-    padding: 0.42rem 0.75rem !important;
+    font-size: 0.75rem !important;
+    padding: 0.45rem 0.9rem !important;
     white-space: nowrap !important;
   }
 
@@ -1870,23 +1908,36 @@ section {
   .spec-strip-box span.val {
     font-size: 0.75rem !important;
   }
-
-  .top-clinical-bar .top-bar-flex > div:last-child > span.text-slate-400 {
-    display: none !important;
-  }
 }
 
 /* 2. Standard Laptops & Desktops (1280px – 1535.98px) */
 @media (min-width: 1280px) and (max-width: 1535.98px) {
 
+  .nav-container-flex {
+    max-width: 1320px !important;
+    padding: 0.65rem 1.5rem !important;
+    gap: 1rem !important;
+  }
+
+  .hospital-brand-logo {
+    height: 46px !important;
+    max-width: 165px !important;
+  }
+
   .nav-links-menu,
   .navbar-sticky-glass nav {
-    gap: 0.85rem !important;
+    gap: 1.05rem !important;
   }
 
   .nav-link-btn,
   .navbar-sticky-glass nav a {
     font-size: 0.84rem !important;
+  }
+
+  header .btn-hospital-orange,
+  header .btn-hospital-primary {
+    font-size: 0.8rem !important;
+    padding: 0.55rem 1.15rem !important;
   }
 
   .flip-card-3d-wrap {
@@ -1898,15 +1949,15 @@ section {
 @media (min-width: 1536px) {
   .max-w-7xl,
   .nav-container-flex {
-    max-width: 1360px !important;
+    max-width: 1380px !important;
   }
 
   .nav-links-menu {
-    gap: 1.6rem !important;
+    gap: 1.45rem !important;
   }
 
   .nav-link-btn {
-    font-size: 0.98rem !important;
+    font-size: 0.94rem !important;
   }
 
   .flip-card-3d-wrap {
@@ -1927,7 +1978,7 @@ section {
     display: inline-flex !important;
     align-items: center !important;
     gap: 0.4rem !important;
-    color: #CBD5E1 !important;
+    color: #F1F5F9 !important;
     text-decoration: none !important;
     transition: color 0.2s ease !important;
   }
@@ -2200,14 +2251,12 @@ video {
 }
 
 .nav-container-flex {
-  width: 100% !important;
-  max-width: 1280px !important;
-  margin: 0 auto !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  gap: 0.5rem !important;
-  box-sizing: border-box !important;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
 }
 
 /* 4. Brand & Logo Alignment across mobile screens */
@@ -4266,4 +4315,101 @@ iframe {
 body.page-id-11 .wpb-content-wrapper > .vc_row.vc_row-fluid {
   margin-left: 0;
   margin-right: 0;
+}
+
+/* ==========================================================================
+   FINAL UNIVERSAL CROSS-PLATFORM POLISH
+   iOS (iPhone / iPad / Safari), Android, macOS / MacBook, Laptop & Desktop
+   ========================================================================== */
+
+/* Normalize iOS/macOS Safari search & button chrome */
+input[type="search"],
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+select,
+textarea {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+input[type="search"]::-webkit-search-decoration,
+input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+/* Consistent momentum scrolling for all scrollable tables & panels on iOS/Android */
+.overflow-x-auto,
+.overflow-y-auto,
+#nabl-accredited-scope .overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+/* Prevent horizontal overflow from wide headings, flex items, or cards */
+section,
+main,
+footer,
+header {
+  max-width: 100%;
+}
+
+.flex > *,
+.grid > * {
+  min-width: 0;
+}
+
+/* Smooth safe-area bottom spacing on notched iPhones & Android gesture bars */
+@media (max-width: 1023.98px) {
+  .hospital-footer {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .mobile-sticky-action-bar {
+    padding-left: max(0.5rem, env(safe-area-inset-left, 0px)) !important;
+    padding-right: max(0.5rem, env(safe-area-inset-right, 0px)) !important;
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  #sen-ai-launcher,
+  .sen-ai-launcher {
+    bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* Compact, non-overlapping map pins on small phones (320px–639px) */
+  .patna-map-pin {
+    padding: 3px !important;
+    gap: 2px !important;
+  }
+
+  .patna-pin-label {
+    font-size: 6.5px !important;
+    padding: 1px 3.5px !important;
+    max-width: 92px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/* iPad / Tablet Landscape & MacBook 13" alignment */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .hospital-brand-logo {
+    height: 42px !important;
+    max-width: 155px !important;
+  }
+}
+
+/* Respect reduced-motion accessibility setting across iOS, macOS, Windows & Android */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
