@@ -3147,19 +3147,19 @@ svg {
 }
 
 .patna-pin-label {
-  display: none;
+  display: inline-flex;
   align-items: center;
-  padding: 2.5px 7px;
-  border-radius: 6px;
+  padding: 1.5px 4.5px;
+  border-radius: 5px;
   background: rgba(16, 44, 88, 0.92);
   color: #DFF2FD;
   border: 1px solid rgba(56, 189, 248, 0.45);
-  font-size: 10px;
+  font-size: 7.5px;
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.1;
   white-space: nowrap;
-  letter-spacing: 0.015em;
-  box-shadow: 0 4px 10px rgba(16, 44, 88, 0.28);
+  letter-spacing: 0.01em;
+  box-shadow: 0 3px 8px rgba(16, 44, 88, 0.28);
   transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -3181,6 +3181,11 @@ svg {
 @media (min-width: 640px) {
   .patna-pin-label {
     display: inline-flex;
+    padding: 2.5px 7px;
+    border-radius: 6px;
+    font-size: 10px;
+    line-height: 1.15;
+    letter-spacing: 0.015em;
   }
 }
 
