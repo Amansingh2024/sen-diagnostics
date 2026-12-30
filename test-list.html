@@ -58,98 +58,101 @@
 <body class="bg-gray-50 text-slate-800 antialiased font-sans flex flex-col min-h-screen">
 
   <!-- 1. Clinical Top Announcement Bar -->
-  <div class="clinical-topbar text-xs py-2 px-4 border-b border-[#1E4785]">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-4 flex-wrap">
-        <span class="flex items-center gap-1.5 text-gray-300">
-          <i class="fas fa-certificate text-emerald-400"></i>
-          <strong class="text-white">NABL Accredited</strong> (Cert. No. MC-6584) | ISO 9001:2015
-        </span>
-        <span class="hidden md:inline-block text-gray-500">|</span>
-        <span class="hidden md:flex items-center gap-1.5 text-gray-300">
-          <i class="fas fa-microscope text-sky-400"></i>
-          ISHTM-AIIMS EQAP Registered Hematology
-        </span>
-      </div>
-      <div class="flex items-center gap-4 text-gray-300 flex-wrap">
-        <a href="tel:+917481953528" class="hover:text-white transition flex items-center gap-1">
-          <i class="fas fa-phone-alt text-sky-300"></i> +91 74819 53528
-        </a>
-        <span class="hidden sm:inline text-gray-600">•</span>
-        <a href="tel:06122225152" class="hidden sm:flex hover:text-white transition items-center gap-1">
-          <i class="fas fa-phone text-sky-400"></i> 0612 222 5152 / 6868
-        </a>
-        <span class="hidden md:inline text-gray-600">•</span>
-        <a href="https://wa.me/917481955502?text=Hello%20Sen%20Diagnostics%2C%20I%20would%20like%20assistance%20with%20diagnostic%20tests%20or%20home%20collection."
-          target="_blank" rel="noopener noreferrer"
-          class="hidden md:flex hover:text-white transition items-center gap-1 text-emerald-400">
-          <i class="fab fa-whatsapp"></i> +91 74819 55502
-        </a>
-        <span class="text-gray-600">•</span>
-        <button
-          class="open-holiday-modal px-3 py-1 rounded-full bg-[#157CBF] hover:bg-[#106399] text-white font-semibold transition flex items-center gap-1">
-          <i class="far fa-calendar-alt"></i> 2027 Holiday Schedule
-        </button>
+  <div class="top-clinical-bar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="top-bar-flex">
+        <div class="flex items-center gap-4">
+          <div class="flex items-center gap-2">
+            <a href="https://www.facebook.com/profile.php?id=61556254943224" target="_blank" rel="noopener noreferrer"
+              class="w-6 h-6 rounded-full bg-slate-800 flex items-center justify-center text-xs text-slate-300 hover:text-white hover:bg-sky-600 transition-colors"><i
+                class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://twitter.com/SenDiagnostics" target="_blank" rel="noopener noreferrer"
+              class="w-6 h-6 rounded-full bg-slate-800 flex items-center justify-center text-xs text-slate-300 hover:text-white hover:bg-sky-600 transition-colors"><i
+                class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://www.linkedin.com/company/sen-diagnostics/" target="_blank" rel="noopener noreferrer"
+              class="w-6 h-6 rounded-full bg-slate-800 flex items-center justify-center text-xs text-slate-300 hover:text-white hover:bg-sky-600 transition-colors"><i
+                class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://www.instagram.com/sendiagnostics/" target="_blank" rel="noopener noreferrer"
+              class="w-6 h-6 rounded-full bg-slate-800 flex items-center justify-center text-xs text-slate-300 hover:text-white hover:bg-sky-600 transition-colors"><i
+                class="fa-brands fa-instagram"></i></a>
+          </div>
+          <button type="button"
+            class="open-holiday-modal text-xs font-semibold text-white bg-[#157CBF] border border-[#157CBF] px-3 py-1 rounded-full hover:bg-[#106399] transition-all flex items-center gap-1.5">
+            <i class="far fa-calendar-alt"></i> List of Holidays 2027
+          </button>
+        </div>
+
+        <div class="flex items-center gap-4 text-xs sm:text-sm whitespace-nowrap">
+          <a href="tel:+917481953528" class="top-bar-item font-medium">
+            <i class="fas fa-phone-alt"></i> +91 74819 53528
+          </a>
+          <a href="tel:06122225152" class="top-bar-item font-medium hidden xl:inline-flex">
+            <i class="fas fa-phone"></i> 0612 222 5152 / 6868
+          </a>
+          <a href="https://wa.me/917481955502?text=Hello%20Sen%20Diagnostics%2C%20I%20would%20like%20assistance%20with%20diagnostic%20tests%20or%20home%20collection."
+            target="_blank" rel="noopener noreferrer" class="top-bar-item font-medium">
+            <i class="fa-brands fa-whatsapp text-emerald-400"></i> WhatsApp: +91 74819 55502
+          </a>
+          <span class="hidden lg:inline-flex items-center gap-1.5 text-slate-400">
+            <i class="fas fa-clock text-[#157CBF]"></i> Mon-Sat: 7AM-9PM (last sample 8PM) | Sun: 7AM-6PM (last sample 5PM)
+          </span>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- 2. Sticky Glass Header Navigation -->
-  <header class="navbar-sticky-glass sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      <!-- Brand Logo -->
+  <!-- ==========================================================================
+       MAIN NAVIGATION BAR (WHITE GLASS)
+       ========================================================================== -->
+  <header class="hospital-nav">
+    <div class="nav-container-flex">
       <a href="index.html" class="hospital-brand" aria-label="Sen Diagnostics - Established 1965">
         <img src="images/sen-logo.jpg" alt="Sen Diagnostics - The Pioneer of Laboratory Medicine in Bihar - Since 1965"
           class="hospital-brand-logo">
       </a>
 
       <!-- Desktop Navigation Menu -->
-      <nav class="hidden lg:flex items-center gap-3.5 xl:gap-5 text-[13px] xl:text-sm font-medium whitespace-nowrap">
-        <a href="index.html" class="text-gray-600 hover:text-sky-600 transition">Home</a>
-        <a href="about.html" class="text-gray-600 hover:text-sky-600 transition">About Us</a>
-        <a href="our-team.html" class="text-gray-600 hover:text-sky-600 transition">Our Team</a>
-        <a href="center-facility.html" class="text-gray-600 hover:text-sky-600 transition">Lab Services</a>
-        <a href="test-list.html" class="text-sky-600 font-bold border-b-2 border-sky-600 pb-1">Test Directory</a>
-        <a href="packages.html" class="text-gray-600 hover:text-sky-600 transition">Health Profiles</a>
-        <a href="service-centres.html" class="text-gray-600 hover:text-sky-600 transition">Service Points</a>
-        <a href="our-activities.html" class="text-gray-600 hover:text-sky-600 transition">Our Activities</a>
-        <a href="contact-us.html" class="text-gray-600 hover:text-sky-600 transition">Contact Us</a>
+      <nav>
+        <ul class="nav-links-menu">
+          <li><a href="index.html" class="nav-link-btn">Home</a></li>
+          <li><a href="about.html" class="nav-link-btn">About Us</a></li>
+          <li><a href="our-team.html" class="nav-link-btn">Our Team &amp; Operations</a></li>
+          <li><a href="center-facility.html" class="nav-link-btn">Lab Service</a></li>
+          <li><a href="test-list.html" class="nav-link-btn active">Test Directory</a></li>
+          <li><a href="packages.html" class="nav-link-btn">Health Package</a></li>
+          <li><a href="service-centres.html" class="nav-link-btn">Service Points</a></li>
+          <li><a href="our-activities.html" class="nav-link-btn">Our Activities</a></li>
+          <li><a href="contact-us.html" class="nav-link-btn">Contact Us</a></li>
+        </ul>
       </nav>
 
-      <!-- CTA Action Button -->
-      <div class="hidden sm:flex items-center gap-3">
-        <button onclick="openBookingModal('General Investigation Inquiry', 0)"
-          class="btn-hospital-primary text-sm shadow-lg shadow-sky-600/20">
-          <i class="fas fa-calendar-check mr-2"></i> Book Home Collection
+      <div class="flex items-center gap-3">
+        <button class="btn-hospital-orange text-sm hidden sm:inline-flex"
+          onclick="openBookingModal('Home Collection Request', 0)">
+          <i class="fas fa-calendar-check mr-1"></i> Book Home Collection
+        </button>
+        <button id="mobile-nav-toggle" class="lg:hidden p-2 text-white hover:text-sky-300 focus:outline-none"
+          aria-label="Toggle menu">
+          <i class="fas fa-bars text-xl"></i>
         </button>
       </div>
-
-      <!-- Mobile Hamburger Button -->
-      <button id="mobile-menu-btn" class="lg:hidden text-gray-700 hover:text-[#102C58] p-2">
-        <i class="fas fa-bars text-xl"></i>
-      </button>
     </div>
 
-    <!-- Mobile Drawer -->
-    <div id="mobile-menu" class="hidden lg:hidden border-t border-gray-200 bg-white px-4 pt-3 pb-6 space-y-2">
-      <a href="index.html" class="block py-1.5 text-base font-medium text-gray-700 hover:text-sky-600">Home</a>
-      <a href="about.html" class="block py-1.5 text-base font-medium text-gray-700 hover:text-sky-600">About Us</a>
-      <a href="our-team.html" class="block py-1.5 text-base font-medium text-gray-700 hover:text-sky-600">Our Team</a>
-      <a href="center-facility.html"
-        class="block py-1.5 text-base font-medium text-gray-700 hover:text-sky-600">Laboratory Services</a>
-      <a href="test-list.html" class="block py-1.5 text-base font-bold text-sky-600">Test Directory</a>
-      <a href="packages.html" class="block py-1.5 text-base font-medium text-gray-700 hover:text-sky-600">Health
-        Check-up Profiles</a>
-      <a href="service-centres.html" class="block py-1.5 text-base font-medium text-gray-700 hover:text-sky-600">Service
-        Centres</a>
-      <a href="our-activities.html" class="block py-1.5 text-base font-medium text-gray-700 hover:text-sky-600">Patient
-        Resources</a>
-      <a href="contact-us.html" class="block py-1.5 text-base font-medium text-gray-700 hover:text-sky-600">Contact
-        Us</a>
-      <div class="pt-2">
-        <button onclick="openBookingModal('General Investigation Inquiry', 0)"
-          class="w-full btn-hospital-primary justify-center text-sm">
-          <i class="fas fa-calendar-check mr-2"></i> Book Home Collection
+    <!-- Mobile Drawer Menu -->
+    <div id="mobile-menu-drawer" class="hidden lg:hidden bg-white border-b border-gray-200 px-6 py-4 shadow-xl">
+      <div class="flex flex-col gap-2.5 font-semibold text-gray-700">
+        <a href="index.html" class="hover:text-sky-600 py-1">Home</a>
+        <a href="about.html" class="hover:text-sky-600 py-1">About Us</a>
+        <a href="our-team.html" class="hover:text-sky-600 py-1">Our Team &amp; Operations</a>
+        <a href="center-facility.html" class="hover:text-sky-600 py-1">Lab Service</a>
+        <a href="test-list.html" class="text-sky-600 py-1">Test Directory</a>
+        <a href="packages.html" class="hover:text-sky-600 py-1">Health Package</a>
+        <a href="service-centres.html" class="hover:text-sky-600 py-1">Service Points</a>
+        <a href="our-activities.html" class="hover:text-sky-600 py-1">Our Activities</a>
+        <a href="contact-us.html" class="hover:text-sky-600 py-1">Contact Us</a>
+        <button class="btn-hospital-orange text-sm w-full mt-2"
+          onclick="openBookingModal('Home Collection Request', 0)">
+          <i class="fas fa-calendar-check mr-1"></i> Book Home Collection
         </button>
       </div>
     </div>
@@ -402,13 +405,13 @@
             <li><a href="about.html" class="footer-link-item"><i class="fas fa-chevron-right text-xs text-gray-600"></i>
                 About Us</a></li>
             <li><a href="our-team.html" class="footer-link-item"><i
-                  class="fas fa-chevron-right text-xs text-gray-600"></i> Our Team</a></li>
+                  class="fas fa-chevron-right text-xs text-gray-600"></i> Our Team &amp; Operations</a></li>
             <li><a href="center-facility.html" class="footer-link-item"><i
-                  class="fas fa-chevron-right text-xs text-gray-600"></i> Laboratory Services</a></li>
+                  class="fas fa-chevron-right text-xs text-gray-600"></i> Lab Service</a></li>
             <li><a href="test-list.html" class="footer-link-item"><i
                   class="fas fa-chevron-right text-xs text-gray-600"></i> Test Directory</a></li>
             <li><a href="packages.html" class="footer-link-item"><i
-                  class="fas fa-chevron-right text-xs text-gray-600"></i> Health Check-up Profiles</a></li>
+                  class="fas fa-chevron-right text-xs text-gray-600"></i> Health Package</a></li>
             <li><a href="service-centres.html" class="footer-link-item"><i
                   class="fas fa-chevron-right text-xs text-gray-600"></i> Service Points</a></li>
             <li><a href="our-activities.html" class="footer-link-item"><i
@@ -424,8 +427,7 @@
           </h4>
           <p class="text-xs text-gray-400 mb-2.5">
             <i class="fas fa-map-marker-alt text-[#157CBF] mr-2"></i>
-            <a href="https://www.google.com/maps?q=25.606790452775765,85.13403927920602" target="_blank"
-              rel="noopener noreferrer" class="hover:text-white">
+            <a href="https://www.google.com/maps?q=25.606790452775765,85.13403927920602" target="_blank" rel="noopener noreferrer" class="hover:text-white">
               Sen Diagnostics, Buddh Marg, opp. ISKCON Temple Patna, Fraser Road Area, Patna, Bihar 800001
             </a>
           </p>
@@ -437,14 +439,31 @@
             <i class="fas fa-phone text-sky-300 mr-2"></i> <a href="tel:06122225152" class="hover:text-white">0612 222
               5152</a> / <a href="tel:06122226868" class="hover:text-white">0612 222 6868</a>
           </p>
+          <p class="text-xs text-gray-400 mb-3 leading-relaxed">
+            <strong class="text-gray-300">Operating Schedule:</strong><br>
+            Monday &ndash; Saturday: <strong class="text-gray-300">7:00 AM &ndash; 9:00 PM</strong><br>
+            Sunday: <strong class="text-gray-300">7:00 AM &ndash; 6:00 PM</strong>
+          </p>
           <p class="text-xs text-gray-400 mb-2">
-            <i class="fa-brands fa-whatsapp text-emerald-400 mr-2"></i> <a
-              href="https://wa.me/917481955502?text=Hello%20Sen%20Diagnostics%2C%20I%20would%20like%20assistance%20with%20diagnostic%20tests%20or%20home%20collection."
-              target="_blank" rel="noopener noreferrer" class="hover:text-white">+91 74819 55502</a>
+            <i class="fa-brands fa-whatsapp text-emerald-400 mr-2"></i> <a href="https://wa.me/917481955502?text=Hello%20Sen%20Diagnostics%2C%20I%20would%20like%20assistance%20with%20WhatsApp%20report%20dispatch."
+              target="_blank" rel="noopener noreferrer"
+              class="hover:text-white">+91 74819 55502</a>
           </p>
           <p class="text-xs text-gray-400 mb-4">
             <i class="fas fa-envelope text-sky-400 mr-2"></i> ask@senlabs.in
           </p>
+          <div class="flex items-center gap-3 mb-4" aria-label="Follow Sen Diagnostics">
+            <a href="https://www.facebook.com/profile.php?id=61556254943224" target="_blank" rel="noopener noreferrer"
+              aria-label="Sen Diagnostics on Facebook"
+              class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-slate-300 hover:text-white hover:bg-sky-600 transition-colors">
+              <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+            </a>
+            <a href="https://www.instagram.com/sendiagnostics/" target="_blank" rel="noopener noreferrer"
+              aria-label="Sen Diagnostics on Instagram"
+              class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-slate-300 hover:text-white hover:bg-pink-600 transition-colors">
+              <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+            </a>
+          </div>
           <button type="button" class="open-holiday-modal btn-hospital-outline text-xs w-full justify-center py-2">
             <i class="far fa-calendar-alt mr-1"></i> List of Holidays 2027
           </button>
@@ -589,27 +608,88 @@
           resumes normally the following morning at 7:00 AM.
         </p>
         <div class="overflow-x-auto">
-          <table class="w-full text-left text-xs border-collapse">
+          <table class="w-full text-left text-xs sm:text-sm border-collapse">
             <thead>
-              <tr class="bg-gray-100 text-gray-700 border-b border-gray-200">
-                <th class="py-2.5 px-3 font-bold">Holiday / Occasion</th>
-                <th class="py-2.5 px-3 font-bold">Date (2026)</th>
-                <th class="py-2.5 px-3 font-bold">Day</th>
+              <tr class="bg-gray-100 text-gray-700 uppercase font-bold border-b border-gray-200">
+                <th class="py-2.5 px-3">#</th>
+                <th class="py-2.5 px-3">Date</th>
+                <th class="py-2.5 px-3">Day</th>
+                <th class="py-2.5 px-3">Holiday / Occasion</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-gray-200 text-gray-600">
-              <tr><td class="py-2.5 px-3 font-bold">1</td><td class="py-2.5 px-3">26th January 2027</td><td class="py-2.5 px-3">Tuesday</td><td class="py-2.5 px-3">Republic Day</td></tr>
-              <tr class="bg-[#DFF2FD]/65"><td class="py-2.5 px-3 font-bold">2</td><td class="py-2.5 px-3">22nd March 2027</td><td class="py-2.5 px-3">Monday</td><td class="py-2.5 px-3">Holi</td></tr>
-              <tr class="bg-[#DFF2FD]/65"><td class="py-2.5 px-3 font-bold"></td><td class="py-2.5 px-3">23rd March 2027</td><td class="py-2.5 px-3">Tuesday</td><td class="py-2.5 px-3">Holi</td></tr>
-              <tr class="bg-[#DFF2FD]/65"><td class="py-2.5 px-3 font-bold"></td><td class="py-2.5 px-3">24th March 2027</td><td class="py-2.5 px-3">Wednesday</td><td class="py-2.5 px-3">Annual Maintenance</td></tr>
-              <tr><td class="py-2.5 px-3 font-bold">3</td><td class="py-2.5 px-3">15th August 2027</td><td class="py-2.5 px-3">Sunday</td><td class="py-2.5 px-3">Independence Day</td></tr>
-              <tr class="bg-[#DFF2FD]/65"><td class="py-2.5 px-3 font-bold">4</td><td class="py-2.5 px-3">6th October 2027</td><td class="py-2.5 px-3">Wednesday</td><td class="py-2.5 px-3">Durga Puja</td></tr>
-              <tr class="bg-[#DFF2FD]/65"><td class="py-2.5 px-3 font-bold"></td><td class="py-2.5 px-3">7th October 2027</td><td class="py-2.5 px-3">Thursday</td><td class="py-2.5 px-3">Durga Puja</td></tr>
-              <tr class="bg-[#DFF2FD]/65"><td class="py-2.5 px-3 font-bold"></td><td class="py-2.5 px-3">8th October 2027</td><td class="py-2.5 px-3">Friday</td><td class="py-2.5 px-3">Durga Puja</td></tr>
-              <tr class="bg-[#DFF2FD]/65"><td class="py-2.5 px-3 font-bold"></td><td class="py-2.5 px-3">9th October 2027</td><td class="py-2.5 px-3">Saturday</td><td class="py-2.5 px-3">Dussehra / Durga Puja</td></tr>
-              <tr><td class="py-2.5 px-3 font-bold">5</td><td class="py-2.5 px-3">29th October 2027</td><td class="py-2.5 px-3">Friday</td><td class="py-2.5 px-3">Diwali</td></tr>
-              <tr class="bg-[#DFF2FD]/65"><td class="py-2.5 px-3 font-bold">6</td><td class="py-2.5 px-3">4th November 2027</td><td class="py-2.5 px-3">Thursday</td><td class="py-2.5 px-3">Chhath Puja</td></tr>
-              <tr class="bg-[#DFF2FD]/65"><td class="py-2.5 px-3 font-bold"></td><td class="py-2.5 px-3">5th November 2027</td><td class="py-2.5 px-3">Friday</td><td class="py-2.5 px-3">Chhath Puja</td></tr>
+            <tbody class="divide-y divide-gray-200">
+              <tr>
+                <td class="py-2.5 px-3 font-bold">1</td>
+                <td class="py-2.5 px-3">26th January 2027</td>
+                <td class="py-2.5 px-3">Tuesday</td>
+                <td class="py-2.5 px-3">Republic Day</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold">2</td>
+                <td class="py-2.5 px-3">22nd March 2027</td>
+                <td class="py-2.5 px-3">Monday</td>
+                <td class="py-2.5 px-3">Holi</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold"></td>
+                <td class="py-2.5 px-3">23rd March 2027</td>
+                <td class="py-2.5 px-3">Tuesday</td>
+                <td class="py-2.5 px-3">Holi</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold"></td>
+                <td class="py-2.5 px-3">24th March 2027</td>
+                <td class="py-2.5 px-3">Wednesday</td>
+                <td class="py-2.5 px-3">Annual Maintenance</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold">3</td>
+                <td class="py-2.5 px-3">15th August 2027</td>
+                <td class="py-2.5 px-3">Sunday</td>
+                <td class="py-2.5 px-3">Independence Day</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold">4</td>
+                <td class="py-2.5 px-3">6th October 2027</td>
+                <td class="py-2.5 px-3">Wednesday</td>
+                <td class="py-2.5 px-3">Durga Puja</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold"></td>
+                <td class="py-2.5 px-3">7th October 2027</td>
+                <td class="py-2.5 px-3">Thursday</td>
+                <td class="py-2.5 px-3">Durga Puja</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold"></td>
+                <td class="py-2.5 px-3">8th October 2027</td>
+                <td class="py-2.5 px-3">Friday</td>
+                <td class="py-2.5 px-3">Durga Puja</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold"></td>
+                <td class="py-2.5 px-3">9th October 2027</td>
+                <td class="py-2.5 px-3">Saturday</td>
+                <td class="py-2.5 px-3">Dussehra / Durga Puja</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold">5</td>
+                <td class="py-2.5 px-3">29th October 2027</td>
+                <td class="py-2.5 px-3">Friday</td>
+                <td class="py-2.5 px-3">Diwali</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold">6</td>
+                <td class="py-2.5 px-3">4th November 2027</td>
+                <td class="py-2.5 px-3">Thursday</td>
+                <td class="py-2.5 px-3">Chhath Puja</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold"></td>
+                <td class="py-2.5 px-3">5th November 2027</td>
+                <td class="py-2.5 px-3">Friday</td>
+                <td class="py-2.5 px-3">Chhath Puja</td>
+              </tr>
             </tbody>
           </table>
         </div>

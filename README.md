@@ -19,7 +19,7 @@ A modern, responsive, high-performance web platform for **Sen Diagnostics**, fea
 
 ## 🚀 Live Demo & Pages
 
-- **Live Website:** Accessible via GitHub Pages (`https://<username>.github.io/aman/`)
+- **Live Website:** [Sen Diagnostics on GitHub Pages](https://amansingh2024.github.io/sen-diagnostics/)
 - **Local Development:**
   ```bash
   node server.js

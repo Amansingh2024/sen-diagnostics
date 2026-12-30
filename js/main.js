@@ -681,8 +681,8 @@ const senExtraTestsCatalog = [
   { name: "Full Body – Basic", price: 1800, type: "Health Package", cat: "Diagnostic Profile", sample: "10-12h Fasting", time: "Same Day" },
   { name: "Comprehensive Full Body Profile", price: 4500, type: "Health Package", cat: "Diagnostic Profile", sample: "10-12h Fasting", time: "Same Day" },
   { name: "SDPL Quick Check", price: 900, type: "Health Package", cat: "Diagnostic Profile", sample: "10-12h Fasting", time: "Same Day" },
-  { name: "SEN DiabiChek (Fasting)", price: 0, type: "Health Package", cat: "Diagnostic Profile", sample: "10-12h Fasting", time: "Same Day" },
-  { name: "SEN DiabiChek (Random)", price: 0, type: "Health Package", cat: "Diagnostic Profile", sample: "Random", time: "Same Day" },
+  { name: "SEN DiabiChek (Fasting)", price: 550, type: "Health Package", cat: "Diagnostic Profile", sample: "10-12h Fasting", time: "Same Day" },
+  { name: "SEN DiabiChek (Random)", price: 550, type: "Health Package", cat: "Diagnostic Profile", sample: "Random", time: "Same Day" },
   { name: "Sugar Check", price: 450, type: "Health Package", cat: "Diagnostic Profile", sample: "10-12h Fasting", time: "Same Day" },
   { name: "Quarterly Diabetes Check", price: 1200, type: "Health Package", cat: "Diagnostic Profile", sample: "Random", time: "Same Day" },
   { name: "Annual Diabetes Profile", price: 2500, type: "Health Package", cat: "Diagnostic Profile", sample: "10-12h Fasting", time: "Same Day" },
@@ -1118,7 +1118,7 @@ function showBookingConfirmationModal(details) {
       <div class="sen-confirm-body">
         <div class="sen-confirm-notice">
           <strong><i class="fas fa-envelope text-[#157CBF]"></i> Email Confirmation Dispatched (ask@senlabs.in &amp; Patient):</strong><br>
-          <span>Patient details sirf Email ke zariye Lab Desk (<strong>ask@senlabs.in</strong>)${details.email ? ` aur Patient Email (<strong>${senEscapeHtml(details.email)}</strong>)` : ''} ko bheji jaati hain.</span>
+          <span>Patient details sirf Email ke zariye ask@senlabs.in${details.email ? ` aur Patient Email (<strong>${senEscapeHtml(details.email)}</strong>)` : ''} ko bheji jaati hain.</span>
         </div>
 
         <div class="sen-confirm-slip">
@@ -1253,7 +1253,7 @@ window.senDispatchBookingWhatsApp = window.senDispatchBookingEmail = function(ra
   } else {
     window.open(gmailLabUrl, '_blank', 'noopener,noreferrer');
   }
-  showToast('Opening Email confirmation for Lab Desk (ask@senlabs.in) & Patient!', 'success');
+  showToast('Opening Email confirmation for ask@senlabs.in & Patient!', 'success');
 
   if (typeof window.closeBookingModal === 'function') {
     window.closeBookingModal();
@@ -1434,6 +1434,15 @@ function initBookingSystem() {
     } else {
       if (itemInput) itemInput.value = itemName;
       if (priceDisplay) priceDisplay.textContent = Number(price || 0) > 0 ? `₹${Number(price).toLocaleString('en-IN')}` : 'On Request';
+    }
+
+    const requestName = String(itemName).trim().toLowerCase();
+    if (requestName === 'home collection request' || requestName === 'home sample collection') {
+      const homeCollectionRadio = modal.querySelector('input[name="collection-type"][value="home"]');
+      if (homeCollectionRadio && !homeCollectionRadio.checked) {
+        homeCollectionRadio.checked = true;
+        homeCollectionRadio.dispatchEvent(new Event('change', { bubbles: true }));
+      }
     }
 
     const dateInput = document.getElementById('book-date');
@@ -2123,7 +2132,7 @@ function initSenAIDoctorBot() {
     <div class="sen-ai-messages" id="sen-ai-messages"></div>
     <div class="sen-ai-chips-bar" id="sen-ai-chips-bar">
       <button type="button" class="sen-ai-quick-chip" data-q="All Tests &amp; Prices">🧪 Tests &amp; Charges</button>
-      <button type="button" class="sen-ai-quick-chip" data-q="All Health Packages">📦 Health Profiles</button>
+      <button type="button" class="sen-ai-quick-chip" data-q="All Health Packages">📦 Health Package</button>
       <button type="button" class="sen-ai-quick-chip" data-q="Home Collection">🏠 Home Collection</button>
       <button type="button" class="sen-ai-quick-chip" data-q="Timings &amp; Address">📍 Timings &amp; Address</button>
       <button type="button" class="sen-ai-quick-chip" data-q="Contact Numbers">📞 Contact Details</button>
@@ -2258,7 +2267,7 @@ function initSenAIDoctorBot() {
 
     // 3. All Packages Request
     if (/(all package|all health package|sabhi package|12 package|12 health|packages list)/.test(q)) {
-      return `<strong>Sen Diagnostics — All 12 Health Packages:</strong>` +
+      return `<strong>Sen Diagnostics — All Health Packages:</strong>` +
         buildPackageCards(packageDatabase) +
         `<div class="sen-ai-item-actions" style="margin-top:6px;"><a href="packages.html" class="sen-ai-action-chip"><i class="fas fa-notes-medical"></i> View Health Packages</a></div>`;
     }
